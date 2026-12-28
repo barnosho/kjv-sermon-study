@@ -10,6 +10,7 @@ from contextlib import closing
 from functools import lru_cache
 from urllib.parse import quote
 
+from tools import supplements
 from tools.claims.mining import LEADS, RELATIONS
 from tools.claims.store import REPORT, db, ref_info, stamp
 from tools.core import clock
@@ -126,7 +127,7 @@ def fts(q):
 
 def url(r, t):
     return (
-        quote(r["url"], safe=":/%?&=+-._~") + "#t=" + str(int(t))
+        quote(supplements.timed_url(r["url"], t), safe=":/%?&=+-._~#")
         if r["url"]
         else quote(r["vtt_url"], safe=":/%?&=+-._~")
     )

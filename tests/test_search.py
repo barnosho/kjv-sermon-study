@@ -1,11 +1,14 @@
 """After installing the library, run python3 -m unittest discover -s tests."""
 
 import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,23 +20,54 @@ class SearchTests(unittest.TestCase):
         result = subprocess.run(
             [sys.executable, "-B", "-X", "utf8", "bible.py", *args],
             cwd=ROOT, capture_output=True, encoding="utf-8", timeout=60,
+            env=dict(os.environ, KJV_STUDY_OFFLINE="1"),
         )
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
         return result.stdout.strip()
 
     def test_release_counts(self):
+        from tools.updates import local_manifest
+
+        manifest = local_manifest()
         lines = self.cli("status").splitlines()
         for expected in (
             "KJV verses 31102",
-            "Supplemental entries 881",
-            "Total entries 14984",
-            "Searchable captions including copies 12925",
-            "Distinct indexed transcripts 12794",
-            "Indexed passages 559603",
-            "Candidate Scripture links 863778",
+            f"Supplemental entries {manifest['supplemental']}",
+            f"Searchable captions including copies {manifest['caption_files']}",
+            f"Distinct indexed transcripts {manifest['recordings']}",
+            f"Indexed passages {manifest['passages']}",
             "Pending or failed captions 0",
         ):
             self.assertIn(expected, lines)
+        if manifest["tag"] == "library-v2":
+            self.assertIn("Total entries 14984", lines)
+            self.assertIn("Candidate Scripture links 863778", lines)
+
+    def test_installed_topics_and_fork_aliases(self):
+        from tools import topics
+        from tools.claims.reader import topic_terms
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "topics.json"
+            source = Path(tmp) / "topics.tsv"
+            path.write_text(json.dumps({
+                "Faith": {"topic": "Faith", "terms": ["believe"]},
+                "Works": {"topic": "Works", "terms": ["good works"]},
+            }), encoding="utf-8")
+            source.write_text("topic\tterms\tpassages\nFaith\tbelieve|trust\tRomans 4\n", encoding="utf-8")
+            with patch.multiple(topics, MAP=path, SOURCE=source):
+                self.assertEqual(topic_terms("Faith")["terms"], ["believe", "trust"])
+                self.assertIn("good works", topics.expand("Works"))
+
+    def test_argument_links_use_the_recording_host(self):
+        from tools.claims.reader import url
+
+        for link, expected in (
+            ("https://www.youtube.com/watch?v=abc", "&t=90"),
+            ("https://videohaven.com/videos/watch/abc", "?start=90"),
+            ("https://example.org/sermon.mp4", "#t=90"),
+        ):
+            self.assertEqual(url({"url": link}, 90), link + expected)
 
     def test_kjv_phrase(self):
         verse = self.cli("read", "Romans 4:2")
@@ -92,6 +126,7 @@ class SearchTests(unittest.TestCase):
                     result = subprocess.run(
                         [sys.executable, "-B", "-X", "utf8", "bible.py", *args],
                         cwd=ROOT, capture_output=True, encoding="utf-8", timeout=60,
+                        env=dict(os.environ, KJV_STUDY_OFFLINE="1"),
                     )
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn("Unknown or ambiguous", result.stderr + result.stdout)

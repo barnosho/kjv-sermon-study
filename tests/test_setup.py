@@ -3,7 +3,10 @@
 import hashlib
 import io
 import json
+import os
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -11,7 +14,7 @@ from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
-from tools import snapshot
+from tools import snapshot, updates
 
 
 def sha256(data):
@@ -21,6 +24,9 @@ def sha256(data):
 def database(path, sid):
     with closing(sqlite3.connect(path)) as c:
         c.executescript("""
+            CREATE TABLE sources(id, url);
+            CREATE TABLE arguments(sid, speaker, claim);
+            CREATE TABLE moves(sid, start, pivot, relation, connector);
             CREATE TABLE meta(key, value);
             INSERT INTO meta VALUES ('version', '1');
             CREATE TABLE sermons(id, digest, local, duplicate_of, excluded);
@@ -40,13 +46,13 @@ class InstallerTests(unittest.TestCase):
             root = Path(tmp)
             marker = root / "notes"
             marker.write_bytes(b"keep")
-            with patch.object(snapshot, "LIB", root), self.assertRaisesRegex(ValueError, "managed"):
+            with patch.multiple(snapshot, ROOT=root, LIB=root), self.assertRaisesRegex(ValueError, "managed"):
                 snapshot.install()
             self.assertEqual(marker.read_bytes(), b"keep")
 
     def test_invalid_path_even_with_matching_inventory_hash(self):
-        files = {name: [1, ""] for name in snapshot.REQUIRED}
-        files["captions/ab/../../outside"] = [1, ""]
+        files = {name: [1, sha256(b"x")] for name in snapshot.REQUIRED}
+        files["captions/ab/../../outside"] = [1, sha256(b"x")]
         raw = json.dumps(files).encode()
         with patch.dict(snapshot.MANIFEST, inventory_sha256=sha256(raw),
                         files=len(files), expanded_bytes=len(files)):
@@ -82,7 +88,7 @@ class InstallerTests(unittest.TestCase):
                 snapshot.digest(io.BytesIO(b"abc"), size)
 
 
-class UpgradeTests(unittest.TestCase):
+class PackageFixture(unittest.TestCase):
     """Run the actual download, extraction and upgrade flow on tiny offline archives."""
 
     def setUp(self):
@@ -96,9 +102,20 @@ class UpgradeTests(unittest.TestCase):
         (self.lib / "study.sqlite3").write_bytes(b"old")
         old = json.dumps({"study.sqlite3": [3, sha256(b"old")]}).encode()
         (self.lib / "inventory.json").write_bytes(old)
+        patches = patch.multiple(snapshot, ROOT=self.root, LIB=self.lib, CACHE=self.root / "cache",
+                                 MANIFEST=self.package(2), V1_INVENTORY=sha256(old))
+        patches.start()
+        self.addCleanup(patches.stop)
+
+    def package(self, version):
         files = {name: b"data" for name in snapshot.REQUIRED}
-        files["study.sqlite3"] = database(self.root / "main", "a")
-        files["supplements/study.sqlite3"] = database(self.root / "supp", "b")
+        for identity in ("a" * 16, "b" * 16):
+            files[f"captions/{identity[:2]}/{identity}.vtt.gz"] = b"example"
+        files["catalog.jsonl"] = json.dumps({"version": version}).encode()
+        files["study.sqlite3"] = database(self.root / f"main-{version}", "a")
+        files["supplements/study.sqlite3"] = database(self.root / f"supp-{version}", "b")
+        files["arguments/arguments.sqlite3"] = files["study.sqlite3"]
+        files["arguments/evidence.sqlite3"] = files["study.sqlite3"]
         raw = json.dumps({k: [len(v), sha256(v)] for k, v in files.items()}).encode()
         part = self.root / "library.zip.001"
         with zipfile.ZipFile(part, "w") as archive:
@@ -106,22 +123,21 @@ class UpgradeTests(unittest.TestCase):
                 archive.writestr(name, data)
             archive.writestr("inventory.json", raw)
         package = part.read_bytes()
-        manifest = dict(tag="library-v2", inventory_sha256=sha256(raw), files=len(files),
-                        expanded_bytes=sum(map(len, files.values())), caption_files=0,
-                        recordings=2, supplemental=1, passages=2, download_bytes=len(package),
-                        zip_sha256=sha256(package),
-                        parts=[dict(name=part.name, size=len(package), sha256=sha256(package))])
-        patches = patch.multiple(snapshot, ROOT=self.root, LIB=self.lib, CACHE=self.root / "cache",
-                                 MANIFEST=manifest, V1_INVENTORY=sha256(old))
-        patches.start()
-        self.addCleanup(patches.stop)
+        return dict(tag=f"library-v{version}", reader_format=1, inventory_sha256=sha256(raw), files=len(files),
+                    expanded_bytes=sum(map(len, files.values())), caption_files=2,
+                    recordings=2, supplemental=1, passages=2, download_bytes=len(package),
+                    zip_sha256=sha256(package),
+                    parts=[dict(name=part.name, size=len(package), sha256=sha256(package))])
 
+
+class UpgradeTests(PackageFixture):
     def test_fresh_install_and_duplicate_check(self):
         self.lib.rename(self.root / "original")
-        with self.assertRaisesRegex(ValueError, "setup"):
+        with self.assertRaisesRegex(ValueError, "start|setup"):
             snapshot.require_current()
         snapshot.install(self.root)
         snapshot.require_current()
+        self.assertEqual(json.loads((self.lib / "release.json").read_bytes()), snapshot.MANIFEST)
         self.assertFalse(list(self.root.glob(".snapshot-backup-*")))
         with closing(sqlite3.connect(self.lib / "supplements/study.sqlite3")) as c:
             c.execute("UPDATE sermons SET digest='digest-a'")
@@ -133,7 +149,7 @@ class UpgradeTests(unittest.TestCase):
         older = self.root / ".snapshot-backup-existing" / "library"
         older.mkdir(parents=True)
         (older / "notes").write_bytes(b"prior")
-        with self.assertRaisesRegex(ValueError, "setup"):
+        with self.assertRaisesRegex(ValueError, "start|setup"):
             snapshot.require_current()
         snapshot.install(self.root)
         snapshot.require_current()
@@ -155,6 +171,68 @@ class UpgradeTests(unittest.TestCase):
             snapshot.install(self.root)
         self.assertEqual(self.notes.read_text(), "keep")
         self.assertFalse(list(self.root.glob(".snapshot-backup-*")))
+
+    def test_receiptless_v2_then_validated_later_release(self):
+        snapshot.install(self.root)
+        receipt = self.lib / "release.json"
+        v2 = snapshot.MANIFEST["inventory_sha256"]
+        receipt.unlink()
+        with patch.object(snapshot, "V2_INVENTORY", v2):
+            snapshot.MANIFEST = self.package(3)
+            snapshot.install(self.root)
+            v3 = json.loads(receipt.read_bytes())
+            self.assertEqual(v3, snapshot.MANIFEST)
+            snapshot.MANIFEST = self.package(4)
+            with self.assertRaisesRegex(ValueError, "Unexpected inventory"):
+                snapshot.install(self.root, previous=v2)
+            self.assertEqual(json.loads(receipt.read_bytes()), v3)
+            snapshot.install(self.root, previous=v3["inventory_sha256"])
+            snapshot.require_current()
+            self.assertEqual(json.loads(receipt.read_bytes()), snapshot.MANIFEST)
+            backups = list(self.root.glob(".snapshot-backup-*/library/release.json"))
+            self.assertEqual(len(backups), 1)
+            self.assertEqual(json.loads(backups[0].read_bytes()), v3)
+
+    def test_refuse_replacing_same_version_pin(self):
+        snapshot.MANIFEST["tag"] = "library-v1"
+        with self.assertRaisesRegex(ValueError, "same-version"):
+            snapshot.install(self.root, previous=snapshot.V1_INVENTORY)
+        self.assertEqual(self.notes.read_text(), "keep")
+
+    def test_inventory_changed_before_activation(self):
+        def change_library(dest):
+            (self.lib / "inventory.json").write_bytes(b"{}")
+            return "ready"
+
+        with patch.object(snapshot, "probe", change_library), self.assertRaisesRegex(ValueError, "changed"):
+            snapshot.install(self.root)
+        self.assertEqual(self.notes.read_text(), "keep")
+        self.assertFalse((self.lib / "release.json").exists())
+
+    def test_concurrent_setup_cannot_touch_cache_or_library(self):
+        script = """
+import sys
+from pathlib import Path
+from tools import snapshot, updates
+snapshot.ROOT = Path(sys.argv[1])
+snapshot.LIB = snapshot.ROOT / 'library'
+snapshot.CACHE = snapshot.ROOT / 'cache'
+try:
+    snapshot.install(snapshot.ROOT)
+except ValueError as err:
+    if "Cannot lock" not in str(err):
+        raise
+else:
+    raise AssertionError("Another process bypassed the lock")
+"""
+        snapshot.CACHE.write_bytes(b"pending")
+        with snapshot.install_lock():
+            subprocess.run([sys.executable, "-B", "-c", script, str(self.root)],
+                           cwd=Path(snapshot.__file__).resolve().parents[1], check=True, timeout=15)
+        self.assertEqual(snapshot.CACHE.read_bytes(), b"pending")
+        self.assertEqual(self.notes.read_text(), "keep")
+        snapshot.install(self.root)
+        snapshot.require_current()
 
     def test_activation_failure_restores_v1(self):
         rename = Path.rename
@@ -186,6 +264,113 @@ class UpgradeTests(unittest.TestCase):
             snapshot.install(self.root)
         self.assertTrue(self.lib.is_symlink())
         self.assertEqual(self.notes.read_text(), "keep")
+
+
+
+class ChatTests(PackageFixture):
+    def setUp(self):
+        super().setUp()
+        self.pin = snapshot.MANIFEST
+        for mock in (patch.object(updates, "PIN", self.pin),
+                     patch.object(snapshot, "V2_INVENTORY", self.pin["inventory_sha256"]),
+                     patch.dict(os.environ, KJV_STUDY_OFFLINE="0")):
+            mock.start()
+            self.addCleanup(mock.stop)
+        snapshot.install(self.root)
+
+    def serve(self, manifest):
+        def open_url(request, timeout):
+            if request.full_url == updates.UPSTREAM:
+                return io.BytesIO(json.dumps(manifest).encode())
+            self.assertEqual(request.full_url,
+                             f"https://github.com/barnosho/kjv-sermon-study/releases/download/"
+                             f"{manifest['tag']}/library.zip.001")
+            return (self.root / "library.zip.001").open("rb")
+        return patch("urllib.request.urlopen", side_effect=open_url)
+
+    def test_chat_checks_each_time_but_no_reinstall_and_no_query_sent(self):
+        with self.serve(self.pin) as web, patch.object(snapshot, "install") as install:
+            updates.start()
+            updates.prepare(study=True)
+            updates.prepare(study=False)
+            updates.start()
+            self.assertEqual(web.call_count, 2)
+            for request in web.call_args_list:
+                self.assertEqual(request.args[0].full_url,
+                                 "https://raw.githubusercontent.com/barnosho/kjv-sermon-study/main/snapshot.json")
+            install.assert_not_called()
+
+    def test_fork_with_old_pin_upgrades_without_changing_checkout(self):
+        (self.lib / "release.json").unlink()  # Original v2 installation
+        notes = self.root / "AGENTS.md"
+        notes.write_text("custom instructions")
+        tracked = self.root / "snapshot.json"
+        tracked.write_text(json.dumps(self.pin))
+        for n in (3, 4):
+            release = self.package(n)
+            with self.serve(release) as web:
+                updates.start()
+                self.assertEqual(web.call_count, 2)
+            self.assertEqual(updates.local_manifest(), release)
+            self.assertEqual(notes.read_text(), "custom instructions")
+            self.assertEqual(json.loads(tracked.read_text()), self.pin)
+        self.assertEqual(len(list(self.root.glob(".snapshot-backup-*/library"))), 3)
+        updates.select(self.pin)  # Simulate another CLI process on the unchanged fork.
+        with self.serve(self.pin) as web:
+            updates.start()
+            self.assertEqual(web.call_count, 1)
+        updates.prepare(study=False)
+        self.assertEqual(snapshot.MANIFEST["tag"], "library-v4")
+        snapshot.verify()
+        updates.setup(self.root)
+        self.assertEqual(updates.local_manifest(), release)
+
+    def test_first_study_installs_latest_and_fallback_uses_cache(self):
+        self.lib.rename(self.root / "previous")
+        with self.serve(self.package(3)) as web:
+            updates.prepare(study=True)
+            updates.prepare(study=True)
+            self.assertEqual(web.call_count, 2)
+            self.assertEqual(updates.local_manifest()["tag"], "library-v3")
+            stamp = self.root / ".snapshot-checked"
+            os.utime(stamp, (1, 1))
+            updates.prepare(study=True)
+            self.assertEqual(web.call_count, 3)
+
+    def test_failed_or_disabled_check_keeps_last_install_and_retries_next_chat(self):
+        with patch.object(updates, "fetch", side_effect=OSError("offline")) as web:
+            updates.start()
+            updates.prepare(study=True)
+            updates.start()
+            self.assertEqual(web.call_count, 2)
+            with patch.dict(os.environ, KJV_STUDY_OFFLINE="1"):
+                updates.start()
+                updates.prepare(study=True)
+                self.assertEqual(web.call_count, 2)
+        snapshot.require_current()
+
+    def test_corrupt_download_does_not_replace_searchable_library(self):
+        release = self.package(3)
+        (self.root / "library.zip.001").write_bytes(b"partial")
+        with self.serve(release), patch("time.sleep"):
+            updates.start()
+        self.assertEqual(updates.local_manifest(), self.pin)
+        snapshot.verify()
+
+    def test_unknown_format_and_bad_manifest_do_not_install(self):
+        with patch.object(snapshot, "install") as install:
+            for changes in (dict(reader_format=2), dict(tag="../invalid"), dict(recordings=True),
+                            dict(zip_sha256="../hash"), dict(parts=[]), dict(download_bytes=30),
+                            dict(inventory_sha256="a" * 64)):
+                with self.subTest(changes=changes), self.serve(dict(self.pin, **changes)):
+                    updates.start()
+                    snapshot.require_current()
+            install.assert_not_called()
+
+    def test_refuse_receipt_not_bound_to_installed_data(self):
+        (self.lib / "release.json").write_text(json.dumps(self.package(3)))
+        with self.assertRaisesRegex(ValueError, "receipt does not match"):
+            updates.prepare(study=False)
 
 
 if __name__ == "__main__":

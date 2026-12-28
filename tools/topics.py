@@ -13,12 +13,25 @@ SOURCE = ROOT / "curation" / "topics.tsv"
 MAP = LIB / "topics.json"
 
 
+def topic_map():
+    if not MAP.is_file():
+        raise ValueError("Missing topic map. Check python3 bible.py verify.")
+    data = json.loads(MAP.read_text(encoding="utf-8"))
+    # A fork can add search aliases without replacing the installed topic index.
+    if SOURCE.is_file():
+        with SOURCE.open(encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f, delimiter="\t"):
+                name = row["topic"]
+                terms = row["terms"].split("|")
+                if name in data:
+                    data[name]["terms"] = list(dict.fromkeys(data[name]["terms"] + terms))
+                else:
+                    data[name] = dict(row, terms=terms, passages=row["passages"].split("|"))
+    return data
+
+
 def topics():
-    with SOURCE.open(encoding="utf-8", newline="") as f:
-        for x in csv.DictReader(f, delimiter="\t"):
-            x["terms"] = x["terms"].split("|")
-            x["passages"] = x["passages"].split("|")
-            yield x
+    return topic_map().values()
 
 
 def expand(q):
@@ -34,13 +47,11 @@ def expand(q):
 
 
 def show(q):
-    if not MAP.is_file():
-        raise ValueError("Missing topic map. Check python3 bible.py verify.")
-    data = json.loads(MAP.read_text(encoding="utf-8"))
+    data = topic_map()
     c = supplements.attach(connect())
     cached = c.execute("SELECT value FROM supplement.meta WHERE key='topics'").fetchone()
     for name, matches in json.loads(cached[0]).items():
-        if name in data:
+        if name in data and "matches" in data[name]:
             data[name]["matches"].extend(matches)
             data[name]["matches"].sort(key=lambda m: (-m[1], m[0]))
     found = 0
@@ -48,6 +59,9 @@ def show(q):
         if q and not any(norm(q) in norm(term) for term in [name] + t["terms"] + t["passages"]):
             continue
         found += 1
+        if "matches" not in t:
+            print(f'{name}  ·  local subject, use locate --subject "{name}"')
+            continue
         print(f"{name}  ·  {len(t['matches'])} candidate recordings")
         if not q:
             continue

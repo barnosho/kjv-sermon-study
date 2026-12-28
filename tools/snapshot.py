@@ -3,6 +3,7 @@
 import hashlib
 import http.client
 import json
+import os
 import re
 import shutil
 import sqlite3
@@ -11,7 +12,7 @@ import tempfile
 import time
 import urllib.request
 import zipfile
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 from tools.core import LIB, ROOT, connect
@@ -20,6 +21,7 @@ RELEASES = "https://github.com/barnosho/kjv-sermon-study/releases/download"
 MANIFEST = json.loads((ROOT / "snapshot.json").read_bytes())
 CACHE = ROOT / (".snapshot-" + MANIFEST["zip_sha256"])
 V1_INVENTORY = "a1f0d8763ae015ccadff350ff13d1a3e99113dbfdf1a1e5e96fcc76dcee30b5e"
+V2_INVENTORY = "e0b7d66cea0c830ab697c71e1ae6ffc5e62956cb94ac2d7ea1623a57a8548ba0"
 DATABASES = ("study.sqlite3", "supplements/study.sqlite3")
 REQUIRED = {
     *DATABASES, "catalog.jsonl", "supplements/catalog.jsonl",
@@ -102,7 +104,11 @@ def inventory(raw):
     check(hashlib.sha256(raw).hexdigest() == MANIFEST["inventory_sha256"],
           "Unexpected inventory. Use a fresh checkout for a different snapshot.")
     files = json.loads(raw)
-    check(len(files) == MANIFEST["files"] and REQUIRED <= files.keys(), "Incomplete inventory.")
+    check(isinstance(files, dict) and len(files) == MANIFEST["files"] and REQUIRED <= files.keys(),
+          "Incomplete inventory.")
+    check(all(isinstance(v, list) and len(v) == 2 and type(v[0]) is int and v[0] >= 0
+              and isinstance(v[1], str) and re.fullmatch(r"[a-f0-9]{64}", v[1])
+              for v in files.values()), "Invalid inventory entry.")
     check(sum(v[0] for v in files.values()) == MANIFEST["expanded_bytes"], "Wrong total size.")
     for name in files.keys() - REQUIRED:
         check(re.fullmatch(r"captions/([0-9a-f]{2})/\1[0-9a-f]{14}\.vtt\.gz", name),
@@ -143,7 +149,11 @@ def probe(root):
     ids, digests = set(), set()
     passages = 0
     for name in DATABASES:
-        with closing(connect(root / name)) as c:
+        try:
+            db = connect(root / name)
+        except SystemExit as exc:
+            raise ValueError(f"Incompatible release database: {name}") from exc
+        with closing(db) as c:
             rows = c.execute(
                 "SELECT id, digest FROM sermons WHERE local=1 AND duplicate_of IS NULL AND excluded IS NULL"
             ).fetchall()
@@ -157,6 +167,15 @@ def probe(root):
             passages += c.execute("SELECT count(*) FROM passages").fetchone()[0]
             check(c.execute("SELECT 1 FROM spoken WHERE spoken MATCH 'faith' LIMIT 1").fetchone(),
                   f"Full-text search failed in {name}.")
+    # Check the two saved-note indexes before activating a new data format.
+    for name, query in (
+        ("arguments", "SELECT a.sid, a.speaker, a.claim, s.url FROM arguments a "
+                      "JOIN sources s ON s.id=a.sid LIMIT 0"),
+        ("evidence", "SELECT sid, start, pivot, relation, connector FROM moves LIMIT 0"),
+    ):
+        path = root / "arguments" / f"{name}.sqlite3"
+        with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as c:
+            c.execute(query)
     check(len(ids) == MANIFEST["recordings"] and passages == MANIFEST["passages"],
           "Coverage differs from the pinned library.")
     return f"{len(ids):,} indexed transcripts and {passages:,} passages"
@@ -173,10 +192,10 @@ def installed_inventory():
 def require_current():
     """Cheap freshness check for searches. Full verification is a separate command."""
     if not LIB.exists() and not LIB.is_symlink():
-        raise ValueError("Install the study library with python3 bible.py setup")
+        raise ValueError("Install the study library with python3 bible.py start")
     raw = installed_inventory()
     check(hashlib.sha256(raw).hexdigest() == MANIFEST["inventory_sha256"],
-          "The installed library does not match this checkout. Run python3 bible.py setup.")
+          "The installed library does not match this checkout. Run python3 bible.py start.")
     for name in REQUIRED:
         path = LIB / name
         check(path.is_file() and path.resolve() == path,
@@ -194,15 +213,18 @@ def verify():
     print(f"Verified {len(files):,} files. Ready with {probe(LIB)}.")
 
 
-def activate(dest, upgrade):
+def activate(dest, previous):
     """Keep the previous managed library intact, even if the second rename fails."""
     backup = None
-    if upgrade:
+    if previous is not None:
         raw = installed_inventory()
-        check(hashlib.sha256(raw).hexdigest() == V1_INVENTORY, "Library changed during setup.")
-        for name in json.loads(raw):
+        check(hashlib.sha256(raw).hexdigest() == previous, "Library changed during setup.")
+        files = json.loads(raw)
+        check(isinstance(files, dict) and "study.sqlite3" in files, "Invalid prior inventory.")
+        for name in files:
             path = LIB / name
-            check(path.is_file() and path.resolve() == path, f"Missing or linked v1 file {name}")
+            check(path.is_relative_to(LIB) and path.is_file() and path.resolve() == path,
+                  f"Missing or linked prior file {name}")
         backup = Path(tempfile.mkdtemp(prefix=".snapshot-backup-", dir=ROOT)) / "library"
     try:
         if backup is not None:
@@ -217,13 +239,42 @@ def activate(dest, upgrade):
         print(f"Previous library preserved in {backup.relative_to(ROOT)}.")
 
 
-def install(folder=None):
-    existing = LIB.exists() or LIB.is_symlink()
-    upgrade = (existing and hashlib.sha256(installed_inventory()).hexdigest() == V1_INVENTORY
-               and MANIFEST["tag"] == "library-v2")
-    if existing and not upgrade:
-        verify()
-        return
+@contextmanager
+def install_lock():
+    """Serialize cache and library changes. Closing the handle releases the OS lock."""
+    path = ROOT / ".snapshot-install.lock"
+    check(not path.is_symlink() and (not path.exists() or path.is_file()),
+          "Refusing an invalid setup lock file.")
+    # Keep the same lock file between runs so two processes cannot lock different inodes.
+    with path.open("a+b") as lock:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as err:
+            raise ValueError("Cannot lock study library. Another setup may be running. Retry shortly.") from err
+        yield
+
+
+@install_lock()
+def install(folder=None, *, previous=None):
+    """Accept legacy pins or a prior inventory hash validated by the update caller."""
+    current = None
+    if LIB.exists() or LIB.is_symlink():
+        current = hashlib.sha256(installed_inventory()).hexdigest()
+        if current == MANIFEST["inventory_sha256"]:
+            verify()
+            return
+        legacy = {V1_INVENTORY: 1, V2_INVENTORY: 2}.get(current)
+        if legacy is not None:
+            tag = re.fullmatch(r"library-v([1-9][0-9]*)", MANIFEST["tag"])
+            check(tag and int(tag[1]) > legacy, "Refusing to replace a newer or same-version library.")
+        else:
+            check(current == previous, "Unexpected inventory. Use a fresh checkout for a different snapshot.")
     preflight()
     assemble(folder)
     print("Checking and installing the library ...", flush=True)
@@ -235,6 +286,9 @@ def install(folder=None):
         except zipfile.BadZipFile as err:
             raise ValueError(f"Damaged archive ({err})") from err
         summary = probe(dest)
-        activate(dest, upgrade)
-    CACHE.unlink()
+        with (dest / "release.json").open("x", encoding="utf-8") as receipt:
+            json.dump(MANIFEST, receipt, indent=2)
+            receipt.write("\n")
+        activate(dest, current)
+    CACHE.unlink(missing_ok=True)
     print(f"Ready with {summary}.")

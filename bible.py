@@ -322,6 +322,9 @@ def status(c, a):
     def one(sql):
         return c.execute(sql).fetchone()[0]
 
+    from tools.snapshot import MANIFEST
+
+    print("Library release", MANIFEST["tag"])
     print("KJV verses", one("SELECT count(*) FROM verses"))
     print("Archive entries", one("SELECT count(*) FROM main.sermons"))
     print("Supplemental entries", one("SELECT count(*) FROM supplement.sermons"))
@@ -366,9 +369,10 @@ def main():
     from tools.claims.reader import register
 
     register(sub)
+    sub.add_parser("start", help="Check the original project for sermon updates and prepare this chat")
     setup = sub.add_parser("setup", help="Download and verify the pinned search library once")
     setup.add_argument("--from-dir", help="Use previously downloaded release parts instead")
-    sub.add_parser("verify", help="Check all installed files against the pinned snapshot")
+    sub.add_parser("verify", help="Check all files against the active release")
     for cmd, help_, fn in [
         ("read", "Print a KJV chapter, verse or range", scripture),
         ("find", "Search the KJV", find),
@@ -440,17 +444,17 @@ def main():
         elif cmd in ("verse", "search"):
             p.add_argument("--all", action="store_true", help="allow several results per sermon")
     a = parser.parse_args()
-    if a.command in ("setup", "verify"):
-        from tools.snapshot import install, verify
+    from tools import updates
 
-        if a.command == "setup":
-            install(a.from_dir)
-        else:
-            verify()
-        return
-    from tools.snapshot import require_current
+    if a.command == "start":
+        return updates.start()
+    if a.command == "setup":
+        return updates.setup(a.from_dir)
+    updates.prepare(study=a.command not in ("status", "verify", "vectors"))
+    if a.command == "verify":
+        from tools.snapshot import verify
 
-    require_current()
+        return verify()
     if getattr(a, "claim_tool", False):
         from tools.claims.reader import execute
 
