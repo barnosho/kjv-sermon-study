@@ -1,0 +1,12 @@
+/library/
+/personal/
+/.snapshot-*
+*.sqlite*
+*.mp4
+*.vtt*
+*.zip*
+__pycache__/
+.venv/
+.DS_Store
+.env
+.env.*

@@ -1,0 +1,103 @@
+{
+  "tag": "library-v1",
+  "recordings": 12162,
+  "passages": 521479,
+  "caption_files": 12293,
+  "files": 12300,
+  "expanded_bytes": 1826441206,
+  "inventory_sha256": "a1f0d8763ae015ccadff350ff13d1a3e99113dbfdf1a1e5e96fcc76dcee30b5e",
+  "download_bytes": 890556819,
+  "parts": [
+    {
+      "name": "library.zip.001",
+      "size": 50331648,
+      "sha256": "136abd6b154669b3977147c06b849f8ea7e02778f36532e778c8d7cf0ab36702"
+    },
+    {
+      "name": "library.zip.002",
+      "size": 50331648,
+      "sha256": "3d3ce871275c315d4e7d05f545efedc0a2517dafdd4aba7c73d39b63211dff73"
+    },
+    {
+      "name": "library.zip.003",
+      "size": 50331648,
+      "sha256": "08b9ff3f943de323fed4567a4c683fc3af6c6b516b3530239948d984b12085fe"
+    },
+    {
+      "name": "library.zip.004",
+      "size": 50331648,
+      "sha256": "7c41257e887c08b9a3030511eb5e281e7fff72f575f67de457fa89de253a12cd"
+    },
+    {
+      "name": "library.zip.005",
+      "size": 50331648,
+      "sha256": "7d478731c1b14bdf4e077603f82135262d8b97aafc5a4339a38f7395c408baf9"
+    },
+    {
+      "name": "library.zip.006",
+      "size": 50331648,
+      "sha256": "2e630191c9bd132137654db28206d3cd0a1fcbc64882b00460a7bd75fd5493d1"
+    },
+    {
+      "name": "library.zip.007",
+      "size": 50331648,
+      "sha256": "cb9dbe5f3079e120ef162328bf170ddcc54c1e5d26117f63f3497ecb409a8fd0"
+    },
+    {
+      "name": "library.zip.008",
+      "size": 50331648,
+      "sha256": "b6bccea8d90488f7275b6ca2f2eb04c52c63b8f71ae4157448b15f35e3c0f799"
+    },
+    {
+      "name": "library.zip.009",
+      "size": 50331648,
+      "sha256": "b4e32729cbb1a9369682007b0d873fde087a1c91333725d0a50e9caa466db9eb"
+    },
+    {
+      "name": "library.zip.010",
+      "size": 50331648,
+      "sha256": "e092da44750b046bac3e0dc8892a1b8d486e292829990e9132e45d03008b7f98"
+    },
+    {
+      "name": "library.zip.011",
+      "size": 50331648,
+      "sha256": "0f42230f1e8119a22687324ccfa267e8d628867d3e66d8ac29ad0bf47e71b725"
+    },
+    {
+      "name": "library.zip.012",
+      "size": 50331648,
+      "sha256": "4780dc9bbd4459409aada2a29d4c234f98635d493aa15156e839d215970db246"
+    },
+    {
+      "name": "library.zip.013",
+      "size": 50331648,
+      "sha256": "28b1fe1f39cc17f255872a6067888d1bb017177bfdf04747da62eaf9d4f6e129"
+    },
+    {
+      "name": "library.zip.014",
+      "size": 50331648,
+      "sha256": "a986181a4d81bef788cea8f3e3ec9aab089802d527a1504bb80aee3cec299d20"
+    },
+    {
+      "name": "library.zip.015",
+      "size": 50331648,
+      "sha256": "f3b8f5b31c826bef7667b62dd63e250780b78e2abe3742053ad69a804df4452f"
+    },
+    {
+      "name": "library.zip.016",
+      "size": 50331648,
+      "sha256": "dd8f787e59d854f92397b34cf13e36b95917f279fe117e4fcc210c5f4fd2697b"
+    },
+    {
+      "name": "library.zip.017",
+      "size": 50331648,
+      "sha256": "aa0f53e792c6ac0774938ef4ca2fbcbf34c00861d4fd54c0e16712976ee79650"
+    },
+    {
+      "name": "library.zip.018",
+      "size": 34918803,
+      "sha256": "1501e82038804e4e7afa583b8174fe4bb688ea44191696143e8963503849a470"
+    }
+  ],
+  "zip_sha256": "8cc0395e6a3f4dcfef25cc230769ee8442e68e93d22be53abfe772372a136728"
+}

@@ -1,0 +1,66 @@
+"""Read the topical concordance. These labels never assert anyone's position."""
+
+from __future__ import annotations
+
+import csv
+import json
+import re
+
+from tools.core import LIB, ROOT, clock, connect, norm
+
+SOURCE = ROOT / "curation" / "topics.tsv"
+MAP = LIB / "topics.json"
+
+
+def topics():
+    with SOURCE.open(encoding="utf-8", newline="") as f:
+        for x in csv.DictReader(f, delimiter="\t"):
+            x["terms"] = x["terms"].split("|")
+            x["passages"] = x["passages"].split("|")
+            yield x
+
+
+def expand(q):
+    text = " " + re.sub("[^a-z0-9]+", " ", q.lower()) + " "
+    related = []
+    for t in topics():
+        if any(
+            " " + re.sub("[^a-z0-9]+", " ", s.lower()) + " " in text
+            for s in t["terms"] + [t["topic"]]
+        ):
+            related.extend(t["terms"] + [t["topic"]])
+    return list(dict.fromkeys(related))
+
+
+def show(q):
+    if not MAP.is_file():
+        raise ValueError("Missing topic map. Check python3 bible.py verify.")
+    data = json.loads(MAP.read_text(encoding="utf-8"))
+    c = connect()
+    found = 0
+    for name, t in data.items():
+        if q and not any(norm(q) in norm(term) for term in [name] + t["terms"] + t["passages"]):
+            continue
+        found += 1
+        print(f"{name}  ·  {len(t['matches'])} candidate recordings")
+        if not q:
+            continue
+        if t["study"]:
+            print("  Read doctrine/" + t["study"] + ".md")
+        print("  " + ", ".join(t["passages"]))
+        seen = set()
+        for sid, _, start, n, k in t["matches"]:
+            row = c.execute(
+                "SELECT * FROM sermons WHERE id=? AND local=1 AND excluded IS NULL", (sid,)
+            ).fetchone()
+            if not row or row["preacher"] in seen or row["duration"] < 1200:
+                continue
+            print(
+                f"  {sid} @ {clock(start)}  {row['preacher']} · {row['title']}  ({n} matching sections, {k} passage links)"
+            )
+            seen.add(row["preacher"])
+            if len(seen) >= 5:
+                break
+    if not found:
+        print("No mapped subject. Search the full sermons with python3 bible.py search instead.")
+    c.close()
