@@ -1,8 +1,8 @@
 # Possible shared wording
 
-[Review 237 pairs](shared-wording.tsv) involving 460 recording IDs. Two sermons may repeat a reading or outline, and separate copies of one sermon may have different captions. Verify each speaker, date and context before treating a pair as independent evidence. This review leaves every recording and attribution unchanged.
+[Review 231 pairs](shared-wording.tsv) involving 451 recording IDs. Two sermons may repeat a reading or outline, and separate copies of one sermon may have different captions. Verify each speaker, date and context before treating a pair as independent evidence. This review leaves every recording and attribution unchanged.
 
-The audit read 12,162 usable primary caption texts. Exact copies already linked in the catalog are outside this comparison. Of the primary texts, 10,730 were long enough to contain 450 distinct 9-word phrases. The search compared 1,097 candidate pairs in full.
+This table retains pairs from the archive audit when both recordings belong to the 11,913 distinct archive texts in this release. The comparison skips exact copies already linked in the catalog. It does not cover the 881 channel supplements.
 
 - Words come from caption blocks in sequence, independent of cue boundaries, capitalization and punctuation. Unicode text is normalized with NFKC and case folding. Apostrophes are removed before splitting on nonletters and nondigits.
 - Candidates share at least eight of the 64 smallest distinct CRC32 values for consecutive 9-word phrases in each text. Sampling can miss pairs. Hashes alone cannot put a pair in the report.

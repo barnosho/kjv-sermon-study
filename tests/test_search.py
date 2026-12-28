@@ -25,10 +25,12 @@ class SearchTests(unittest.TestCase):
         lines = self.cli("status").splitlines()
         for expected in (
             "KJV verses 31102",
-            "Searchable captions including copies 12293",
-            "Distinct indexed transcripts 12162",
-            "Indexed passages 521479",
-            "Candidate Scripture links 793600",
+            "Supplemental entries 881",
+            "Total entries 14984",
+            "Searchable captions including copies 12925",
+            "Distinct indexed transcripts 12794",
+            "Indexed passages 559603",
+            "Candidate Scripture links 863778",
             "Pending or failed captions 0",
         ):
             self.assertIn(expected, lines)
@@ -49,6 +51,50 @@ class SearchTests(unittest.TestCase):
         self.assertIn(".mp4#t=1036", text)
         self.assertIn("17:21 He was justified by works before man.", text)
         self.assertNotIn("\n17:25 ", text)
+
+    def test_supplement_search_and_context(self):
+        sid = "019a836d310387cf"
+        hit = self.cli("locate", "obey your parents", "--reference", "Ephesians 6:1",
+                       "--preacher", "Taverner", "--id", sid)
+        self.assertIn(sid, hit)
+        self.assertIn("Ian Taverner", hit)
+        self.assertIn("+ words", hit)
+        self.assertIn("Ephesians 6:1", self.cli("outline", sid))
+        self.assertEqual(json.loads(self.cli("label", sid))["archive"]["id"], sid)
+        text = self.cli("context", sid, "5", "--around", "5")
+        self.assertIn("https://www.youtube.com/watch?v=SRa53TuFZfI&t=5", text)
+        self.assertIn("00:05 Bible reads", text)
+
+    def test_channel_links(self):
+        for sid, preacher, url in (
+            ("337d8c69efa86f13", "Steven Anderson", "https://nifb.app/vid_01m56hev37mxa4kpnpezfa5d2b?t=90"),
+            ("6bff63b45d0f15c3", "Jonathan Shelley", "https://godresource.com/video/SKRLsiRypu1?t=90"),
+            ("5b820c61cba64b51", "Bruce Mejia", "https://videohaven.com/videos/watch/6a82fbc9-1bb0-48da-937d-3113a591d2c6?start=90"),
+        ):
+            with self.subTest(preacher=preacher):
+                text = self.cli("context", sid, "1:30", "--around", "15")
+                self.assertIn(preacher, text)
+                self.assertIn(url, text)
+
+    def test_catalog_scope(self):
+        for name in ("Jimenez", "Verity", "Pozarnsky"):
+            with self.subTest(name=name):
+                self.assertIn("No matches", self.cli("titles", "--preacher", name))
+        entries = self.cli("titles", "Victim Mentality", "--preacher", "Shelley")
+        self.assertIn("6bff63b45d0f15c3", entries)
+        self.assertNotIn("9d352c1406c779a1", entries)  # superseded uncaptioned listing
+
+    def test_excluded_sources_are_unavailable_even_by_id(self):
+        for sid in ("11dbef552f00c63b", "a17603fc0c0f6864", "0097c13b861ddd63"):
+            with self.subTest(sid=sid):
+                self.assertFalse((ROOT / "library" / "captions" / sid[:2] / (sid + ".vtt.gz")).exists())
+                for args in (("context", sid, "0:01"), ("dossier", sid)):
+                    result = subprocess.run(
+                        [sys.executable, "-B", "-X", "utf8", "bible.py", *args],
+                        cwd=ROOT, capture_output=True, encoding="utf-8", timeout=60,
+                    )
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("Unknown or ambiguous", result.stderr + result.stdout)
 
     def test_locate_keeps_the_later_explanation(self):
         sid = "f2c15b4b13b06bce"

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+from itertools import chain
 
+from tools import supplements
 from tools.core import LIB, catalog, clock, norm
 
 
@@ -30,7 +32,7 @@ def review(c, a):
 
 def label(sid):
     row = next((x for x in read_labels() if x["id"] == sid), None)
-    r = next((x for x in catalog() if x["id"] == sid), None)
+    r = next((x for x in chain(supplements.catalog(), catalog()) if x["id"] == sid), None)
     print(json.dumps({"project": row, "archive": r}, ensure_ascii=False, indent=2))
     return 1
 
@@ -41,9 +43,12 @@ def outline(c, s):
     sid = s["duplicate_of"] or s["id"]
     names = dict(c.execute("SELECT DISTINCT book_id,book FROM verses"))
     passages = {}
+    prefix = "supplement." if c.execute(
+        "SELECT 1 FROM supplement.sermons WHERE id=?", (sid,)
+    ).fetchone() else "main."
     for start, book, ch, v, kind in c.execute(
-        """SELECT p.start,r.book_id,r.chapter,r.verse,r.kind FROM refs r
-         JOIN passages p ON p.id=r.passage WHERE p.sermon=? ORDER BY p.start,r.book_id,r.chapter,r.verse""",
+        f"""SELECT p.start,r.book_id,r.chapter,r.verse,r.kind FROM {prefix}refs r
+         JOIN {prefix}passages p ON p.id=r.passage WHERE p.sermon=? ORDER BY p.start,r.book_id,r.chapter,r.verse""",
         (sid,),
     ):
         ref = names[book] + " " + str(ch) + (":" + str(v) if v else "")
@@ -76,7 +81,7 @@ def reviewed(c, b, ch, lo, hi, where, params):
             if book != b or chapter != ch or l > hi or h < lo:
                 continue
             r = c.execute(
-                "SELECT * FROM sermons s WHERE s.id=? AND s.local=1 AND s.excluded IS NULL" + where,
+                "SELECT * FROM study_sermons s WHERE s.id=? AND s.local=1 AND s.excluded IS NULL" + where,
                 (x["id"], *params),
             ).fetchone()
             if r is None:

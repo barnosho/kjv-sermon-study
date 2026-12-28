@@ -6,6 +6,7 @@ import csv
 import json
 import re
 
+from tools import supplements
 from tools.core import LIB, ROOT, clock, connect, norm
 
 SOURCE = ROOT / "curation" / "topics.tsv"
@@ -36,7 +37,12 @@ def show(q):
     if not MAP.is_file():
         raise ValueError("Missing topic map. Check python3 bible.py verify.")
     data = json.loads(MAP.read_text(encoding="utf-8"))
-    c = connect()
+    c = supplements.attach(connect())
+    cached = c.execute("SELECT value FROM supplement.meta WHERE key='topics'").fetchone()
+    for name, matches in json.loads(cached[0]).items():
+        if name in data:
+            data[name]["matches"].extend(matches)
+            data[name]["matches"].sort(key=lambda m: (-m[1], m[0]))
     found = 0
     for name, t in data.items():
         if q and not any(norm(q) in norm(term) for term in [name] + t["terms"] + t["passages"]):
@@ -51,7 +57,7 @@ def show(q):
         seen = set()
         for sid, _, start, n, k in t["matches"]:
             row = c.execute(
-                "SELECT * FROM sermons WHERE id=? AND local=1 AND excluded IS NULL", (sid,)
+                "SELECT * FROM study_sermons WHERE id=? AND local=1 AND excluded IS NULL", (sid,)
             ).fetchone()
             if not row or row["preacher"] in seen or row["duration"] < 1200:
                 continue

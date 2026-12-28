@@ -1,6 +1,8 @@
 # Sermon arguments
 
-Saved readings cover selected sermon sections. The full caption search covers all 12,162 distinct texts. If a search of the saved arguments comes up empty, use `locate` to search the captions.
+Use `locate` to search all **12,794 distinct caption texts**. That includes 11,913 archive texts and 881 channel supplements.
+
+The `arguments` command searches 29,822 saved notes from selected archive sections. The `leads` command searches wording that may signal an argument in the 11,913 archive texts. Neither command covers the supplements. For a channel sermon or a point the notes missed, use `locate` and read the surrounding captions with `context`.
 
 After setup, run these commands from the repository root to compare a note with the preacher’s words and the [KJV](../scripture/README.md).
 

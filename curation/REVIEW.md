@@ -19,9 +19,7 @@ See the [reviewed recordings](DECISIONS.md) and [coverage report](../COVERAGE.md
 | `ebdd206cf31578c6` | Corbin Ressl · Stubborn and Rebellious | competing site records | [Captions](https://www.kjv1611only.com/video/02preaching/Sermons_Deacon_Ressl/Stubborn_%26_Rebellious.vtt) |
 | `3fbe93ce14421570` | Corbin Ressl · The Life of Hezekiah — His Heredity | competing site records | [Captions](https://www.kjv1611only.com/video/02preaching/Sermons_Deacon_Ressl/The_Life_Of_Hezekiah_His_Heredity.vtt) |
 | `7046968946ba72ea` | David Berzins · Debunking Calvinism Total Depravity Part 1 | competing site records | [Withheld](https://www.kjv1611only.com/video/02preaching/Sermons_Pastor_Berzins/Debunking_Calvinism_Total_Depravity_Part_1.vtt) |
-| `28afdb4c357eb9a3` | David Berzins · The Bible Teaches Fundamentalism | competing site records | [Captions](https://www.kjv1611only.com/video/02preaching/RHPC/2023/Pastor_Berzins.vtt) |
 | `b163593be6ce2a76` | Dillon Awes · TULIP Debunked | competing site records | [Captions](https://www.kjv1611only.com/video/02preaching/Sermons_Bro_Awes/TULIP_Exposed.vtt) |
-| `11dbef552f00c63b` | Jared Pozarnsky · Four Lessons for the First-Generation Christian | competing site records | [Captions](https://www.kjv1611only.com/video/02preaching/RHPC/2023/Pastor_Pozarnsky.vtt) |
 | `aea60a891a5a1ffb` | Jonathan Shelley · Shiny Happy People Part 3 Homeschooling | competing site records | [Withheld](https://www.kjv1611only.com/video/02preaching/Sermons_Pastor_Shelley/Shiny_Happy_People_Part_3_Homeschooling.vtt) |
 | `6ae07a6779ce388b` | Jonathan Shelley · The Devils Influence Part 1 Anger | competing site records, possible partial transcript | [Captions](https://www.kjv1611only.com/video/02preaching/Sermons_Pastor_Shelley/The_Devils_Influence_Part_1_Anger.vtt) |
 | `119d48671d97f66b` | Matthew Stucky · Matthew 3 13-17 The Baptism Of Jesus | competing site records | [Withheld](https://www.kjv1611only.com/video/02preaching/Sermons_Bro_Stucky/Matthew_3_13-17_The_Baptism_Of_Jesus.vtt) |
@@ -131,13 +129,10 @@ See the [reviewed recordings](DECISIONS.md) and [coverage report](../COVERAGE.md
 | `7ca2a2670fbb38f6` | Unconfirmed speaker · Nepali | speaker unconfirmed | [Captions](https://www.kjv1611only.com/video/01salvation/Nepali.vtt) |
 | `195e34d3de0e0f7d` | Unconfirmed speaker · Normal People Are Vexed By Seeing Sodomites And Cross Dressers 11 26 2025 | speaker unconfirmed | [No captions](https://www.kjv1611only.com/video/02preaching/Normal_People_Are_Vexed_By_Seeing_Sodomites_And_Cross_Dressers_11_26_2025.mp3) |
 | `3c99e07d21db2ff3` | Unconfirmed speaker · Norwegian | speaker unconfirmed | [Captions](https://www.kjv1611only.com/video/01salvation/Norwegian.vtt) |
-| `de1d92ccb24be0ef` | Unconfirmed speaker · Not Being Offended | speaker unconfirmed | [Captions](https://www.kjv1611only.com/video/02preaching/__SFBCVancouver/Not_Being_Offended.vtt) |
 | `207249463c4f1d40` | Unconfirmed speaker · OSAS Proof | speaker unconfirmed | [Captions](https://www.kjv1611only.com/video/02preaching/__SFBCIndianapolis/OSAS_Proof_John_3_15_16_Chinese_10_6_2025.vtt) |
 | `5132ff15997e1046` | Unconfirmed speaker · OSAS Proof John 1:12-13 | speaker unconfirmed | [Captions](https://www.kjv1611only.com/video/02preaching/__SFBCIndianapolis/Osas_Proof_John_1_12-13_Chinese_10_5_2025.vtt) |
 | `d682edba38ec6d88` | Unconfirmed speaker · Old Testament Symbols of Soulwinning | speaker unconfirmed | [Captions](https://www.kjv1611only.com/video/02preaching/Old_Testament_Symbols_Of_Soulwinning_10_27_2025.vtt) |
 | `f5a541b86c1396d8` | Unconfirmed speaker · Oriya | speaker unconfirmed | [Withheld](https://www.kjv1611only.com/video/01salvation/Oriya.vtt) |
-| `cdf80711596b9332` | Unconfirmed speaker · Pastor Jimenez | speaker unconfirmed | [No captions](https://www.kjv1611only.com/video/01salvation/Pastor_Jimenez.mp3) |
-| `86ba74a419d4ff18` | Unconfirmed speaker · Pastor Jimenez 2 | speaker unconfirmed | [No captions](https://www.kjv1611only.com/video/01salvation/Pastor_Jimenez_2.mp3) |
 | `dd72245aa05c66ad` | Unconfirmed speaker · Pastor Robertson | speaker unconfirmed | [No captions](https://www.kjv1611only.com/video/01salvation/Pastor_Robertson.mp4) |
 | `b33ee22f14e4ffca` | Unconfirmed speaker · Pastor's Doing Right in God's Sight | speaker unconfirmed | [Captions](https://www.kjv1611only.com/video/02preaching/__Stedfast_Baptist_Church/Pastor_s_Doing_Right_in_God_s_Sight.vtt) |
 | `34d3cbc8931ae9f1` | Unconfirmed speaker · Polish | speaker unconfirmed | [Captions](https://www.kjv1611only.com/video/01salvation/Polish.vtt) |
@@ -173,7 +168,6 @@ See the [reviewed recordings](DECISIONS.md) and [coverage report](../COVERAGE.md
 | `fead12eda571a675` | Unconfirmed speaker · Spelling Bee | speaker unconfirmed | [Captions](https://www.kjv1611only.com/video/02preaching/__Stedfast_Baptist_Church/Spelling_Bee.vtt) |
 | `539f9fbb41d85e9f` | Unconfirmed speaker · Swahili | speaker unconfirmed | [Withheld](https://www.kjv1611only.com/video/01salvation/Swahili.vtt) |
 | `2fb254c9b538b34a` | Unconfirmed speaker · Swedish | speaker unconfirmed | [Captions](https://www.kjv1611only.com/video/01salvation/Swedish.vtt) |
-| `56bf852e6cdc0bb3` | Unconfirmed speaker · Tagalog | speaker unconfirmed | [Captions](https://www.kjv1611only.com/video/01salvation/Tagalog.vtt) |
 | `d89d7ec7fbb81b05` | Unconfirmed speaker · Taglish | speaker unconfirmed | [Captions](https://www.kjv1611only.com/video/01salvation/Taglish.vtt) |
 | `a04e36a3ed1614e7` | Unconfirmed speaker · Tamil | speaker unconfirmed | [Captions](https://www.kjv1611only.com/video/01salvation/Tamil.vtt) |
 | `fa400734618d96a5` | Unconfirmed speaker · Telugu | speaker unconfirmed | [Captions](https://www.kjv1611only.com/video/01salvation/Telugu.vtt) |
@@ -234,7 +228,6 @@ See the [reviewed recordings](DECISIONS.md) and [coverage report](../COVERAGE.md
 | `120720d17df2906a` | Corbin Ressl · Mark 7 1-13 The Traditions Of The Elders | possible partial transcript | [Captions](https://www.kjv1611only.com/video/02preaching/Sermons_Deacon_Ressl/Mark_7_1-13_The_Traditions_Of_The_Elders.vtt) |
 | `57652e5ca6687e35` | Corbin Ressl · Mark 8 1-9 The Feeding Of The Four Thousand | possible partial transcript | [Captions](https://www.kjv1611only.com/video/02preaching/Sermons_Deacon_Ressl/Mark_8_1-9_The_Feeding_Of_The_Four_Thousand.vtt) |
 | `4a79bb731ea4111f` | Corbin Ressl · Rule Your Spirit | possible partial transcript | [Captions](https://www.kjv1611only.com/video/02preaching/Sermons_Deacon_Ressl/Rule_Your_Spirit.vtt) |
-| `a435babf2fdb56ab` | Corbin Ressl · The Needs Of The New IFB | possible partial transcript | [Captions](https://www.kjv1611only.com/video/02preaching/Sermons_Deacon_Ressl/The_Needs_Of_The_New_IFB.vtt) |
 | `3fba970b8497855d` | Diego Orozco · John MacArthur Esta En EL Infierno - Hno. Diego Orozco | possible partial transcript | [Captions](https://www.kjv1611only.com/video/02preaching/Sermons_Diego_Orozco/John_MacArthur_Esta_En_EL_Infierno.vtt) |
 | `1ce6e2f25f593091` | Enrique Reyes · ¿En Contra Dr Israel O En Contra De Cristo | possible partial transcript | [Captions](https://www.kjv1611only.com/video/02preaching/Sermons_Pastor_Reyes/En_Contra_Dr_Israel_O_En_Contra_De_Cristo_5_24_2026.vtt) |
 | `7b06bd4df5aae2f4` | Jonathan Shelley · 1 Thessalonians 4 | possible partial transcript | [Captions](https://www.kjv1611only.com/video/02preaching/Sermons_Pastor_Shelley/1_Thessalonians_4.vtt) |

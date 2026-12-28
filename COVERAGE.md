@@ -1,25 +1,31 @@
 # Library coverage
 
-This is a snapshot of the local preaching and salvation collections. A recording may be a sermon, a clip, a conference session or another resource. After setup, search this snapshot with `python3 bible.py titles`.
+These counts cover the [selected sources](README.md#what-the-library-covers) in library v2. A recording may be a sermon, a clip, a conference session or another resource. Search the catalog with `python3 bible.py titles`.
 
 | Measure | Count |
 |---|---:|
-| Catalog entries | 14,397 |
-| Entries without a caption link | 1,955 |
+| Catalog entries | 14,984 |
+| Entries without a caption link | 1,910 |
 | Excluded caption links | 41 |
-| Usable caption files | 12,293 |
+| Usable caption files | 12,925 |
 | Repeated copies | 131 |
-| Distinct searchable texts | 12,162 |
+| Distinct searchable texts | 12,794 |
 | Captions withheld after quality checks | 108 |
 | Caption links still missing locally | 0 |
-| Searchable passages | 521,479 |
-| Potential verse and chapter links | 793,600 |
+| Searchable passages | 559,603 |
+| Potential verse and chapter links | 863,778 |
 
-Automated checks examined 12,293 openings. The [recording review](curation/DECISIONS.md) contains 402 content decisions. 243 records still carry a [review flag](curation/REVIEW.md), including unconfirmed speakers. Use `python3 bible.py review` to see them. See [how labels work](curation/README.md).
+Automated checks examined 12,044 archive openings. The [recording review](curation/DECISIONS.md) includes 385 decisions. [Review flags](curation/REVIEW.md) apply to 236 archive entries. See `python3 bible.py review` and [how labels work](curation/README.md).
 
-Of the records flagged for review, 136 have no confirmed speaker and 68 may have only partial text. The counts can overlap. Searchable text can include introductions and incomplete services. Inspect each passage before citing it.
+Of the records flagged for review, 132 have no confirmed speaker and 67 may have only partial text. The counts can overlap. Searchable text can include introductions and incomplete services. Inspect each passage before citing it.
 
-## Archive snapshot
+## Additional recordings
+
+The December 28, 2026 update adds 881 searchable transcripts. These include 416 by Steven Anderson, 387 by Ian Taverner, 54 by Jonathan Shelley and 24 by Bruce Mejia. Nine replace archive entries that had no searchable text. The 881 recordings include seven translated sermons and five preaching classes.
+
+The additional transcripts come from NIFB App (665), VideoHaven (110), YouTube (76 livestreams and 25 regular uploads) and GodResource (5). For 162 recordings the sermon boundaries within the service are estimates. Check the speaker and the surrounding cues. See [the labeling guide](curation/README.md) for details.
+
+## Original All The Preaching scan
 
 Directory scan on 2026-12-26 UTC. The importer visited 202 folders. 0 listings failed. The site and archive supplied 12,909 matches with website labels. Original filenames remain available when a website label is missing.
 
@@ -33,41 +39,40 @@ Counts include copies and omit excluded files. Different speakers may appear in 
 
 | Index label | Searchable | Catalog | No captions | Quality issues |
 |---|---:|---:|---:|---:|
-| Steven Anderson | 4,397 | 5,819 | 1,395 | 27 |
-| Bruce Mejia | 2,246 | 2,274 | 25 | 3 |
-| Jonathan Shelley | 1,467 | 1,511 | 16 | 28 |
-| Aaron Thompson | 1,287 | 1,347 | 53 | 7 |
-| Corbin Ressl | 756 | 844 | 71 | 17 |
-| Dillon Awes | 511 | 699 | 188 | 0 |
-| Matthew Stucky | 341 | 417 | 75 | 1 |
-| Enrique Reyes | 195 | 207 | 11 | 1 |
-| Justin Zhong | 128 | 141 | 12 | 1 |
+| Steven Anderson | 4,692 | 6,103 | 1,384 | 27 |
+| Bruce Mejia | 2,250 | 2,276 | 23 | 3 |
+| Jonathan Shelley | 1,509 | 1,550 | 13 | 28 |
+| Aaron Thompson | 1,234 | 1,293 | 52 | 7 |
+| Corbin Ressl | 753 | 841 | 71 | 17 |
+| Dillon Awes | 505 | 692 | 187 | 0 |
+| Ian Taverner | 407 | 407 | 0 | 0 |
+| Matthew Stucky | 319 | 393 | 73 | 1 |
+| Enrique Reyes | 194 | 206 | 11 | 1 |
+| Justin Zhong | 130 | 143 | 12 | 1 |
 | Remy Thompson | 118 | 126 | 8 | 0 |
-| Unconfirmed speaker | 106 | 136 | 11 | 19 |
+| Unconfirmed speaker | 104 | 132 | 9 | 19 |
 | Chris Segura | 101 | 106 | 3 | 2 |
 | Ben Naim | 93 | 98 | 5 | 0 |
 | Diego Orozco | 85 | 92 | 7 | 0 |
 | Adrian Balic | 52 | 52 | 0 | 0 |
 | Jason · SFBC Spokane | 26 | 28 | 2 | 0 |
-| Multiple speakers | 22 | 23 | 1 | 0 |
 | Alexander Larson | 19 | 20 | 1 | 0 |
 | Paul · SFBC Spokane | 19 | 19 | 0 | 0 |
 | Raymond Cooper | 17 | 19 | 1 | 1 |
 | Jorge Villarreal | 15 | 15 | 0 | 0 |
+| Multiple speakers | 15 | 16 | 1 | 0 |
 | Tony Garcia | 13 | 13 | 0 | 0 |
 | Ulises Hernandez | 13 | 14 | 1 | 0 |
-| David Berzins | 12 | 13 | 0 | 1 |
 | Cameron Hall | 11 | 17 | 6 | 0 |
+| David Berzins | 11 | 12 | 0 | 1 |
 | Stephen Falco | 11 | 12 | 1 | 0 |
 | Tanner Furrh | 11 | 11 | 0 | 0 |
 | Carlos Guzman | 10 | 10 | 0 | 0 |
 | Brett Stockton | 9 | 10 | 1 | 0 |
-| Ian Taverner | 9 | 10 | 1 | 0 |
 | Rashid Jones | 9 | 9 | 0 | 0 |
 | James Cobb | 8 | 8 | 0 | 0 |
-| Jared Edge | 8 | 8 | 0 | 0 |
-| Jared Pozarnsky | 8 | 8 | 0 | 0 |
 | Alberto Hernandez | 7 | 7 | 0 | 0 |
+| Jared Edge | 6 | 6 | 0 | 0 |
 | Kevin Roe | 6 | 6 | 0 | 0 |
 | Bill · SFBC Vancouver | 5 | 6 | 1 | 0 |
 | Christian Dragan | 5 | 5 | 0 | 0 |
@@ -87,7 +92,6 @@ Counts include copies and omit excluded files. Different speakers may appear in 
 | Jesus Cardona | 3 | 3 | 0 | 0 |
 | Jim Wiebe | 3 | 3 | 0 | 0 |
 | Mike Malutich | 3 | 4 | 1 | 0 |
-| Oscar Peter Bougardt | 3 | 3 | 0 | 0 |
 | Pastor Robinson | 3 | 4 | 1 | 0 |
 | Remy | 3 | 3 | 0 | 0 |
 | Remy · SFBC Spokane | 3 | 3 | 0 | 0 |
@@ -95,17 +99,16 @@ Counts include copies and omit excluded files. Different speakers may appear in 
 | Anselm Urban | 2 | 2 | 0 | 0 |
 | Cody Hauck | 2 | 2 | 0 | 0 |
 | David Akers | 2 | 2 | 0 | 0 |
-| Deacon Gonzalez | 2 | 2 | 0 | 0 |
 | Jimmy Stewart | 2 | 2 | 0 | 0 |
 | Joe Uyakim | 2 | 2 | 0 | 0 |
 | John Reid | 2 | 2 | 0 | 0 |
 | Marcel | 2 | 2 | 0 | 0 |
 | Nick Andreoli | 2 | 2 | 0 | 0 |
+| Oscar Peter Bougardt | 2 | 2 | 0 | 0 |
 | Pastor Jones | 2 | 2 | 0 | 0 |
 | Phil Stringer | 2 | 2 | 0 | 0 |
 | Philip Milstead | 2 | 2 | 0 | 0 |
 | Ramon · SFBC Vancouver | 2 | 2 | 0 | 0 |
-| Roger Jimenez | 2 | 24 | 22 | 0 |
 | Ryan · SFBC Spokane | 2 | 2 | 0 | 0 |
 | Andrew | 1 | 1 | 0 | 0 |
 | Andrew · SFBC Indianapolis | 1 | 1 | 0 | 0 |
@@ -115,6 +118,7 @@ Counts include copies and omit excluded files. Different speakers may appear in 
 | Cody · First Works Baptist Church | 1 | 1 | 0 | 0 |
 | Daniel Reiter | 1 | 2 | 1 | 0 |
 | David Keifer | 1 | 1 | 0 | 0 |
+| Deacon Gonzalez | 1 | 1 | 0 | 0 |
 | Duncan Urbanek | 1 | 1 | 0 | 0 |
 | Garcia | 1 | 1 | 0 | 0 |
 | Jack Christie | 1 | 1 | 0 | 0 |

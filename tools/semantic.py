@@ -6,7 +6,9 @@ import hashlib
 import json
 import shutil
 import subprocess
+from itertools import chain
 
+from tools import supplements
 from tools.core import LIB, ROOT, catalog
 
 BIN = LIB / "meaning"
@@ -18,7 +20,7 @@ def eligible():
     from tools.audit import read_labels
 
     names = {x["id"]: x["title"] for x in read_labels()}
-    for r in catalog():
+    for r in chain(catalog(), supplements.catalog()):
         r["title"] = names.get(r["id"], r["title"])
         if r["vtt_url"] and not r["excluded"] and r["title"]:
             key = hashlib.sha256((r["id"] + "|" + r["title"]).encode()).hexdigest()[:16]

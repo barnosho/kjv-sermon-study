@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import heapq
 import itertools
 import re
 import sqlite3
@@ -12,9 +13,9 @@ import sys
 import unicodedata
 from functools import lru_cache
 
+from tools import supplements
 from tools.audit import label, outline, read_labels, review
 from tools.core import (
-    LIB,
     book_names,
     caption_path,
     catalog,
@@ -68,7 +69,7 @@ def find(c, a):
 def select_sermon(c, ident):
     if not re.fullmatch("[a-f0-9]{4,16}", ident):
         raise ValueError("Use the sermon ID shown by search.")
-    options = c.execute("SELECT * FROM sermons WHERE id LIKE ? LIMIT 2", (ident + "%",)).fetchall()
+    options = c.execute("SELECT * FROM study_sermons WHERE id LIKE ? LIMIT 2", (ident + "%",)).fetchall()
     if len(options) != 1:
         raise ValueError("Unknown or ambiguous sermon ID. Use the full 16 characters.")
     return options[0]
@@ -100,11 +101,11 @@ def display(r, offset=None, details=None):
             print("  Archive filename title", info["file_title"])
         if info.get("date"):
             print("  Site date", info["date"])
-        if info.get("page_url"):
+        if info.get("page_url") and info["page_url"] != r["url"]:
             print("  " + info["page_url"])
     if r["url"]:
-        print("  " + r["url"] + ("#t=" + str(int(offset)) if offset is not None else ""))
-    if details and r["vtt_url"]:
+        print("  " + supplements.timed_url(r["url"], offset))
+    if details and r["vtt_url"] and r["vtt_url"] != r["url"]:
         print("  " + r["vtt_url"])
     if not r["url"] and not details and r["vtt_url"]:
         print("  " + r["vtt_url"])
@@ -121,7 +122,9 @@ def context(c, a):
         lo = start
     if hi <= lo or start > r["duration"]:
         raise ValueError("Invalid time span for this recording.")
-    display(r, start, {x["id"]: x for x in catalog() if x["id"] == r["id"]})
+    sources = itertools.chain(supplements.catalog(), catalog())
+    info = next((x for x in sources if x["id"] == r["id"]), {})
+    display(r, start, {r["id"]: info})
     n = 0
     for t, u, line in read_caption(caption_path(r["id"])):
         if t < hi and u > lo:
@@ -167,14 +170,16 @@ def results(rows, a):
 def word_hits(c, a, q, size=48):
     where, params = filters(c, a)
     sql = (
-        """SELECT s.*,p.start,p.stop, snippet(spoken,0,'[',']',' … ',?) AS sample
-      FROM spoken JOIN passages p ON p.id=spoken.rowid JOIN sermons s ON s.id=p.sermon
+        """SELECT s.*,p.start,p.stop, spoken.rank AS relevance, snippet(spoken,0,'[',']',' … ',?) AS sample
+      FROM {db}spoken JOIN {db}passages p ON p.id=spoken.rowid JOIN {db}sermons s ON s.id=p.sermon
       WHERE spoken MATCH ? AND s.excluded IS NULL AND s.local=1"""
         + where
         + """
       ORDER BY spoken.rank LIMIT ?"""
     )
-    return c.execute(sql, (size, q, *params, max(200, a.limit * 30)))
+    args = (size, q, *params, max(200, a.limit * 30))
+    streams = [c.execute(sql.format(db=db), args) for db in supplements.INDEXES]
+    return heapq.merge(*streams, key=lambda row: row["relevance"])
 
 
 def search(c, a):
@@ -192,20 +197,26 @@ def verse_hits(c, a, query):
         group_concat(DISTINCT r.kind) AS evidence,
         count(DISTINCT r.verse) AS n,
         max(r.kind='reference') AS explicit,
-        max(r.kind='wording') AS quoted
-      FROM refs r JOIN passages p ON p.id=r.passage JOIN sermons s ON s.id=p.sermon
+        max(r.kind='wording') AS quoted, (s.title LIKE ?) AS named, p.id AS passage_id
+      FROM {db}refs r JOIN {db}passages p ON p.id=r.passage JOIN {db}sermons s ON s.id=p.sermon
       WHERE r.book_id=? AND r.chapter=? AND r.verse BETWEEN ? AND ?
       AND s.excluded IS NULL AND s.local=1"""
         + where
         + """
       GROUP BY p.id ORDER BY explicit+quoted DESC, n DESC,
-        (s.title LIKE ?) DESC, s.duration>=1200 DESC,p.id LIMIT ?"""
+        named DESC, s.duration>=1200 DESC,p.id LIMIT ?"""
     )
     from tools.audit import reviewed
 
     hand = reviewed(c, b, ch, lo, hi, where, params)
-    auto = c.execute(sql, (b, ch, lo, hi, *params, "%" + focus + "%", max(300, a.limit * 40)))
-    return itertools.chain(hand, auto)
+    args = ("%" + focus + "%", b, ch, lo, hi, *params, max(300, a.limit * 40))
+    streams = [c.execute(sql.format(db=db), args) for db in supplements.INDEXES]
+
+    def priority(row):
+        return (-(row["explicit"] + row["quoted"]), -row["n"], -row["named"],
+                -(row["duration"] >= 1200), row["passage_id"])
+
+    return itertools.chain(hand, heapq.merge(*streams, key=priority))
 
 
 def verse(c, a):
@@ -254,7 +265,7 @@ def browse(c, a):
         options = {
             r["id"]: r
             for r in c.execute(
-                "SELECT * FROM sermons s WHERE s.local=1 AND s.duplicate_of IS NULL AND s.excluded IS NULL"
+                "SELECT * FROM study_sermons s WHERE s.local=1 AND s.duplicate_of IS NULL AND s.excluded IS NULL"
                 + where,
                 params,
             )
@@ -289,7 +300,7 @@ def browse(c, a):
         if a.missing:
             where += " AND s.local=0"
         rows = c.execute(
-            """SELECT * FROM sermons s WHERE s.title LIKE ?"""
+            """SELECT * FROM study_sermons s WHERE s.title LIKE ?"""
             + where
             + """
             ORDER BY s.local DESC,s.duration DESC,s.title,s.id""",
@@ -312,36 +323,38 @@ def status(c, a):
         return c.execute(sql).fetchone()[0]
 
     print("KJV verses", one("SELECT count(*) FROM verses"))
-    print("Archive entries", one("SELECT count(*) FROM sermons"))
-    print("Without a transcript link", one("SELECT count(*) FROM sermons WHERE vtt_url IS NULL"))
+    print("Archive entries", one("SELECT count(*) FROM main.sermons"))
+    print("Supplemental entries", one("SELECT count(*) FROM supplement.sermons"))
+    print("Total entries", one("SELECT count(*) FROM study_sermons"))
+    print("Without a transcript link", one("SELECT count(*) FROM study_sermons WHERE vtt_url IS NULL"))
     print(
         "Caption links excluded",
-        one("SELECT count(*) FROM sermons WHERE excluded IS NOT NULL AND vtt_url IS NOT NULL"),
+        one("SELECT count(*) FROM study_sermons WHERE excluded IS NOT NULL AND vtt_url IS NOT NULL"),
     )
     print(
         "Searchable captions including copies",
-        one("SELECT count(*) FROM sermons WHERE local=1 AND excluded IS NULL"),
+        one("SELECT count(*) FROM study_sermons WHERE local=1 AND excluded IS NULL"),
     )
     print(
         "Withheld after quality checks",
-        one("SELECT count(*) FROM sermons WHERE issue IS NOT NULL AND excluded IS NULL"),
+        one("SELECT count(*) FROM study_sermons WHERE issue IS NOT NULL AND excluded IS NULL"),
     )
     print(
         "Pending or failed captions",
         one(
-            "SELECT count(*) FROM sermons WHERE local=0 AND vtt_url IS NOT NULL AND excluded IS NULL AND issue IS NULL"
+            "SELECT count(*) FROM study_sermons WHERE local=0 AND vtt_url IS NOT NULL AND excluded IS NULL AND issue IS NULL"
         ),
     )
     print(
         "Distinct indexed transcripts",
         one(
-            "SELECT count(*) FROM sermons WHERE local=1 AND duplicate_of IS NULL AND excluded IS NULL"
+            "SELECT count(*) FROM study_sermons WHERE local=1 AND duplicate_of IS NULL AND excluded IS NULL"
         ),
     )
-    print("Indexed passages", one("SELECT count(*) FROM passages"))
-    print("Candidate Scripture links", one("SELECT count(*) FROM refs"))
+    print("Indexed passages", sum(one(f"SELECT count(*) FROM {db}passages") for db in supplements.INDEXES))
+    print("Candidate Scripture links", sum(one(f"SELECT count(*) FROM {db}refs") for db in supplements.INDEXES))
     if a.by_source:
-        for r in c.execute("""SELECT preacher,count(*),sum(local),sum(duplicate_of IS NOT NULL) FROM sermons
+        for r in c.execute("""SELECT preacher,count(*),sum(local),sum(duplicate_of IS NOT NULL) FROM study_sermons
             WHERE excluded IS NULL GROUP BY preacher ORDER BY sum(local) DESC"""):
             print(f"{r[2]:5}/{r[1]:5}   {r[0]}  ({r[3]} copies)")
     return 1
@@ -435,14 +448,15 @@ def main():
         else:
             verify()
         return
-    if not (LIB / "study.sqlite3").is_file():
-        raise SystemExit("First run python3 bible.py setup in this checkout.")
+    from tools.snapshot import require_current
+
+    require_current()
     if getattr(a, "claim_tool", False):
         from tools.claims.reader import execute
 
         return execute(a)
     if a.command in ("label", "outline"):
-        c = connect()
+        c = supplements.attach(connect())
         r = select_sermon(c, a.id)
         if a.command == "label":
             label(r["id"])
@@ -463,6 +477,8 @@ def main():
     if not 1 <= getattr(a, "limit", 1) <= 1000:
         raise ValueError("Choose a limit from 1 to 1000.")
     c = connect()
+    if a.command not in ("read", "find"):
+        supplements.attach(c)
     if not a.fn(c, a):
         print("No matches in the current index. Check coverage, other wording or related chapters.")
     c.close()

@@ -1,6 +1,6 @@
 # How to trust a label
 
-A recording has a stable local ID derived from its archive path. The file, the website listing and the project’s preferred label can differ. The database shows the preferred label. Use these commands from the repository root to compare labels and check the evidence.
+A recording has a stable local ID derived from its archive path or canonical channel URL. The file, the website listing and the project’s preferred label can differ. The database shows the preferred label. Use these commands from the repository root to compare labels and check the evidence.
 
 ```sh
 python3 bible.py label 5814a8da1455a104
@@ -11,6 +11,12 @@ python3 bible.py review
 The archive filename for that recording refers to stealing. The speaker instead announces *The Sin of Stupidity* twice and starts to discuss knowledge and instruction. The preferred title follows that announcement. Another example is [Acts 12:4](../scripture/kjv.tsv). The file with ID `2eb1f7e919d026e4` says Acts 7. At 00:31 the preacher directs listeners to Acts 12 for the word “Easter”.
 
 Browse [reviewed recordings](DECISIONS.md) for original and preferred labels with timestamp links. See [recordings for review](REVIEW.md) for the remaining uncertainties.
+
+## Channel recordings
+
+For a channel recording, `python3 bible.py label ID` shows the original title, source, speaker evidence, category and retained time range under `archive`. The `project` field is reserved for the original archive labels. A channel can host a guest, so confirm the speaker in context. The `cut` field marks estimates of where preaching starts and ends within a longer service. Playback links use the original recording clock. Copy the full timestamped URL printed by `context`.
+
+The supplemental collection was screened against existing recordings and other candidates using metadata and ordered samples of six-word phrases. Common wording and KJV quotations were discounted. Uncertain overlaps were set aside. Exact transcript copies are indexed once. Different cuts can still share material.
 
 ## Evidence and limits
 

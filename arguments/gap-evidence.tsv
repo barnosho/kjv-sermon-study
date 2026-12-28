@@ -1,6 +1,6 @@
 id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes	length_source	candidate_length_source	runtime_s	candidate_runtime_s	site_date	candidate_site_date	site_page	candidate_site_page	caution	caption_check
 000b490e53318661		unresolved	no_caption		Corbin Ressl	Genesis 37 Josephs Dreams							2024-10-01		https://allthepreaching.com/video/5622159			not_found
-002e5efe8454fb9b	03d57d099d6623b4	equal_length	no_caption	03d57d099d6623b4	Steven Anderson	What Are You To Doing to Help the Church Grow 12 1 2025	1074003	1074003	listing	HEAD				2025-12-01		https://allthepreaching.com/video/9651714		no_published_alternative
+002e5efe8454fb9b		unresolved	no_caption		Steven Anderson	What Are You To Doing to Help the Church Grow 12 1 2025	1074003		listing									no_published_alternative
 004babf4ee78f06e	a1731a199f833b4f	equal_length	no_caption	a1731a199f833b4f	Steven Anderson	Confessions Of A Casino Employee	1342212	1342212	listing	HEAD						https://allthepreaching.com/video/6283506		no_published_alternative
 005166312a07746b	741d8b54b74ea437	equal_length	no_caption	741d8b54b74ea437	Steven Anderson	Explaining The Godhead To A Jehovahs Witness	910043	910043	listing	HEAD						https://allthepreaching.com/video/4056017		no_published_alternative
 005bf75bfbe0fa4e		unresolved	unusable		Corbin Ressl	Seek To Excel Systems									https://allthepreaching.com/video/5601321		No words in transcript	original_unusable
@@ -15,7 +15,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 01d1226e4e00fef2	eda4c102607e3750	equal_length	no_caption	eda4c102607e3750	Steven Anderson	Eye Of The Needle Fable	2229958	2229958	listing	HEAD						https://allthepreaching.com/video/7076477		no_published_alternative
 01df1abbc0552598		unresolved	no_caption		Steven Anderson	You Have To Believe Eternal Security To Be Saved									https://allthepreaching.com/video/6414635			not_found
 024397109a8b0e75		unresolved	no_caption		Steven Anderson	Scarlett Johansson Is A Greedy Wicked Person									https://allthepreaching.com/video/3220238			not_found
-0256b7b5cb311a32		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	35257500		listing									no_published_alternative
 027ac889964de755		unresolved	no_caption		Steven Anderson	Revelation 14 The Word Jew In The Bible									https://allthepreaching.com/video/1126869			not_found
 0295812101cd11cd		unresolved	no_caption		Steven Anderson	Trinity Moment Number 22 - Jesus Standing on the Right Hand of the Father												no_published_alternative
 029d6d62b1f9f2d6	f117cbd26498ac4f	equal_length	no_caption	f117cbd26498ac4f	Steven Anderson	Church Means Congregation	835228	835228	listing	HEAD						https://allthepreaching.com/video/2474312		no_published_alternative
@@ -26,7 +25,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 03a550d76930abbb	62c22bceb1d061b8	equal_length	no_caption	62c22bceb1d061b8	Steven Anderson	Dont Judge The Sick Pray For Them	408064	408064	listing	HEAD						https://allthepreaching.com/video/3636542		no_published_alternative
 03fe0a6aef71ae13	eb05d4ee184afc38	equal_length	no_caption	eb05d4ee184afc38	Steven Anderson	Billy Grahams Heresy Printed In 1961 Lutheran Standard	685181	685181	listing	HEAD						https://allthepreaching.com/video/8596757		no_published_alternative
 040521aaf2bfe036	edf6e97335270011	equal_length	no_caption	edf6e97335270011	Steven Anderson	Denlinger Has Been Quarantined For Years	237964	237964	listing	HEAD						https://allthepreaching.com/video/2198552		no_published_alternative
-041d21517c163f21	fb8e40d4bd121435	equal_length	no_caption	fb8e40d4bd121435	Steven Anderson	As It Was In The Days Of Lot	3966986	3966986	listing	HEAD						https://allthepreaching.com/video/8210388		no_published_alternative
+041d21517c163f21		unresolved	no_caption		Steven Anderson	As It Was In The Days Of Lot	3966986		listing									no_published_alternative
 04558511883fdae5	9b15bf30caec8f33	equal_length	no_caption	9b15bf30caec8f33	Steven Anderson	DC Talk Jesus Freak	791959	791959	listing	HEAD						https://allthepreaching.com/video/8021692		no_published_alternative
 048362ac60858cbf	64f84758c858d6e0	equal_length	no_caption	64f84758c858d6e0	Steven Anderson	Israel vs Iran Sermon Only 1755322445447	33888147	33888147	listing	listing				2025-06-23		https://allthepreaching.com/video/3272992		no_published_alternative
 0484b1ef83d09836		unresolved	no_caption		Steven Anderson	Sinless Perfection Deliverance Doctrine									https://allthepreaching.com/video/8240540			not_found
@@ -50,8 +49,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 0742dc690952ff0e	e61b6d15487a2b5a	equal_length	no_caption	e61b6d15487a2b5a	Steven Anderson	I Sleep 8 Hours Every Night	1041282	1041282	listing	HEAD						https://allthepreaching.com/video/3582757		no_published_alternative
 077bdc23a9d86feb	962baa79311c4d83	equal_length	no_caption	962baa79311c4d83	Steven Anderson	Billy Grahams Heresy On 1997 Robert Schuller Interview	2035398	2035398	listing	HEAD						https://allthepreaching.com/video/1186126		no_published_alternative
 079ff591df18bc3b		unresolved	no_caption		Bruce Mejia	Blooding Hands	29248940		listing				2026-12-14		https://allthepreaching.com/video/10039183			not_found
-07afd0077b6395ad		unresolved	no_caption		Roger Jimenez	Q & A With Pastor Jimenez	6267345		listing									no_published_alternative
-07bd6a3a6ef893a4	0a7cbc95fd87106e	equal_length	no_caption	0a7cbc95fd87106e	Steven Anderson	Gods View Of Success & Failure	2665680	2665680	listing	HEAD						https://allthepreaching.com/video/6191656		no_published_alternative
+07bd6a3a6ef893a4		unresolved	no_caption		Steven Anderson	Gods View Of Success & Failure	2665680		listing									no_published_alternative
 07fd93f13935f57e		unresolved	no_caption		Matthew Stucky	Matthew 8a The Great Faith Of The Centurion							2024-09-25		https://allthepreaching.com/video/5603178			not_found
 0800df3bbc7b446a	904a909da9cc45d4	equal_length	no_caption	904a909da9cc45d4	Steven Anderson	1 John 4 18 Fear Hath Torment Explained	1980854	1980854	listing	HEAD						https://allthepreaching.com/video/8918703		no_published_alternative
 08112aef551a6167		unresolved	no_caption		Steven Anderson	THOM Part 4 Pastor Continues Ripping Amway Mary Kay									https://allthepreaching.com/video/4755829			not_found
@@ -101,7 +99,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 0d4544e360b39ae2	da332b5982466f73	equal_length	no_caption	da332b5982466f73	Steven Anderson	Did Old Testament Saints Believe In Jesus	2475290	2475290	listing	HEAD						https://allthepreaching.com/video/1368814		no_published_alternative
 0d6a3a92de382ced	72563ebf65615e6c	equal_length	no_caption	72563ebf65615e6c	Steven Anderson	Ephesians 5 Wives Submit To Your Husbands	11096544	11096544	listing	HEAD						https://allthepreaching.com/video/6260889		no_published_alternative
 0d6aeeefee86e10a		unresolved	no_caption		Cameron Hall	Christian Baby-Steps	43724499		listing				2026-12-20		https://allthepreaching.com/video/10039011			not_found
-0d9635acf5536fe4	a19fd6508deb6268	equal_length	no_caption	a19fd6508deb6268	Steven Anderson	I Sigh Then I Cry Then I Pray For Them To Die	2261932	2261932	listing	HEAD						https://allthepreaching.com/video/6313516		no_published_alternative
+0d9635acf5536fe4		unresolved	no_caption		Steven Anderson	I Sigh Then I Cry Then I Pray For Them To Die	2261932		listing									no_published_alternative
 0e06f4196679ac69	523b91b621f1b97b	equal_length	no_caption	523b91b621f1b97b	Steven Anderson	Abstaining From Complaining	838154	838154	listing	HEAD						https://allthepreaching.com/video/7239122		no_published_alternative
 0e188ec8067d1f05	55a7fd163f0debb4	similar_length_and_runtime	unusable	55a7fd163f0debb4	Jonathan Shelley	The Jews Are Ishmael	53502759	53502524	listing	listing	6688	6688	2023-10-22	2023-10-22	https://allthepreaching.com/video/7487893	https://allthepreaching.com/video/8140156	review lengths / No words in transcript	original_unusable
 0e1ae9025a3e2c00		unresolved	unusable		Steven Anderson	Judges 9	46948665		listing						https://allthepreaching.com/video/5860157		Mostly repeated boilerplate	original_unusable
@@ -110,7 +108,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 0e55ea52aa69bc4f	006dc333bcd60718	equal_length	no_caption	006dc333bcd60718	Dillon Awes	The Parable Of The Vineyard	39292838	39292838	listing	listing				2024-01-07		https://allthepreaching.com/video/9637126		no_published_alternative
 0e680c5555a2b1b2	14373849bb1189aa	equal_length	no_caption	14373849bb1189aa	Steven Anderson	Division Is A Good Thing	1787548	1787548	listing	HEAD						https://allthepreaching.com/video/7254673		no_published_alternative
 0e7476b2f745d64f	c26ee47ff64a1cbc	equal_length	no_caption	c26ee47ff64a1cbc	Steven Anderson	Its Your Choice Its Your Decision	1572916	1572916	listing	HEAD						https://allthepreaching.com/video/4617874		no_published_alternative
-0e7ca6eaec2a7460		unresolved	no_caption		Steven Anderson	1 Corinthians: Charity							2025-09-07		https://allthepreaching.com/video/7456320			previously_unavailable
 0e827388e5e8ad7b	4d0415646be485b3	equal_length	no_caption	4d0415646be485b3	Steven Anderson	Keep Them From The Evil	4225381	4225381	listing	HEAD						https://allthepreaching.com/video/8990620		no_published_alternative
 0ea121ea302be460		unresolved	no_caption		Steven Anderson	Israel Moment 43 Israel Is The Cursed Fig Tree	3253122		listing									no_published_alternative
 0eb07fda2bd29dfd	d7bec6759c9ea03c	equal_length	no_caption	d7bec6759c9ea03c	Steven Anderson	Bill Gates Has A Bad Virus Track Record	433778	433778	listing	HEAD						https://allthepreaching.com/video/6758407		no_published_alternative
@@ -163,7 +160,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 152852a8ac12552f		unresolved	no_caption		Steven Anderson	Trinity Moment Number 26 - How Many Thrones												no_published_alternative
 154463e72caa9164		unresolved	no_caption		Corbin Ressl	MAGA							2024-10-22		https://allthepreaching.com/video/5254238			not_found
 155c62409854ca75	931bc00ce04af52b	equal_length	no_caption	931bc00ce04af52b	Steven Anderson	Are You Excelling	4765298	4765298	listing	HEAD						https://allthepreaching.com/video/7449042		no_published_alternative
-15a8298b95403b32		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	33764978		listing									no_published_alternative
 15bdcf494b335baa		unresolved	no_caption		Steven Anderson	Post Trib Moment 45 Drunkeness In 1 Thessalonians 5	1978137		listing									no_published_alternative
 15d17d6aa0c916d6	37f7d45540c8d37a	equal_length	no_caption	37f7d45540c8d37a	Steven Anderson	A Thief In The Night	4792257	4792257	listing	HEAD						https://allthepreaching.com/video/2741796		no_published_alternative
 15e612472c54f76e	2197586afda4c695	equal_length	no_caption	2197586afda4c695	Steven Anderson	This Was Our Greatest Year	14241651	14241651	HEAD	listing			2025-12-28		https://allthepreaching.com/video/3828354			previously_unavailable
@@ -174,7 +170,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 1645116e875842f9	88efb14caf385f73	equal_length	no_caption	88efb14caf385f73	Steven Anderson	Galatians 5 26 Men Of High Degree Are A Lie	2035388	2035388	listing	HEAD						https://allthepreaching.com/video/7550800		no_published_alternative
 1664d90ed4c8830f		unresolved	no_caption		Steven Anderson	Israel Moment 12 The Jews Are Our Enemies Romans 11 28	1573135		listing									no_published_alternative
 16692de607114ca8		unresolved	no_caption		Aaron Thompson	A Strange Punishment To The Workers Of Iniquity							2025-03-16		https://allthepreaching.com/video/7319394			not_found
-168cc7e2f0e97d65		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	51162728		listing									no_published_alternative
 16a06dc21dd421ee		unresolved	no_caption		Justin Zhong	Wilt Thou Also Destroy the Righteous with the Wicked 12 13 2026	41486355		listing									no_published_alternative
 16bd69f0d02d9d59	0c0fa5e7f887e3ca	equal_length	no_caption	0c0fa5e7f887e3ca	Steven Anderson	How To Be Less Angry	1028315	1028315	listing	HEAD						https://allthepreaching.com/video/2661209		no_published_alternative
 16c5e8ca54e09067		unresolved	no_caption		Steven Anderson	Psalm 82 What Does Ye are gods Really Mean												no_published_alternative
@@ -185,7 +180,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 173f76ac96c6c071	726cdbdd181df47a	equal_length	no_caption	726cdbdd181df47a	Steven Anderson	Just Admit That Youre Wrong	957272	957272	listing	HEAD						https://allthepreaching.com/video/8214913		no_published_alternative
 179862055b28a857		unresolved	no_caption		Steven Anderson	KJV Minute 12 NASB Contradicts and Misquotes Itself Psalm 85	1199061		listing									no_published_alternative
 17bd0028b0d038fd		unresolved	no_caption		Bruce Mejia	An Exposition of Romans 7							2025-07-27		https://allthepreaching.com/video/5232288			not_found
-17c7f30a39ecac0c		unresolved	no_caption		Steven Anderson	Hosea 4: God's Warning to a Sinful Nation							2025-10-09		https://allthepreaching.com/video/4443039			previously_unavailable
 17ce105b80a2e871		unresolved	no_caption		Steven Anderson	Differences Affect Doctrine	28049595		listing									no_published_alternative
 17ff8c6d86449418	4079ba7494113736	equal_length	no_caption	4079ba7494113736	Steven Anderson	Jesus On The Death Penalty	958735	958735	listing	HEAD						https://allthepreaching.com/video/8185636		no_published_alternative
 180d020a46712691		unresolved	no_caption		Steven Anderson	KJV Minute 17 NIV Uses The Word Rxpe In Deuteronomy 22 28	2011992		listing									no_published_alternative
@@ -202,7 +196,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 19f42975d46e700a		unresolved	no_caption		Aaron Thompson	Charity in Light of the Bible	29021379		listing				2025-12-29		https://allthepreaching.com/video/7502876			not_found
 1a0e5bdff5a1f7a1		unresolved	no_caption		Steven Anderson	Don''t Be Shady in Your Business Dealings							2026-01-04		https://allthepreaching.com/video/2816003			previously_unavailable
 1a64aea11d564d0d		unresolved	no_caption		Corbin Ressl	Esther 8 God Is In Control							2025-06-03		https://allthepreaching.com/video/5334903			not_found
-1a93933462e17290		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	27233520		listing									no_published_alternative
 1aa58e3b740b31f9	a71144deaf31b67b	equal_length	no_caption	a71144deaf31b67b	Steven Anderson	How Ive Gotten Ripped Off By Clients At Work	1323195	1323195	listing	HEAD						https://allthepreaching.com/video/1028096		no_published_alternative
 1aa734b3d047ea88		unresolved	no_caption		Steven Anderson	The New IFB Vs The Fake Asbury Revival									https://allthepreaching.com/video/6929677			not_found
 1abe0b5230215c6a		unresolved	no_caption		Steven Anderson	Why Im Not Afraid To Have Children									https://allthepreaching.com/video/8261453			not_found
@@ -243,8 +236,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 1de31298078d23b3		unresolved	unusable		Steven Anderson	Wait Patiently For The Lord									https://allthepreaching.com/video/6932346		Mostly repeated boilerplate	original_unusable
 1decb378d777d01f	867c7a5272cccaa0	equal_length	no_caption	867c7a5272cccaa0	Dillon Awes	Dont Quit On Serving God	22658539	22658539	listing	listing						https://allthepreaching.com/video/8538535		no_published_alternative
 1defa660ecc0eebf		unresolved	no_caption		Steven Anderson	Thomas F Madden Justifies Torture & Murder By Roman Catholic Church									https://allthepreaching.com/video/7094926			not_found
-1e0f6f58b7aeaeb1	59ae57a1b02a72ca	equal_length	no_caption	59ae57a1b02a72ca	Steven Anderson	Why Does God Allow False Religion To Exist 12 4 2025	873123	873123	listing	HEAD				2025-12-04		https://allthepreaching.com/video/5445214		no_published_alternative
-1e5c297fc3fa5bc6		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	26667334		listing									no_published_alternative
+1e0f6f58b7aeaeb1		unresolved	no_caption		Steven Anderson	Why Does God Allow False Religion To Exist 12 4 2025	873123		listing									no_published_alternative
 1e670547b15ed143	a87c3d32a8023fe7	equal_length	no_caption	a87c3d32a8023fe7	Dillon Awes	Teach Us To Pray	41454455	41454455	listing	listing				2024-11-19		https://allthepreaching.com/video/4520911		no_published_alternative
 1ec23e6f5c829899		unresolved	no_caption		Jonathan Shelley	Don''t Be Bitter Against Your Pastor	1065939		listing				2026-01-03		https://allthepreaching.com/video/2013001			not_found
 1f12837d27c1c5dc	3227d9e7a6f0be4d	equal_length	no_caption	3227d9e7a6f0be4d	Dillon Awes	How To Understand The Bible	42356422	42356422	listing	listing				2025-03-18		https://allthepreaching.com/video/3194894		no_published_alternative
@@ -292,7 +284,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 24ae9292b82c1b33	8a4abaf2b53f9b29	equal_length	no_caption	8a4abaf2b53f9b29	Steven Anderson	Jesus Is Jehovah	744531	744531	listing	HEAD						https://allthepreaching.com/video/4313322		no_published_alternative
 24af02ea3ea1589b	c0c98141bcc72f5b	equal_length	no_caption	c0c98141bcc72f5b	Dillon Awes	The Temple Of God	57605026	57605026	listing	listing				2025-01-07		https://allthepreaching.com/video/6597683		no_published_alternative
 24c5dd2a3e522004		unresolved	no_caption		Steven Anderson	Satan Is Not In Hell									https://allthepreaching.com/video/8929351			not_found
-24f89c9f51b419c6	f7a648dadf792385	equal_length	no_caption	f7a648dadf792385	Steven Anderson	A Spiritual Hospital Not A Morgue	1505635	1505635	listing	HEAD						https://allthepreaching.com/video/2522976		no_published_alternative
+24f89c9f51b419c6		unresolved	no_caption		Steven Anderson	A Spiritual Hospital Not A Morgue	1505635		listing									no_published_alternative
 252cb5a4c74d8933		unresolved	no_caption		Steven Anderson	Deuteronomy 25	31105683		listing									no_published_alternative
 253f0fdd1b539385	7b572db1eb5ffb92	equal_length	no_caption	7b572db1eb5ffb92	Dillon Awes	In Light Of The Bible Vegetarianism	29649426	29649426	listing	listing				2024-09-11		https://allthepreaching.com/video/7017198		no_published_alternative
 2541d4a89558bcb7	c902d8a6799048d9	equal_length	no_caption	c902d8a6799048d9	Steven Anderson	As A Pastor I Confront The Wolves	2424309	2424309	listing	HEAD						https://allthepreaching.com/video/9264698		no_published_alternative
@@ -308,12 +300,11 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 27ad5a1bd95e9c1a		excluded	no_caption		Steven Anderson	Filthy Music At The Zoo									https://allthepreaching.com/video/9214184		possible music	excluded
 27b0723bad7d18cb	3bfed3a82085569b	equal_length	no_caption	3bfed3a82085569b	Steven Anderson	Afraid To Speak Truth	11393295	11393295	listing	HEAD						https://allthepreaching.com/video/3447567		no_published_alternative
 2860819e376dc99f		unresolved	no_caption		Steven Anderson	Tattlers and Busybodies												no_published_alternative
-28c63d77d2610313		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	65778460		listing									no_published_alternative
 28db59fa0dde2d41		unresolved	no_caption		Steven Anderson	2 Chronicles 7.ia	24720034		listing									no_published_alternative
 28e6fd4ff80e2c3f	877efdb394950f69	equal_length	no_caption	877efdb394950f69	Steven Anderson	Jesus Was Not A Nazarite	1761008	1761008	listing	HEAD						https://allthepreaching.com/video/8391608		no_published_alternative
 28f43700ae2c874c		unresolved	no_caption		Steven Anderson	Psalm 74 The Chosen People and the Definement of the Temple												no_published_alternative
 28f790ab5db84e36	7d7181dcbe938022	equal_length	no_caption	7d7181dcbe938022	Steven Anderson	Galatians Are You So Foolish Having Begun In The Spirit	1583783	1583783	listing	HEAD						https://allthepreaching.com/video/5291189		no_published_alternative
-290928fc991e1dc8	0828f7994649e88a	equal_length	no_caption	0828f7994649e88a	Dillon Awes	The Lords Free Man	33664877	33664877	listing	listing						https://allthepreaching.com/video/1471600		no_published_alternative
+290928fc991e1dc8		unresolved	no_caption		Dillon Awes	The Lords Free Man	33664877		listing									no_published_alternative
 290af1ca249dd439		unresolved	no_caption		Steven Anderson	A Good Soldier Of Jesus Christ	28471097		listing									no_published_alternative
 293558b33728b4a4	7c2668ade9055e5e	equal_length	no_caption	7c2668ade9055e5e	Steven Anderson	Heretic Ray Comforts Works Based Salvation False Doctrine	11518255	11518255	listing	HEAD						https://allthepreaching.com/video/1934230		no_published_alternative
 293ef01913116216		unresolved	no_caption		Bruce Mejia	Genesis 49 The Sons of Jacob 12 21 2026	23907500		listing									no_published_alternative
@@ -335,7 +326,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 2b99a5ecd9288965		unresolved	no_caption		Matt Hill	Wednesday Preaching Service 10 5 2025												no_published_alternative
 2b9f6ca7129fbf22	a7f97de407aada6b	equal_length	no_caption	a7f97de407aada6b	Ben Naim	Rise Up And Build 11 23 2025	36843747	36843747	listing	listing				2025-11-23		https://allthepreaching.com/video/4703859		no_published_alternative
 2bc188b75b275c33		unresolved	no_caption		Diego Orozco	La Religion Falsa Del Catolicismo							2025-10-05		https://allthepreaching.com/video/2305874			not_found
-2bdb9c429e3272af		unresolved	no_caption		Steven Anderson	1 Corinthians: Biblical Marriage							2025-09-08		https://allthepreaching.com/video/3260490			previously_unavailable
 2bef73945d1c7d98		unresolved	no_caption		Steven Anderson	Deuteronomy 34							2024-03-13		https://allthepreaching.com/video/8375245			previously_unavailable
 2bff95d839641599	6dc6e23d07b3f685	equal_length	no_caption	6dc6e23d07b3f685	Steven Anderson	America The Final Empire	2187326	2187326	listing	HEAD						https://allthepreaching.com/video/9243083		no_published_alternative
 2c09685dd5199c8f	f6b6b9bab84c03f4	equal_length	no_caption	f6b6b9bab84c03f4	Steven Anderson	How To Get Grace	1456305	1456305	listing	HEAD						https://allthepreaching.com/video/1946169		no_published_alternative
@@ -366,7 +356,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 3096b4335dcb0769	796530472c6dfa68	equal_length	no_caption	796530472c6dfa68	Dillon Awes	Religion That Pleases God	49373526	49373526	listing	listing				2023-12-14		https://allthepreaching.com/video/2009542		no_published_alternative
 30cb696521d756a6	5fde33466fd731c8	equal_length	no_caption	5fde33466fd731c8	Steven Anderson	My Experience At Black Angus Steakhouse	496054	496054	listing	HEAD						https://allthepreaching.com/video/6321534		no_published_alternative
 30e5a2f05f3d3efc	38c07e77d3015723	equal_length	no_caption	38c07e77d3015723	Steven Anderson	America That Great City Babylon	896459	896459	listing	HEAD						https://allthepreaching.com/video/3441206		no_published_alternative
-30ec7f8ff81be6e4	b047a27e5d776810	equal_length	no_caption	b047a27e5d776810	Steven Anderson	John Chrysostom Was Right About The Sodomites 11 26 2025	873987	873987	listing	HEAD				2025-11-26		https://allthepreaching.com/video/8812817		no_published_alternative
+30ec7f8ff81be6e4		unresolved	no_caption		Steven Anderson	John Chrysostom Was Right About The Sodomites 11 26 2025	873987		listing									no_published_alternative
 310e4be338c2f229	bcb0793a996e4390	equal_length	no_caption	bcb0793a996e4390	Steven Anderson	Beatitude 5 Blessed Are The Merciful	450905	450905	listing	HEAD						https://allthepreaching.com/video/8214790		no_published_alternative
 311ede8398a5e306	f56be2fa633c2bed	equal_length	no_caption	f56be2fa633c2bed	Steven Anderson	Jehovahs Witnesses They Are Not Christians	6407032	6407032	listing	HEAD						https://allthepreaching.com/video/2606525		no_published_alternative
 3134904c16a1550d	51549c5a62e9ca51	equal_length	no_caption	51549c5a62e9ca51	Steven Anderson	Idolatry An Exception To The Rule The Brazen Serpent	4042647	4042647	listing	HEAD						https://allthepreaching.com/video/1995745		no_published_alternative
@@ -383,7 +373,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 341ed34da401fcfa	3e8f8dda5ebe702e	equal_length	no_caption	3e8f8dda5ebe702e	Steven Anderson	Live A Life Worthy Of The Calling	2342588	2342588	listing	HEAD						https://allthepreaching.com/video/2804886		no_published_alternative
 34384feb74fb0d37		unresolved	unusable		Unconfirmed speaker	Luhya	35081809		listing				2024-09-11		https://allthepreaching.com/video/5176388		Mostly repeated boilerplate	original_unusable
 3444be0d8a200239		unresolved	no_caption		Steven Anderson	Psalm 57 The Meaning Of Reproach									https://allthepreaching.com/video/5511391			not_found
-3480691de2ccc0b8		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	33998873		listing									no_published_alternative
 34b2ebcde9a78d28	a933527f29b70420	equal_length	no_caption	a933527f29b70420	Steven Anderson	Half Baked One Throne Modalist Doctrine	3821954	3821954	listing	HEAD						https://allthepreaching.com/video/8332111		no_published_alternative
 34ba0e06d3dfe3ec	03e65e0187e53cdc	equal_length	no_caption	03e65e0187e53cdc	Steven Anderson	BBC Documentary On Hate Preachers	5748129	5748129	listing	HEAD						https://allthepreaching.com/video/1840809		no_published_alternative
 34cc13c7e0ee8986		unresolved	no_caption		Remy Thompson	John 9 | The Blind See & The Seeing Are Blind	38057427		listing				2026-12-06		https://allthepreaching.com/video/10038523			not_found
@@ -396,7 +385,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 35a6a24137c67b6f		unresolved	no_caption		Matthew Stucky	Missionary Moments Iglesia Ni Cristo							2025-01-21		https://allthepreaching.com/video/3727851			not_found
 35b43e8809a07036	8d8ba9e48f162d05	equal_length	no_caption	8d8ba9e48f162d05	Steven Anderson	Heretic Paul Washer Is An Unsaved False Prophet	1205948	1205948	listing	HEAD						https://allthepreaching.com/video/5876110		no_published_alternative
 35c9c35bdf90fd9a		unresolved	no_caption		Steven Anderson	Post Trib Moment 09 No Pre Trib Rapture Taught Before 1830	1396547		listing									no_published_alternative
-35d38b60046146a5	a647fba40b52b938	equal_length	no_caption	a647fba40b52b938	Steven Anderson	Chopping Off Your Genitals Does NOT Make You A She 11 26 2025	425612	425612	listing	HEAD				2025-11-26		https://allthepreaching.com/video/9840701		no_published_alternative
+35d38b60046146a5		unresolved	no_caption		Steven Anderson	Chopping Off Your Genitals Does NOT Make You A She 11 26 2025	425612		listing									no_published_alternative
 35d507a251ffbbd5		unresolved	no_caption		Steven Anderson	Rule Your Spirit												not_found
 35e23c9384891975		unresolved	no_caption		Steven Anderson	Israel In The End Times							2025-06-24		https://allthepreaching.com/video/2215846			previously_unavailable
 3623342cd75eebc5		unresolved	no_caption		Corbin Ressl	Genesis 45 Joseph Makes Himself Known									https://allthepreaching.com/video/8572797			previously_unavailable
@@ -418,7 +407,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 38334dcdbb891fb3		unresolved	no_caption		Steven Anderson	Trinity Moment Number 12 - History of Oneness Heresy												no_published_alternative
 384fae3b59801acf	6e5e9aee4eedbd88	equal_length	no_caption	6e5e9aee4eedbd88	Dillon Awes	Blessed Is He That Readeth	40960981	40960981	listing	listing						https://allthepreaching.com/video/8911374		no_published_alternative
 3854021644e63d69		excluded	no_caption		Steven Anderson	My Entire Music Collection Virtual Tour									https://allthepreaching.com/video/3524163		possible music	excluded
-385f70d3b602e069		unresolved	no_caption		Steven Anderson	The Wickedness of Human Nature							2025-09-28		https://allthepreaching.com/video/9082958			previously_unavailable
 38657c1bd49c4b3a	29068676d358564f	equal_length	no_caption	29068676d358564f	Steven Anderson	Believed In Vain Pastor	3505768	3505768	listing	HEAD						https://allthepreaching.com/video/6940441		no_published_alternative
 38bcfff500f8134b	498db9380eb5083f	equal_length	no_caption	498db9380eb5083f	Steven Anderson	In The Mouth Of The Foolish Is A Rod Of Pride	1922758	1922758	listing	HEAD						https://allthepreaching.com/video/5266788		no_published_alternative
 38bf016b66d9f963	90adc6deaac61d28	equal_length	no_caption	90adc6deaac61d28	Dillon Awes	Remove Not The Ancient Landmark	39658291	39658291	listing	listing				2025-02-11		https://allthepreaching.com/video/4139493		no_published_alternative
@@ -453,23 +441,19 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 3bb12e60f861ee51		unresolved	no_caption		Matthew Stucky	My Opinion About Spanking							2024-10-29		https://allthepreaching.com/video/6862755			not_found
 3bcbc23ac8923bce		unresolved	no_caption		Steven Anderson	Revelation 21 8 Series The Abominable												no_published_alternative
 3bd7f0ccf41867c6	6b346bae0e35d985	equal_length	no_caption	6b346bae0e35d985	Steven Anderson	Bearing False Witness Explained	3437432	3437432	listing	HEAD						https://allthepreaching.com/video/5337031		no_published_alternative
-3c41583405d73937		unresolved	no_caption		Bruce Mejia	Pastor Mejia	38394285		listing									no_published_alternative
 3c5026de693c3b46	89a4042679515b28	equal_length	no_caption	89a4042679515b28	Steven Anderson	Be Humble	5250131	5250131	listing	HEAD						https://allthepreaching.com/video/4511675		no_published_alternative
 3c9b8c29c9585fb0	ff139d12134f974c	equal_length	no_caption	ff139d12134f974c	Steven Anderson	Aloha Jehovah	2151590	2151590	listing	HEAD						https://allthepreaching.com/video/4872845		no_published_alternative
-3cc817bbaaf6b4d8	2e19c7f00a95a1d3	equal_length	no_caption	2e19c7f00a95a1d3	Steven Anderson	The Signs Of The Times 1St RHPC 12 3 2025	17454800	17454800	listing	HEAD				2025-12-03		https://allthepreaching.com/video/2818279		no_published_alternative
 3d0e13de65bccb1c	f7d57a11ec0ca873	equal_length	no_caption	f7d57a11ec0ca873	Steven Anderson	Perverts Abounding In My Personal Life	3941083	3941083	listing	HEAD						https://allthepreaching.com/video/2314786		no_published_alternative
 3d18da8ec3a5e977		unresolved	no_caption		Steven Anderson	Post Trib Moment 26 John 16 33 In The World Ye Shall Have Tribulation	1579822		listing									no_published_alternative
 3d8362438e67d543		unresolved	no_caption		Steven Anderson	The Names Of God												not_found
-3d96d18f67253e7a	6efbb1796d396ae6	equal_length	no_caption	6efbb1796d396ae6	Steven Anderson	Transvestites 11 26 2025	29012163	29012163	listing	HEAD				2025-11-26		https://allthepreaching.com/video/1260467		no_published_alternative
-3d9d2fc61f04fd4e	d98294bec2e43f05	equal_length	no_caption	d98294bec2e43f05	Steven Anderson	Critics Of Soulwinning	4396867	4396867	listing	HEAD						https://allthepreaching.com/video/4880657		no_published_alternative
+3d9d2fc61f04fd4e		unresolved	no_caption		Steven Anderson	Critics Of Soulwinning	4396867		listing									no_published_alternative
 3da5681ddfeba014		unresolved	unusable		Aaron Thompson	Lessons From A Desert Place									https://allthepreaching.com/video/7093341		No words in transcript	original_unusable
 3db8c5dc5887eb15		unresolved	no_caption		Steven Anderson	Fruit Of The Spirit Goodness							2025-03-27		https://allthepreaching.com/video/8701249			previously_unavailable
-3dc77442cecef690		unresolved	no_caption		Matthew Stucky	Why VBC Warsaw Was A Success							2024-08-13		https://allthepreaching.com/video/6150793			not_found
 3dcda7d2144a191e	fecc7c1efb04e402	equal_length	no_caption	fecc7c1efb04e402	Steven Anderson	Anyone Can Read The Bible For 15 Minutes A Day	559793	559793	listing	HEAD						https://allthepreaching.com/video/6513184		no_published_alternative
 3de3fa61d8f432d9		unresolved	no_caption		Steven Anderson	Trinity Moment Number 39 - Abraham Sacrificing Isaac												no_published_alternative
 3ded7aa7ded0531a		unresolved	no_caption		Matthew Stucky	Missionary Moments Aglipayan Philippine Independent Church							2025-01-21		https://allthepreaching.com/video/7238415			not_found
 3e189c413bfcd80e	bd78282dd8b24f35	equal_length	no_caption	bd78282dd8b24f35	Dillon Awes	Lessons From The Branch Davidian Cult	36039502	36039502	listing	listing						https://allthepreaching.com/video/4616676		no_published_alternative
-3e710fde35d87bd6	0e1c4632f846f5fc	equal_length	no_caption	0e1c4632f846f5fc	Dillon Awes	A Man Full Of Faith & Power	27268639	27268639	listing	listing						https://allthepreaching.com/video/6579101		no_published_alternative
+3e710fde35d87bd6		unresolved	no_caption		Dillon Awes	A Man Full Of Faith & Power	27268639		listing									no_published_alternative
 3e989c060d5efabb		unresolved	no_caption		Justin Zhong	Naturalization	36233811		listing				2026-12-13		https://allthepreaching.com/video/10038665			not_found
 3ea5691cf5fe3889		unresolved	no_caption		Alexander Larson	Bro Alexander Larson False Christians Are The Biggest Missions Field	2471627		listing									no_published_alternative
 3ed2521a68deaa36		unresolved	no_caption		Steven Anderson	The Bible Proves Abortion Is Murder Seed Conception Baby									https://allthepreaching.com/video/9234777			not_found
@@ -515,7 +499,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 446ed8cb24ed5e20		unresolved	no_caption		Aaron Thompson	Joshua 14 The Lot & Calebs Birthday Bash							2025-03-23		https://allthepreaching.com/video/1837936			not_found
 4488420cae24fcd2		unresolved	unusable		Jonathan Shelley	God Bless Texas	57546812		listing				2023-11-05		https://allthepreaching.com/video/1861495		No words in transcript	original_unusable
 4490a8dac118053d		unresolved	no_caption		Steven Anderson	Pastor Steven Anderson Preaching							2025-08-16		https://allthepreaching.com/video/8360135			previously_unavailable
-44a1bbb236480f4c	05578713aa0853a6	equal_length	no_caption	05578713aa0853a6	Steven Anderson	Do Not Fear Persecution Of Martyrdom 12 7 2025	1025243	1025243	listing	HEAD				2025-12-07		https://allthepreaching.com/video/5771731		no_published_alternative
+44a1bbb236480f4c		unresolved	no_caption		Steven Anderson	Do Not Fear Persecution Of Martyrdom 12 7 2025	1025243		listing									no_published_alternative
 44ceed007b7e9af1	a97c8745aea21995	equal_length	no_caption	a97c8745aea21995	Steven Anderson	How Jimi Hendrix Got Out Of The Military Early	414552	414552	listing	HEAD						https://allthepreaching.com/video/5436088		no_published_alternative
 44eca2193f8bf337		unresolved	no_caption		Steven Anderson	2 Chronicles 34 How an Eight Year Old King Became the Last Great Ruler of Judah	36726332		listing									no_published_alternative
 450913667c065f33		unresolved	no_caption		Steven Anderson	Selvedge Not An Archaic Word In The KJV												not_found
@@ -563,7 +547,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 4907ac4fd557f713		unresolved	unusable		Unconfirmed speaker	Tigrinya	4350892		listing						https://allthepreaching.com/video/8852593		Mostly repeated boilerplate	original_unusable
 49353d3f3cc8ebb5		unresolved	no_caption		Steven Anderson	Saints That Rose At Christs Resurrection												not_found
 49471214e57fabf3		unresolved	no_caption		Bruce Mejia	1 Timothy 1 Them That Defile Themselves									https://allthepreaching.com/video/6313680			not_found
-49536dd63dffbb54		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	34764319		listing									no_published_alternative
 4965245b298a5f8c		unresolved	no_caption		Corbin Ressl	Empty Vessels							2024-12-01		https://allthepreaching.com/video/5682002			not_found
 49ab8acf89f36355		unresolved	no_caption		Enrique Reyes	We Are Well Able: Numbers 13							2026-10-22		https://allthepreaching.com/video/10030616			not_found
 49e8c61769ead699	a76eabba7f2d2982	equal_length	no_caption	a76eabba7f2d2982	Steven Anderson	Jehovahs Witnesses Deny The Resurrection Of Jesus Christ	1069076	1069076	listing	HEAD						https://allthepreaching.com/video/7707506		no_published_alternative
@@ -629,7 +612,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 509bcfcf85e44f82		unresolved	no_caption		Aaron Thompson	What Is The Purpose Of Baptism							2024-08-13		https://allthepreaching.com/video/8297462			not_found
 509f9e7f827be59b	e4a90d391a2540aa	equal_length	no_caption	e4a90d391a2540aa	Steven Anderson	Does The Holy Spirit Speak To You	3777243	3777243	listing	HEAD						https://allthepreaching.com/video/5252927		no_published_alternative
 50a905f1e5ed411d	ffe56c3a8d3f6d68	equal_length	no_caption	ffe56c3a8d3f6d68	Dillon Awes	Intents Of The Heart	50512053	50512053	listing	listing				2025-03-18		https://allthepreaching.com/video/8929787		no_published_alternative
-50b146b9906d6143	daa29403d69b37ff	equal_length	no_caption	daa29403d69b37ff	Steven Anderson	Pastor Jimenez Is A Natural Born Preacher	3141527	3141527	listing	HEAD						https://allthepreaching.com/video/5409146		no_published_alternative
 50cbabb077e3df69	d2fc3e9680653373	equal_length	no_caption	d2fc3e9680653373	Steven Anderson	Evidence Of Salvation The True Test	3505768	3505768	listing	HEAD						https://allthepreaching.com/video/9687577		no_published_alternative
 50ccad0fb6261f61		unresolved	unusable		Steven Anderson	Calvinist John Piper									https://allthepreaching.com/video/9763942		Fewer than six words	same_unusable_text
 50dcba39221a7c9e	949241c541e9e41c	equal_length	no_caption	949241c541e9e41c	Steven Anderson	Heretic Bryan Denlinger	7959750	7959750	listing	HEAD						https://allthepreaching.com/video/4545676		no_published_alternative
@@ -663,7 +645,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 5478da2030380220	682963b47da0b1a9	equal_length	no_caption	682963b47da0b1a9	Steven Anderson	3 Reasons People Believe In False Doctrine	941181	941181	listing	HEAD						https://allthepreaching.com/video/9963804		no_published_alternative
 548ced689c6276fd		unresolved	no_caption		Steven Anderson	Post Trib Moment 10 Darby Damned	1712733		listing									no_published_alternative
 54b8ad8796e2c51d	b1ff7b060e9895ef	equal_length	no_caption	b1ff7b060e9895ef	Dillon Awes	Weapons Of Mass Distraction	49951983	49951983	listing	listing				2024-08-13		https://allthepreaching.com/video/4725624		no_published_alternative
-54dd9d073c352ab0	e00e0b2688049310	equal_length	no_caption	e00e0b2688049310	Steven Anderson	Manna Had The Ultimate Nutrition 12 1 2025	1075085	1075085	listing	HEAD				2025-12-01		https://allthepreaching.com/video/7989187		no_published_alternative
+54dd9d073c352ab0		unresolved	no_caption		Steven Anderson	Manna Had The Ultimate Nutrition 12 1 2025	1075085		listing									no_published_alternative
 550c2e3b6d2a8a90		unresolved	no_caption		Steven Anderson	Prophesying Out Of Their Own Hearts.ia	27826978		listing									no_published_alternative
 551aa49bb2354a44	b812cae5a6c75301	equal_length	no_caption	b812cae5a6c75301	Steven Anderson	Pastor Polka Dot	3425102	3425102	listing	HEAD						https://allthepreaching.com/video/7112518		no_published_alternative
 553044e9dcffaabf		unresolved	no_caption		Steven Anderson	Psalm 81 The Haters Would Have Submitted							2025-06-17		https://allthepreaching.com/video/6721833			previously_unavailable
@@ -677,9 +659,9 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 56c6eb334d48c635	6cfb450671e2c3b6	equal_length	no_caption	6cfb450671e2c3b6	Steven Anderson	Get Excited About Soulwinning	4708038	4708038	listing	HEAD						https://allthepreaching.com/video/8329778		no_published_alternative
 56db281e068c7184		unresolved	no_caption		Steven Anderson	Israel Moment 39 Creepy Passage In The Talmud About Jesus	2233719		listing									no_published_alternative
 56e3d62b95614a1e		unresolved	no_caption		Steven Anderson	THOM Part 6 The House Of Merchandise Continued									https://allthepreaching.com/video/3512595			not_found
-56edbf8c165ad6d9	0685207bf2eeb028	equal_length	no_caption	0685207bf2eeb028	Steven Anderson	My Dad Was Right About The Days Of Lot 12 3 2025	1076025	1076025	listing	HEAD				2025-12-03		https://allthepreaching.com/video/3131362		no_published_alternative
+56edbf8c165ad6d9		unresolved	no_caption		Steven Anderson	My Dad Was Right About The Days Of Lot 12 3 2025	1076025		listing									no_published_alternative
 57020615dbd77042	883967956397571a	equal_length	no_caption	883967956397571a	Steven Anderson	Adultery & Fornication Unplugged	1522353	1522353	listing	HEAD						https://allthepreaching.com/video/2813451		no_published_alternative
-571140ef60cfb1c9	407621b13b330937	equal_length	no_caption	407621b13b330937	Steven Anderson	Great Depression Diet Clothing vs Now 12 1 2025	1044521	1044521	listing	HEAD				2025-12-01		https://allthepreaching.com/video/4947615		no_published_alternative
+571140ef60cfb1c9		unresolved	no_caption		Steven Anderson	Great Depression Diet Clothing vs Now 12 1 2025	1044521		listing									no_published_alternative
 5736937a5891688f	29d1d2748c7c7ab1	equal_length	no_caption	29d1d2748c7c7ab1	Steven Anderson	Catholic Dead Works	359799	359799	listing	HEAD						https://allthepreaching.com/video/1403790		no_published_alternative
 576c181ce10c1399		unresolved	no_caption		Steven Anderson	Post Trib Moment 42 2 Corinthians 14	1325912		listing									no_published_alternative
 57813c1d2939dcf0	01dbbcd44b58a364	equal_length	no_caption	01dbbcd44b58a364	Steven Anderson	Mighty Miracles How The Antichrist Will Deceive The World	2003623	2003623	listing	HEAD						https://allthepreaching.com/video/8619489		no_published_alternative
@@ -707,7 +689,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 5a98f3dcf1841c31		unresolved	no_caption		Jonathan Shelley	Philippians 3	53579667		listing				2026-12-17		https://allthepreaching.com/video/10038466			not_found
 5a9b2d5e8617c921		unresolved	no_caption		Aaron Thompson	Joshua 21 The Lot Given To The Levites For Their Suburbs							2025-07-01		https://allthepreaching.com/video/1686130			not_found
 5ac190bf1bf5a3b6	242e5113788fcc39	equal_length	no_caption	242e5113788fcc39	Dillon Awes	The Rich Man & Lazarus	38906793	38906793	listing	listing				2025-07-15		https://allthepreaching.com/video/9549571		no_published_alternative
-5b0916b6caeeee1d		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	87037203		listing									no_published_alternative
 5bbc4bc736f398c1		unresolved	no_caption		Corbin Ressl	Friends Dont Flinch							2024-10-01		https://allthepreaching.com/video/9791496			not_found
 5c0b7b334de1c28d		unresolved	no_caption		Steven Anderson	KJV Minute 06 NIV Removes The Best Verse On The Trinity	792805		listing									no_published_alternative
 5c1cb877616b70fe		unresolved	no_caption		Remy Thompson	Knowing a Lot, Loving a Little - 1 Cor 8	30455907		listing				2026-01-01		https://allthepreaching.com/video/6767459			not_found
@@ -722,7 +703,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 5d8f454aa8e092aa		unresolved	no_caption		Jonathan Shelley	Doctrine on Perversion	35880099		listing				2026-01-04		https://allthepreaching.com/video/3755851			not_found
 5d92ed6b5b17d62f	209988d0fd6851f3	equal_length	no_caption	209988d0fd6851f3	Steven Anderson	Apollyon Satan The Angel Of The Bottomless Pit	9305380	9305380	listing	HEAD						https://allthepreaching.com/video/8122904		no_published_alternative
 5d977a4bd173efe9		unresolved	unusable		Steven Anderson	2 Chronicles 5: The Temple Work Is Completed	52605515		listing				2024-04-18		https://allthepreaching.com/video/8613074		No words in transcript	original_unusable
-5d9b62a8c271283a	b8e764e919ad3996	equal_length	no_caption	b8e764e919ad3996	Steven Anderson	The Destruction Of Sodom And Gomorrah Is Still And Example To US Today 11 26 2025	461036	461036	listing	HEAD				2025-11-26		https://allthepreaching.com/video/1615081		no_published_alternative
+5d9b62a8c271283a		unresolved	no_caption		Steven Anderson	The Destruction Of Sodom And Gomorrah Is Still And Example To US Today 11 26 2025	461036		listing									no_published_alternative
 5dc5791db521aa1b		unresolved	no_caption		Steven Anderson	We Didnt Pick The Fight The Fight Came To Us									https://allthepreaching.com/video/1692526			not_found
 5dd3ea35e03227fd	e3c4a05284443d64	equal_length	no_caption	e3c4a05284443d64	Steven Anderson	Buddha The Deadbeat Dad	2121706	2121706	listing	HEAD						https://allthepreaching.com/video/8690630		no_published_alternative
 5e0a51a9a7aa8405		unresolved	no_caption		Steven Anderson	Post Trib Moment 34 Sabbath Day Not Mentioned In Mark 13	1590898		listing									no_published_alternative
@@ -740,7 +721,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 609103a65f2b233a		unresolved	no_caption		Steven Anderson	Post Trib Moment 41 The Antichrist Comes Before Jesus Christ	1473452		listing									no_published_alternative
 60a0186f5d8d7583	c8d1f0c821f644f1	equal_length	no_caption	c8d1f0c821f644f1	Steven Anderson	Mourning A Death	1619319	1619319	listing	HEAD						https://allthepreaching.com/video/9362224		no_published_alternative
 60adc06cf5942920		unresolved	no_caption		Corbin Ressl	Mark 15 22-47							2024-11-26		https://allthepreaching.com/video/5594797			not_found
-60d22bc582e78378	dab6b8424c3e2a2e	equal_length	no_caption	dab6b8424c3e2a2e	Steven Anderson	Sodomites Are After Our Children 11 26 2025	1074147	1074147	listing	HEAD				2025-11-26		https://allthepreaching.com/video/7567576		no_published_alternative
+60d22bc582e78378		unresolved	no_caption		Steven Anderson	Sodomites Are After Our Children 11 26 2025	1074147		listing									no_published_alternative
 60ef81c20e0b9b26	80e7ef5afa2a8888	equal_length	no_caption	80e7ef5afa2a8888	Steven Anderson	America Is Doomed	2521265	2521265	listing	HEAD						https://allthepreaching.com/video/2320983		no_published_alternative
 60f73016dfd109d7		unresolved	no_caption		Aaron Thompson	Getting Your Finances In Order							2025-07-15		https://allthepreaching.com/video/6425179			not_found
 6123d7624f295001		unresolved	no_caption		Unconfirmed speaker	Bible Believing Christians Are NOT the bad guys 11 26 2025	1053267		listing									no_published_alternative
@@ -775,7 +756,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 643beb60b47a82dd	bc9e44f803dc4b7e	equal_length	no_caption	bc9e44f803dc4b7e	Steven Anderson	Jeremiah in Despair 12 15 2025	20797683	20797683	listing	HEAD				2025-12-15		https://allthepreaching.com/video/7815519		no_published_alternative
 6447c63dbe9b209b		unresolved	no_caption		Steven Anderson	Post Trib Moment 36 Even More On Mark 13	1641680		listing									no_published_alternative
 647b583997cc65b1		unresolved	no_caption		Aaron Thompson	Rules For Weddings & Receptions							2025-06-24		https://allthepreaching.com/video/8691408			not_found
-64846767266ccda3		unresolved	no_caption		Jonathan Shelley	Pastor Shelley	32984112		listing									no_published_alternative
 6496e04291278acd	91f8e19585db0b0e	equal_length	no_caption	91f8e19585db0b0e	Dillon Awes	Why Americans Are Deconstructing Christianity	45779946	45779946	listing	listing				2024-10-29		https://allthepreaching.com/video/6884586		no_published_alternative
 64a502dee8d7c4ff	420d2b7544fd9988	equal_length	no_caption	420d2b7544fd9988	Steven Anderson	How Is Man Justified By Works	2147610	2147610	listing	HEAD						https://allthepreaching.com/video/2568130		no_published_alternative
 64e53243bd6843d9	f4f00bef20525b46	equal_length	no_caption	f4f00bef20525b46	Steven Anderson	Paula White	658013	658013	listing	HEAD						https://allthepreaching.com/video/3010605		no_published_alternative
@@ -919,7 +899,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 74984c5e1d1bcfb3	4d9af1bb67482520	equal_length	no_caption	4d9af1bb67482520	Steven Anderson	Gods Commandments Are Not Optional	2529207	2529207	listing	HEAD						https://allthepreaching.com/video/7485229		no_published_alternative
 74b9aaef897f89aa	686a1dd73adfaaa7	equal_length	no_caption	686a1dd73adfaaa7	Steven Anderson	Ecclesiastes 3 21 No All Dogs Do Not Go To Heaven	5687724	5687724	listing	HEAD						https://allthepreaching.com/video/9419912		no_published_alternative
 74d51dbfa019f645	000c4239d9486eb9	equal_length	no_caption	000c4239d9486eb9	Steven Anderson	Heretic Paul Washer Repent Of Your Sins False Gospel	12098591	12098591	listing	HEAD						https://allthepreaching.com/video/3712901		no_published_alternative
-750b0fbfed0ca17d	85a57e0981339229	equal_length	no_caption	85a57e0981339229	Steven Anderson	How To Understand The Book Of Daniel	695829	695829	listing	HEAD						https://allthepreaching.com/video/1533599		no_published_alternative
+750b0fbfed0ca17d		unresolved	no_caption		Steven Anderson	How To Understand The Book Of Daniel	695829		listing									no_published_alternative
 7534d604bbfcfa2f		unresolved	no_caption		Steven Anderson	Fretting Leprosy in the House	32233916		listing									no_published_alternative
 7546564c7e0a0d15	5a8806fd94d6361c	equal_length	no_caption	5a8806fd94d6361c	Steven Anderson	God Bless America Remix	264713	264713	listing	HEAD						https://allthepreaching.com/video/2689358		no_published_alternative
 7591ecdd4442f265		unresolved	no_caption		Steven Anderson	The Big Bang Fact Demystified									https://allthepreaching.com/video/1415028			not_found
@@ -974,7 +954,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 7b0af08fda466765		unresolved	no_caption		Steven Anderson	Proverbs 24 17 Rejoice Not When Thine Enemy Falleth									https://allthepreaching.com/video/5297884			not_found
 7b15d6de6ac7ab08	9b03987976a7adbb	equal_length	no_caption	9b03987976a7adbb	Steven Anderson	A Message For Children & Adults	877442	877442	listing	HEAD						https://allthepreaching.com/video/6167586		no_published_alternative
 7b76580910195365		unresolved	unusable		Steven Anderson	Ezekiel 25	38409122		listing						https://allthepreaching.com/video/9889732		No words in transcript	original_unusable
-7b9b1706eb130ece	5bdfed998e48eab1	equal_length	no_caption	5bdfed998e48eab1	Steven Anderson	Less Testosterone Than A Eunuch	1517964	1517964	listing	HEAD						https://allthepreaching.com/video/9008398		no_published_alternative
+7b9b1706eb130ece		unresolved	no_caption		Steven Anderson	Less Testosterone Than A Eunuch	1517964		listing									no_published_alternative
 7bb6ea999f8dfc2a		unresolved	no_caption		Steven Anderson	Trump & America Are Doomed									https://allthepreaching.com/video/5870218			not_found
 7bd54fb6112f65f4		unresolved	no_caption		Steven Anderson	Revelation 00 Part 1.ia												no_published_alternative
 7bf72cfaa17a07b6	d55efa4294dadc57	equal_length	no_caption	d55efa4294dadc57	Steven Anderson	False Prophet Robert Breaker	808897	808897	listing	HEAD						https://allthepreaching.com/video/7627143		no_published_alternative
@@ -987,13 +967,12 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 7d1a39f8578c255c		unresolved	no_caption		Steven Anderson	The Primary Purpose Of Church									https://allthepreaching.com/video/1327299			not_found
 7d43c4d359d51061		unresolved	no_caption		Aaron Thompson	The Pecking Order Of Loyalty Part 3 Pastors & The Man Of God							2025-06-01		https://allthepreaching.com/video/9001844			not_found
 7d6eab3091615247	9f7ce3c3bd17656d	equal_length	no_caption	9f7ce3c3bd17656d	Steven Anderson	A Warning To Young People	2994186	2994186	listing	HEAD						https://allthepreaching.com/video/9346580		no_published_alternative
-7d9af33f2a9cbe91		unresolved	no_caption		Jonathan Shelley	Church Discipline	52093011		listing				2026-12-06		https://allthepreaching.com/video/10038630			not_found
 7db807b3768d94d1		unresolved	no_caption		Steven Anderson	Israel Moment 01 Christians Are Citizens Of Israel Ephesians 2 11-19	1719212		listing									no_published_alternative
 7dca38749fcf3892		unresolved	no_caption		Dillon Awes	Dealing With Miscarriage	46011411		listing				2026-12-06		https://allthepreaching.com/video/10038856			not_found
 7dd01ad38a1a4d53	17dba4c4390712ff	equal_length	no_caption	17dba4c4390712ff	Steven Anderson	The Way Of An Adulterous Woman 12 22 2025	19664979	19664979	listing	HEAD				2025-12-22		https://allthepreaching.com/video/7517281		no_published_alternative
 7dfa42f5674d293e	f7771bf0b792d2be	equal_length	no_caption	f7771bf0b792d2be	Dillon Awes	The Second Death	38536462	38536462	listing	listing				2024-08-13		https://allthepreaching.com/video/4422967		no_published_alternative
 7dfdd63d705351e8	8136942a912525f7	equal_length	no_caption	8136942a912525f7	Steven Anderson	Dont Be A People Pleaser Speak Out Against Biden	1082242	1082242	listing	HEAD						https://allthepreaching.com/video/1773408		no_published_alternative
-7e023d2d51835f4d	86d903e450b20ff1	equal_length	no_caption	86d903e450b20ff1	Steven Anderson	NOT EVERYTHING CAN BE SALVAGED 12 3 2025	904244	904244	listing	HEAD				2025-12-03		https://allthepreaching.com/video/7868653		no_published_alternative
+7e023d2d51835f4d		unresolved	no_caption		Steven Anderson	NOT EVERYTHING CAN BE SALVAGED 12 3 2025	904244		listing									no_published_alternative
 7e0a2780f306e417		unresolved	no_caption		Aaron Thompson	The Pecking Order Of Loyalty Part 5 Loyalty To Christ							2025-06-17		https://allthepreaching.com/video/5340574			not_found
 7e1872da4529adfc		unresolved	no_caption		Jonathan Shelley	The Sin of Racism - Pastor Jonathan Shelley | Stedfast Baptist Church	52819347		listing				2026-12-06		https://allthepreaching.com/video/10039096			not_found
 7e2632abbf3b615f	a27027e9b9e31d11	equal_length	no_caption	a27027e9b9e31d11	Steven Anderson	How To Deal With Homeless Bums	1490170	1490170	listing	HEAD						https://allthepreaching.com/video/6275522		no_published_alternative
@@ -1004,7 +983,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 7e9819a3e61f9723	e8af8fea37cac81b	equal_length	no_caption	e8af8fea37cac81b	Steven Anderson	A Message To All Churches	756433	756433	listing	HEAD						https://allthepreaching.com/video/2880953		no_published_alternative
 7eb7f8131db3c02e	69e90cc12266cd69	equal_length	no_caption	69e90cc12266cd69	Steven Anderson	Discovering Error Ridden IFB Statements Of Faith	2167055	2167055	listing	HEAD						https://allthepreaching.com/video/4870013		no_published_alternative
 7ec657be5cd47819	91160e85be2eb859	equal_length	no_caption	91160e85be2eb859	Steven Anderson	Have You Seen Jesus	2110630	2110630	listing	HEAD						https://allthepreaching.com/video/5432969		no_published_alternative
-7eef1571f882d2b0	2aba76fa89610d2f	equal_length	no_caption	2aba76fa89610d2f	Steven Anderson	Cheap Substitutes For Soulwinning	1841883	1841883	listing	HEAD						https://allthepreaching.com/video/5929205		no_published_alternative
+7eef1571f882d2b0		unresolved	no_caption		Steven Anderson	Cheap Substitutes For Soulwinning	1841883		listing									no_published_alternative
 7ef2a37cbc57df6a	4df6492acc04a226	equal_length	no_caption	4df6492acc04a226	Steven Anderson	Gods Judgment Dont Get Eaten Alive	2719179	2719179	listing	HEAD						https://allthepreaching.com/video/4839549		no_published_alternative
 7f405f3733d4c877	b559870b4874c453	equal_length	no_caption	b559870b4874c453	Steven Anderson	God Wants Obedience	3025115	3025115	listing	HEAD						https://allthepreaching.com/video/6681048		no_published_alternative
 7f5f31baca26cc0d		unresolved	no_caption		Matthew Stucky	Missionary Moments Baptists Of The Philippines							2024-08-20		https://allthepreaching.com/video/9974451			not_found
@@ -1016,7 +995,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 7ff60292b5901907	43fd59ab9b125305	equal_length	no_caption	43fd59ab9b125305	Steven Anderson	In Light Of The Bible Dangerous Animals	2662118	2662118	listing	HEAD						https://allthepreaching.com/video/7564084		no_published_alternative
 8020f792621b23f1	5100782dab73ccb9	equal_length	no_caption	5100782dab73ccb9	Steven Anderson	How To Be Happy Blessed Is The Man That Endureth Temptation	963740	963740	listing	HEAD						https://allthepreaching.com/video/5354944		no_published_alternative
 8071db075cbc98a4		unresolved	no_caption		Steven Anderson	Doubt As A Christian												not_found
-8117a293b0cb40f5		unresolved	no_caption		Steven Anderson	Leviticus 1: Burnt Offerings							2026-12-14		https://allthepreaching.com/video/10039343			not_found
 8135e26827a39b8d	d814f24393ad5025	equal_length	no_caption	d814f24393ad5025	Steven Anderson	Nope Just Christian	994888	994888	listing	HEAD						https://allthepreaching.com/video/9130828		no_published_alternative
 8149f3a39277e892		unresolved	no_caption		Matthew Stucky	You Cant Ask For Help From Your Idols							2024-12-03		https://allthepreaching.com/video/7314396			not_found
 8161917cf4574ffc		unresolved	no_caption		Steven Anderson	The Quran Is A Jumbled Mess									https://allthepreaching.com/video/2014069			not_found
@@ -1058,7 +1036,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 8677a13406b5661b	a7b576635cce6671	equal_length	no_caption	a7b576635cce6671	Steven Anderson	Invest In Spiritual Things	2268410	2268410	listing	HEAD						https://allthepreaching.com/video/5817786		no_published_alternative
 86a8d83f579cc376		unresolved	no_caption		Steven Anderson	The Judeo Christian Fraud									https://allthepreaching.com/video/9487999			not_found
 86b2c3893b46501d	6010815ebb196108	equal_length	no_caption	6010815ebb196108	Dillon Awes	The Good Samaritan	33881486	33881486	listing	listing						https://allthepreaching.com/video/1483957		no_published_alternative
-86ba74a419d4ff18		unresolved	no_caption		Unconfirmed speaker	Pastor Jimenez 2	3975773		listing									no_published_alternative
 86fc1e1ebb393240	ec2962a1669c7b76	equal_length	no_caption	ec2962a1669c7b76	Steven Anderson	Perseverance Of The Saints Is A False Doctrine	1869667	1869667	listing	HEAD						https://allthepreaching.com/video/4285931		no_published_alternative
 87027051a1932f93	1aa654a651516028	equal_length	no_caption	1aa654a651516028	Steven Anderson	Limited Atonement Calvinism	1835822	1835822	listing	HEAD						https://allthepreaching.com/video/8094644		no_published_alternative
 8707d62507e896e1	7f5e646401faaa58	equal_length	no_caption	7f5e646401faaa58	Steven Anderson	Heretic TB Joshua Is A Phony False Prophet	4312230	4312230	listing	HEAD						https://allthepreaching.com/video/6376812		no_published_alternative
@@ -1098,7 +1075,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 8a1ca62839d13044	57edec6d6bc3cb75	equal_length	no_caption	57edec6d6bc3cb75	Dillon Awes	We Are To Judge	5806852	5806852	listing	listing						https://allthepreaching.com/video/6543101		no_published_alternative
 8a31b07667998494		unresolved	no_caption		Steven Anderson	Israel Moment 03 Jewish Synagogue = Synagogue Of Satan	1567910		listing									no_published_alternative
 8a38801f1357e07a	5c2bb74cab4630a1	equal_length	no_caption	5c2bb74cab4630a1	Steven Anderson	An Epidemic Of Laziness	2920844	2920844	listing	HEAD						https://allthepreaching.com/video/1973309		no_published_alternative
-8a4a0a73dcc49a1d	c952c23982e72bd4	equal_length	no_caption	c952c23982e72bd4	Steven Anderson	Exposing The Medias Lies	1424749	1424749	listing	HEAD						https://allthepreaching.com/video/2813024		no_published_alternative
+8a4a0a73dcc49a1d		unresolved	no_caption		Steven Anderson	Exposing The Medias Lies	1424749		listing									no_published_alternative
 8a8ee5939f9e6bc6		unresolved	no_caption		Steven Anderson	Robots & AI Will Never Have A Soul									https://allthepreaching.com/video/1280550			not_found
 8a95e107b8c567a8		excluded	no_caption		Steven Anderson	Learning The Truth About The Worlds Music									https://allthepreaching.com/video/4448869		possible music	excluded
 8aa7856ba6b26463		unresolved	no_caption		Bruce Mejia	Built to Last	36282003		listing				2026-12-13		https://allthepreaching.com/video/10039297			not_found
@@ -1128,13 +1105,11 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 8cedabf08e76d8d5		unresolved	no_caption		Steven Anderson	The Best Paper In The History Of Hyles Anderson College									https://allthepreaching.com/video/7624882			not_found
 8d50f7d02d2d793f		unresolved	no_caption		Steven Anderson	The Lord Of Hinduism Is Satan Himself									https://allthepreaching.com/video/1331165			not_found
 8d7300dba967ca19		unresolved	no_caption		Enrique Reyes	Acts 21: Ready to Die For Christ							2025-06-04		https://allthepreaching.com/video/7430707			not_found
-8d86eca401356604		unresolved	no_caption		Matthew Stucky	How Are You Going To Describe VBC Manila In One Word							2024-08-13		https://allthepreaching.com/video/6459990			not_found
 8d9f6236d2c16c0b		unresolved	no_caption		Matthew Stucky	Its Hard To Go Soulwinning On Your Own							2024-11-19		https://allthepreaching.com/video/7985878			not_found
-8dd6842aea9c0239	32ce1f512659ff6f	equal_length	no_caption	32ce1f512659ff6f	Steven Anderson	Life Is Hard Whether Christian or Not 12 1 2025	1079160	1079160	listing	HEAD				2025-12-01		https://allthepreaching.com/video/4008302		no_published_alternative
+8dd6842aea9c0239		unresolved	no_caption		Steven Anderson	Life Is Hard Whether Christian or Not 12 1 2025	1079160		listing									no_published_alternative
 8dd9a4201b3e3bfc		unresolved	no_caption		Steven Anderson	Israel Moment 55 Jacob Was Elect & Todays Jews Are Not	2636423		listing									no_published_alternative
 8ddbcd67d8c82987	9d9ceb37971066c2	equal_length	no_caption	9d9ceb37971066c2	Steven Anderson	God Exists Outside Of Time	3411100	3411100	listing	HEAD						https://allthepreaching.com/video/6767622		no_published_alternative
 8df57ce30a53148e		unresolved	no_caption		Steven Anderson	John 2 Christs Authority.ia	29124130		listing									no_published_alternative
-8e215ab66ae9f122		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	39319228		listing									no_published_alternative
 8e633c036f2ec505		unresolved	no_caption		Corbin Ressl	Esther 4 Nothing Ventured Nothing Gained							2025-05-27		https://allthepreaching.com/video/5654227			not_found
 8e6ee18bcd241683	8c494b94f2aadde0	equal_length	no_caption	8c494b94f2aadde0	Dillon Awes	Despairing Of Life	47604936	47604936	listing	listing				2024-12-31		https://allthepreaching.com/video/6541797		no_published_alternative
 8e71462db5a3bc1b	af8c4b24d962f977	equal_length	no_caption	af8c4b24d962f977	Steven Anderson	Lifestyle Evangelism Is A Fraud	2796501	2796501	listing	HEAD						https://allthepreaching.com/video/8777041		no_published_alternative
@@ -1154,7 +1129,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 901c3ea1bf4e699a		unresolved	no_caption		Aaron Thompson	1 Chronicles 27 King David Organizes The Military & Tribal Leaders							2025-04-24		https://allthepreaching.com/video/2103187			not_found
 9066dca1013e2a84	19cca7b7d103bad7	equal_length	no_caption	19cca7b7d103bad7	Steven Anderson	Beatitude 8 They That Are Persecuted	443172	443172	listing	HEAD						https://allthepreaching.com/video/4427033		no_published_alternative
 9068cdb9efd4bd10		unresolved	no_caption		Dillon Awes	Biblical Treatments For Anxiety	36801034		listing									no_published_alternative
-90712ae02d8d95c2		unresolved	no_caption		Ian Taverner	Pastor Taverner	55472874		listing									no_published_alternative
 907a0fffeb97aeee	46a4cbec88d9eff6	equal_length	no_caption	46a4cbec88d9eff6	Steven Anderson	Leftists Dont Actually Believe In Science	2591482	2591482	listing	HEAD						https://allthepreaching.com/video/4024255		no_published_alternative
 9082af364ab05c2a		unresolved	no_caption		Steven Anderson	The Slimey Money Loving Missionary									https://allthepreaching.com/video/1859384			not_found
 9095fb3091bbf194	11681e79a1b6c813	equal_length	no_caption	11681e79a1b6c813	Dillon Awes	1 Samuel 14 1-23	41393229	41393229	listing	listing				2024-11-19		https://allthepreaching.com/video/2266987		no_published_alternative
@@ -1179,7 +1153,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 934240931d287338	e2e1162a694c0c0a	equal_length	no_caption	e2e1162a694c0c0a	Dillon Awes	1 Samuel 15	48851701	48851701	listing	listing				2024-12-03		https://allthepreaching.com/video/4906267		no_published_alternative
 934e9f1ac0ed428b		unresolved	no_caption		Steven Anderson	Thou Hast Fully Known My Doctrine							2025-09-15		https://allthepreaching.com/video/3844718			previously_unavailable
 936818e1c536bc9c		unresolved	no_caption		Remy Thompson	How Can We Not Rejoice?	31133907		listing				2026-12-20		https://allthepreaching.com/video/10038536			not_found
-936ee084d2c7aacd	840d3aa9ceb1b3e2	equal_length	no_caption	840d3aa9ceb1b3e2	Steven Anderson	If We Wont Preach No One Will	3019692	3019692	listing	HEAD						https://allthepreaching.com/video/7337381		no_published_alternative
+936ee084d2c7aacd		unresolved	no_caption		Steven Anderson	If We Wont Preach No One Will	3019692		listing									no_published_alternative
 93863671a4300459	3110947ebac71b01	equal_length	no_caption	3110947ebac71b01	Steven Anderson	Is The Government At Fault For The Lockdown	2222226	2222226	listing	HEAD						https://allthepreaching.com/video/2724293		no_published_alternative
 9386f9af3dbbff4c	8ffb0a8930bfea08	equal_length	no_caption	8ffb0a8930bfea08	Steven Anderson	Abortion Is Sick	734082	734082	listing	HEAD						https://allthepreaching.com/video/4791523		no_published_alternative
 93bb42e33fca3a6c		unresolved	no_caption		Bruce Mejia	Why Catholics Are Not Christian Brief & To The Point	3825308		listing									no_published_alternative
@@ -1200,7 +1174,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 94e2ce305cf75142	7a6cf1d0f583cd87	equal_length	no_caption	7a6cf1d0f583cd87	Steven Anderson	Jericho Plan Hyles Anderson College Predatory Lending Scheme	2093902	2093902	listing	HEAD						https://allthepreaching.com/video/7374422		no_published_alternative
 950f3b569e18aa65	cb926f3442aa6bca	equal_length	no_caption	cb926f3442aa6bca	Steven Anderson	2 John 1 9 Whosoever Transgresseth	2765353	2765353	listing	HEAD						https://allthepreaching.com/video/6394085		no_published_alternative
 951475649b770cb5		unresolved	no_caption		Steven Anderson	The Wrong Anger									https://allthepreaching.com/video/4903718			not_found
-9528193c3f518402	454b897659e26311	equal_length	no_caption	454b897659e26311	Steven Anderson	Christ Will Take Out The Trash Before The Millennium 12 1 2025	1077436	1077436	listing	HEAD				2025-12-01		https://allthepreaching.com/video/6663241		no_published_alternative
+9528193c3f518402		unresolved	no_caption		Steven Anderson	Christ Will Take Out The Trash Before The Millennium 12 1 2025	1077436		listing									no_published_alternative
 95411cb6d0d00e88		excluded	no_caption		Steven Anderson	Post Trib Moment 17 It Is Well With My Soul Post Trib Hymn	1763724		listing								possible music	excluded
 9547a58797ba17c8		unresolved	no_caption		Steven Anderson	KJV Minute 14 The NKJV Says To Reject Jesus Christ Titus 3 10	1202614		listing									no_published_alternative
 95488b8c9e682fb8	f8eed6b084b16302	equal_length	no_caption	f8eed6b084b16302	Steven Anderson	God Did Not Tell You That 2	971065	971065	listing	HEAD						https://allthepreaching.com/video/7763904		no_published_alternative
@@ -1212,7 +1186,6 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 95ea17e41ff3b463		unresolved	no_caption		Steven Anderson	Revelation 00 Part 3.ia												no_published_alternative
 95f2bd2b737dcbd9	333bdc65ba9562e7	equal_length	no_caption	333bdc65ba9562e7	Steven Anderson	Ministering Unto Jesus	614327	614327	listing	HEAD						https://allthepreaching.com/video/5984027		no_published_alternative
 960b1bfa3f00fb24		unresolved	no_caption		Enrique Reyes	No Turning Nsck	19960323		listing				2025-12-31		https://allthepreaching.com/video/5820451			not_found
-962fbda227330d41		unresolved	no_caption		Bruce Mejia	Paul''s Instruction to Timothy Part 6	22014195		listing				2026-01-05		https://allthepreaching.com/video/6678632			not_found
 964da9666eb88d5e		unresolved	no_caption		Steven Anderson	Post Trib Moment 13 The Tribulation Is Not Gods Wrath	1936132		listing									no_published_alternative
 965efa4c0a678147		unresolved	no_caption		Corbin Ressl	Exodus 17 Whiners & Warriors							2025-05-27		https://allthepreaching.com/video/6806654			not_found
 96719e30ed0c0926	554822b8431f843c	equal_length	no_caption	554822b8431f843c	Steven Anderson	Drinking Is For Losers	766683	766683	listing	HEAD						https://allthepreaching.com/video/6311247		no_published_alternative
@@ -1231,7 +1204,7 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 9898dfcf9383d4d8		unresolved	no_caption		Aaron Thompson	Walmart Use To Have Dress Standards							2024-08-13		https://allthepreaching.com/video/9674747			not_found
 98ab8a6f35b2c269		unresolved	no_caption		Steven Anderson	Race Mixing Genetics Racism 12 10 2025	55942755		listing									no_published_alternative
 98b3785c32575598		unresolved	no_caption		Corbin Ressl	Genesis 43 Benjamin Brought To Egypt							2024-11-19		https://allthepreaching.com/video/1237900			not_found
-98d6eda135feb9d8	93e33897db766702	equal_length	no_caption	93e33897db766702	Steven Anderson	How To Get Gods Protection	1938222	1938222	listing	HEAD						https://allthepreaching.com/video/2528998		no_published_alternative
+98d6eda135feb9d8		unresolved	no_caption		Steven Anderson	How To Get Gods Protection	1938222		listing									no_published_alternative
 9912c091cddb4625		unresolved	no_caption		Steven Anderson	Trinity Moment Number 06 - The Term 'Persons' is Biblical												no_published_alternative
 991ef0146d61d5f5	9617fc91ceecedf5	equal_length	no_caption	9617fc91ceecedf5	Steven Anderson	How Do We Know The Bible Is True	767509	767509	listing	HEAD						https://allthepreaching.com/video/1978374		no_published_alternative
 993a62f499b070a5	54068e5440414d9d	equal_length	no_caption	54068e5440414d9d	Steven Anderson	KJV Bible Old Testament Name Jehovah & Lord	2277177	2277177	listing	HEAD						https://allthepreaching.com/video/4889073		no_published_alternative
@@ -1256,25 +1229,23 @@ id	candidate_id	match	gap	indexed_id	speaker	title	mp3_bytes	candidate_mp3_bytes
 9bc815da9d50b569	8e5fac45bed7e985	equal_length	no_caption	8e5fac45bed7e985	Steven Anderson	Death Is Not Depressing For A Christian	1662160	1662160	listing	HEAD						https://allthepreaching.com/video/6105576		no_published_alternative
 9bcac42499f95cb6	71551ca6d4a38bde	equal_length	no_caption	71551ca6d4a38bde	Steven Anderson	A Limited Scope	1660060	1660060	listing	HEAD						https://allthepreaching.com/video/3586904		no_published_alternative
 9be0fb800e21952f		unresolved	no_caption		Corbin Ressl	Mark 13 1-6 Take Heed							2024-10-01		https://allthepreaching.com/video/6736308			not_found
-9c081552eab9684c		unresolved	no_caption		Steven Anderson	Some Things Never Change							2025-09-05		https://allthepreaching.com/video/2329745			previously_unavailable
 9c0a4aeefa8042e5		unresolved	no_caption		Steven Anderson	The Media Vs The Word Of God									https://allthepreaching.com/video/4438078			not_found
 9cfe88e54c7d0d89	9450481af09241e7	equal_length	no_caption	9450481af09241e7	Steven Anderson	Nakedness & Immodesty	1144926	1144926	listing	HEAD						https://allthepreaching.com/video/2577933		no_published_alternative
 9d060ac837500761		unresolved	no_caption		Steven Anderson	We Dont Need To Keep The Sabbath									https://allthepreaching.com/video/8219049			not_found
 9d0b2c0bd7e096a8	cbf52909e285a38f	equal_length	no_caption	cbf52909e285a38f	Steven Anderson	Deuteronomy 22 5	1962255	1962255	listing	HEAD						https://allthepreaching.com/video/5616117		no_published_alternative
 9d23c376636548c1	1bdebf279534c277	equal_length	no_caption	1bdebf279534c277	Steven Anderson	Free Blasphemous Movie Tickets At The Voyage Church	1201987	1201987	listing	HEAD						https://allthepreaching.com/video/6760939		no_published_alternative
 9d2f0ee2d0872135	5a723bd118fde224	equal_length	no_caption	5a723bd118fde224	Steven Anderson	I Killed The Old Man But He Re Spawned	2718751	2718751	listing	HEAD						https://allthepreaching.com/video/7924570		no_published_alternative
-9d352c1406c779a1		unresolved	no_caption		Jonathan Shelley	Victim Mentality	41356755		listing				2026-12-13		https://allthepreaching.com/video/10038534			not_found
 9d637f434463e29b	bb4efe2bf08fdd80	equal_length	no_caption	bb4efe2bf08fdd80	Steven Anderson	Condemning The Honorable Anthony Weiner	1485781	1485781	listing	HEAD						https://allthepreaching.com/video/5258470		no_published_alternative
 9d68dd071c3d5411	1f63d58b9b272a32	equal_length	no_caption	1f63d58b9b272a32	Steven Anderson	Apologizing To The Homos	4376795	4376795	listing	HEAD						https://allthepreaching.com/video/5764545		no_published_alternative
 9d7a0d100894d9d9		unresolved	no_caption		Matthew Stucky	Desensitization To Sin							2024-10-01		https://allthepreaching.com/video/6492530			not_found
 9d8e6eb6e3cacbed	7bcfb343085054e0	equal_length	no_caption	7bcfb343085054e0	Steven Anderson	God Is Not A Republican But The Devil Is A Democrat	2113765	2113765	listing	HEAD						https://allthepreaching.com/video/3506471		no_published_alternative
-9ddb53b0110d555b	734546cb85b81cd9	equal_length	no_caption	734546cb85b81cd9	Steven Anderson	Stop Using Soft Language To Describe Sin 12 5 2025	896451	896451	listing	HEAD				2025-12-05		https://allthepreaching.com/video/9565467		no_published_alternative
+9ddb53b0110d555b		unresolved	no_caption		Steven Anderson	Stop Using Soft Language To Describe Sin 12 5 2025	896451		listing									no_published_alternative
 9e14231787d19f66	314a89e03c59a07a	equal_length	no_caption	314a89e03c59a07a	Steven Anderson	Isaiah 9 6 Modalists Refuted	2987708	2987708	listing	HEAD						https://allthepreaching.com/video/9589040		no_published_alternative
 9e2b5377e8fad693	1958625bcb8463f9	equal_length	no_caption	1958625bcb8463f9	Steven Anderson	All Saved Believers Are Saints	884338	884338	listing	HEAD						https://allthepreaching.com/video/2294467		no_published_alternative
 9e565303fd2cf087		unresolved	no_caption		Steven Anderson	Post Trib Moment 62 Gog & Magog Are After The Millennium	1679088		listing									no_published_alternative
 9e7e44a7293b9450	77b903821fecfadb	equal_length	no_caption	77b903821fecfadb	Steven Anderson	Fallen From Grace = Never Saved	921945	921945	listing	HEAD						https://allthepreaching.com/video/6376791		no_published_alternative
 9e882d50e79dcc1e	fccada7404482231	equal_length	no_caption	fccada7404482231	Steven Anderson	Doctrine Uncorruptness Gravity Sincerity	2252727	2252727	listing	HEAD						https://allthepreaching.com/video/5092728		no_published_alternative
-9ee39c63e91979ff	279c16b2e2b67285	equal_length	no_caption	279c16b2e2b67285	Steven Anderson	Get Redeemed And Then Do Good Works 12 1 2025	580844	580844	listing	HEAD				2025-12-01		https://allthepreaching.com/video/4477495		no_published_alternative
+9ee39c63e91979ff		unresolved	no_caption		Steven Anderson	Get Redeemed And Then Do Good Works 12 1 2025	580844		listing									no_published_alternative
 9f10a793f61d3118		unresolved	no_caption		Steven Anderson	We won! Our Greatest Year							2025-12-31		https://allthepreaching.com/video/4138038			previously_unavailable
 9f517160c20b7a3b	a217c7868513a92c	equal_length	no_caption	a217c7868513a92c	Dillon Awes	Romans 2	28069657	28069657	listing	listing						https://allthepreaching.com/video/6477334		no_published_alternative
 9f66888990789312	a29df5701c9f6edc	equal_length	no_caption	a29df5701c9f6edc	Steven Anderson	Hypocrites Can Not Judge Anyone	2900782	2900782	listing	HEAD						https://allthepreaching.com/video/6396878		no_published_alternative
@@ -1315,7 +1286,6 @@ a3de5eb5267e3066		unresolved	no_caption		Steven Anderson	Post Trib Moment 30 1 T
 a3e02482e0807d95	ec12092032666162	equal_length	no_caption	ec12092032666162	Steven Anderson	Heretic John Hagee Straight From Hell	1893073	1893073	listing	HEAD						https://allthepreaching.com/video/4072089		no_published_alternative
 a43801ca3ba305d2		unresolved	no_caption		Corbin Ressl	Mark 10 10-21 Silver & Satan							2024-10-29		https://allthepreaching.com/video/5833654			not_found
 a448de3354813f3d	8e442fdef0bac53a	equal_length	no_caption	8e442fdef0bac53a	Steven Anderson	2 Chronicles 7 14 Humble Yourselves Mercy	3387904	3387904	listing	HEAD						https://allthepreaching.com/video/8847433		no_published_alternative
-a46261adc935453e	bbbf28e7b36c1738	equal_length	no_caption	bbbf28e7b36c1738	Steven Anderson	Female Preachers 11 29 2025	21812883	21812883	listing	HEAD				2025-11-29		https://allthepreaching.com/video/2933752		no_published_alternative
 a479e6d273bce026		unresolved	no_caption		Aaron Thompson	How To Be A Great Parent							2025-07-15		https://allthepreaching.com/video/6636855			not_found
 a493ef41e672ffa7		unresolved	no_caption		Steven Anderson	Israel Moment 32 Jews Worship A Female God Named Shekinah	2286382		listing									no_published_alternative
 a4cb30adc66b1295		unresolved	unusable		Steven Anderson	2 Chronicles 23: Simp Husbands, Rebellious Wives, and Teenage Punks	55171580		listing				2024-10-17		https://allthepreaching.com/video/2965758		Mostly repeated boilerplate	original_unusable
@@ -1333,14 +1303,12 @@ a624166582826573	1b11f4776bfc851f	equal_length	no_caption	1b11f4776bfc851f	Steve
 a62ea0f27ba0a83c		unresolved	no_caption		Steven Anderson	Speedos Swimsuits & Nakedness									https://allthepreaching.com/video/9561923			not_found
 a64a844bcf42c69a		unresolved	no_caption		Steven Anderson	Post Trib Moment 43 Marriage Supper Of The Lamb	2171652		listing									no_published_alternative
 a64ee92f3f413b20		unresolved	no_caption		Steven Anderson	Shut Up & Get To Work									https://allthepreaching.com/video/5471019			not_found
-a66fd812ae8f5c80		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	24159012		listing									no_published_alternative
 a6a87d69042a062b	275b9cb3cc87e297	equal_length	no_caption	275b9cb3cc87e297	Steven Anderson	Heretics Garrett Kirchway & Dominique Davis Kicked Out For Modalism	3865213	3865213	listing	HEAD						https://allthepreaching.com/video/5104610		no_published_alternative
 a6af0f5d05066385	45281b5c8e1eb5f5	equal_length	no_caption	45281b5c8e1eb5f5	Steven Anderson	Calling Upon The Lord Is Necessary For Salvation	9480495	9480495	listing	HEAD						https://allthepreaching.com/video/1615257		no_published_alternative
 a6af4203e70ccc69	33f7666be6335e33	equal_length	no_caption	33f7666be6335e33	Steven Anderson	Chick Tracts As Heresy	1887649	1887649	listing	HEAD						https://allthepreaching.com/video/8702400		no_published_alternative
-a6afa96faf9d9058		unresolved	no_caption		Aaron Thompson	Pastor Thompson	96352556		listing									no_published_alternative
 a6c480f11a3df513		unresolved	no_caption		Steven Anderson	Trinity Moment Number 14 - Three That Bear Record												no_published_alternative
 a6dfc3600c813f18		unresolved	no_caption		Steven Anderson	Why I Use Words Like Rapture & Trinity									https://allthepreaching.com/video/9340459			not_found
-a7036f340b7c1f93	84a7827dacd2107d	equal_length	no_caption	84a7827dacd2107d	Steven Anderson	Set No Wicked Thing Before Your Eyes 11 26 2025	1047075	1047075	listing	HEAD				2025-11-26		https://allthepreaching.com/video/5623065		no_published_alternative
+a7036f340b7c1f93		unresolved	no_caption		Steven Anderson	Set No Wicked Thing Before Your Eyes 11 26 2025	1047075		listing									no_published_alternative
 a705911877be2017		excluded	no_caption		Steven Anderson	My Entire Music Collection Virtual Tour	323437		listing								possible music	excluded
 a708ed2000d257e4	2162fe3fb9921f31	equal_length	no_caption	2162fe3fb9921f31	Dillon Awes	One Sinner Destroyeth Much Good	40017021	40017021	listing	listing						https://allthepreaching.com/video/1084724		no_published_alternative
 a7263dfc832edb00	acd5e556bae4d17e	equal_length	no_caption	acd5e556bae4d17e	Steven Anderson	Calibrating Your Horror Meter	2706421	2706421	listing	HEAD						https://allthepreaching.com/video/3036237		no_published_alternative
@@ -1380,7 +1348,7 @@ ab0de7bfac2a3a2d		unresolved	no_caption		Matthew Stucky	Imagine By John Lennon		
 ab3dcfe1dadf1dad		unresolved	no_caption		Steven Anderson	Soulwinning Or Nothing									https://allthepreaching.com/video/6769538			not_found
 ab7e4d9a54485bbd		unresolved	no_caption		Steven Anderson	Salvation Is Like Clothing									https://allthepreaching.com/video/5114673			not_found
 abb15ebeb7b453dd	50612dc73cd14fc8	equal_length	no_caption	50612dc73cd14fc8	Steven Anderson	Epic Soulwinning Fail Living Waters University Ray Comfort & Kirk Cameron	1130924	1130924	listing	HEAD						https://allthepreaching.com/video/9253115		no_published_alternative
-abb57d50a0aab845	f6f2eadd91a1d965	equal_length	no_caption	f6f2eadd91a1d965	Dillon Awes	Fight The Good Fight	29948175	29948175	listing	listing						https://allthepreaching.com/video/9555712		no_published_alternative
+abb57d50a0aab845		unresolved	no_caption		Dillon Awes	Fight The Good Fight	29948175		listing									no_published_alternative
 abc60429cf585730	1ec31b88532227fc	equal_length	no_caption	1ec31b88532227fc	Steven Anderson	How Strong Is Your Love Towards God	2644782	2644782	listing	HEAD						https://allthepreaching.com/video/7352902		no_published_alternative
 abe058ab392471f3	7b1f89b114e3b37a	equal_length	no_caption	7b1f89b114e3b37a	Steven Anderson	Joseph Smith In Judges 18	2281367	2281367	listing	HEAD						https://allthepreaching.com/video/2622396		no_published_alternative
 abf22d7c9644e7d1	d70936e4e5582b75	equal_length	no_caption	d70936e4e5582b75	Steven Anderson	No Sabbath Day In The New Testament	6856348	6856348	listing	HEAD						https://allthepreaching.com/video/5032543		no_published_alternative
@@ -1476,7 +1444,6 @@ b69278c651303d53	58e659e5cf1eb2ec	equal_length	no_caption	58e659e5cf1eb2ec	Steve
 b6a237135d9e17f9		unresolved	unusable		Steven Anderson	Judges 16	43088802		listing						https://allthepreaching.com/video/6369198		Fewer than six words	original_unusable
 b6cd70d9c6532d41		unresolved	no_caption		Bruce Mejia	Genesis 48	27604371		listing				2026-12-18		https://allthepreaching.com/video/10038718			not_found
 b6d0fb5ce94d2ee0		unresolved	no_caption		Steven Anderson	The New King James Version NKJV									https://allthepreaching.com/video/4625378			not_found
-b6f2836535ed9f7d		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	81339499		listing									no_published_alternative
 b7053b3ddc9ba8ff	369bfe95c4c959f8	equal_length	no_caption	369bfe95c4c959f8	Steven Anderson	Ellen G White Racist Or Lunatic	2087852	2087852	listing	HEAD						https://allthepreaching.com/video/6703999		no_published_alternative
 b7337133311736aa		unresolved	no_caption		Bruce Mejia	Weapons of our Warfare	30410835		listing				2026-01-04		https://allthepreaching.com/video/6407709			not_found
 b739e5ab4f122fba	d96c2cd6a25c7775	equal_length	no_caption	d96c2cd6a25c7775	Steven Anderson	How To Enter Gods Rest Sabbath	1984825	1984825	listing	HEAD						https://allthepreaching.com/video/9232940		no_published_alternative
@@ -1487,7 +1454,7 @@ b7c8af4670c06fc9	fab39870cda5dd94	equal_length	no_caption	fab39870cda5dd94	Dillo
 b823279141198a33		unresolved	no_caption		Steven	Transgender Does Not Exist 11 26 2025	1034979		listing									no_published_alternative
 b83143c7032ff7b3	f57889c524552ca0	equal_length	no_caption	f57889c524552ca0	Steven Anderson	God Is Angry With The Wicked	2761383	2761383	listing	HEAD						https://allthepreaching.com/video/8429134		no_published_alternative
 b847347f07cbf004		unresolved	no_caption		Steven Anderson	Revelation 12 The Woman Why Its Not Mary									https://allthepreaching.com/video/7182693			not_found
-b8479891808156fd	37786c09ec78fe0f	equal_length	no_caption	37786c09ec78fe0f	Steven Anderson	Be A Warrior Not A Worrier	2773932	2773932	listing	HEAD						https://allthepreaching.com/video/3975255		no_published_alternative
+b8479891808156fd		unresolved	no_caption		Steven Anderson	Be A Warrior Not A Worrier	2773932		listing									no_published_alternative
 b89cece7a878c463	c50317cddb2255cd	equal_length	no_caption	c50317cddb2255cd	Dillon Awes	The Sin Of Blasphemy	38301716	38301716	listing	listing						https://allthepreaching.com/video/6012244		no_published_alternative
 b8a03ff409212a2b	bcfaee2e4dc8a627	equal_length	no_caption	bcfaee2e4dc8a627	Steven Anderson	Fact Checked The Kolnidre	1703319	1703319	listing	HEAD						https://allthepreaching.com/video/8605733		no_published_alternative
 b8b21782f00c4137		unresolved	no_caption		Matthew Stucky	Are Dragons Real Or A Myth							2024-09-25		https://allthepreaching.com/video/2041555			not_found
@@ -1521,7 +1488,7 @@ bbdbed1c85dfdee5	6bebf0fa5cd19a41	equal_length	no_caption	6bebf0fa5cd19a41	Steve
 bbf4e7529572c41e		unresolved	no_caption		Chris Segura	Pulling Them Out Of The Fire	52620930		listing									no_published_alternative
 bc30c8d1495839e8	1e36232166b2428d	equal_length	no_caption	1e36232166b2428d	Steven Anderson	Im Not Done With Youtube	2982702	2982702	listing	HEAD						https://allthepreaching.com/video/1500709		no_published_alternative
 bc331a9583140989		unresolved	no_caption		Bill | SFBC Vancouver	"Fundamentalism | What's the ""F"" in IFB?"	35934291		listing				2026-12-13		https://allthepreaching.com/video/10038761			not_found
-bc62c60620a72310	4388e324fbdd239d	equal_length	no_caption	4388e324fbdd239d	Dillon Awes	Revolting Rebellious Nation	30416080	30416080	listing	listing						https://allthepreaching.com/video/2510916		no_published_alternative
+bc62c60620a72310		unresolved	no_caption		Dillon Awes	Revolting Rebellious Nation	30416080		listing									no_published_alternative
 bc692111197bbad9	728f760a5fbea956	equal_length	no_caption	728f760a5fbea956	Steven Anderson	Mormons Believe In Billions Of Gods Or More Basically An Infinite Number Of Gods	2041876	2041876	listing	HEAD						https://allthepreaching.com/video/4361636		no_published_alternative
 bc8f6ea99a98b459		unresolved	unusable		Jonathan Shelley	Intense Deliverance	42850784		listing						https://allthepreaching.com/video/9668908		No words in transcript	original_unusable
 bcc3abc2c1997850		unresolved	no_caption		Matthew Stucky	Show Kindness Especially To Your Brethren							2024-08-27		https://allthepreaching.com/video/1364537			not_found
@@ -1530,7 +1497,6 @@ bd1c540293b593f9		unresolved	no_caption		Steven Anderson	Seventh Day Adventists 
 bd3204256a445ebe		unresolved	no_caption		Steven Anderson	Romans 7 14 Apostle Paul Vs Paul Washer									https://allthepreaching.com/video/5952627			not_found
 bd61ea0c9e49a147		unresolved	no_caption		Steven Anderson	Trinity Moment Number 36 - Jesus Came in His Father's Name												no_published_alternative
 bd7a34ceb922678e	3a8432a389a6b554	equal_length	no_caption	3a8432a389a6b554	Dillon Awes	Laziness	30525993	30525993	listing	listing						https://allthepreaching.com/video/8142134		no_published_alternative
-bd87c66916a945b3		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	32350594		listing									no_published_alternative
 be014ef38cf8f27d	d2842e9a397c908e	equal_length	no_caption	d2842e9a397c908e	Steven Anderson	How To Blow Your Top	3576204	3576204	listing	HEAD						https://allthepreaching.com/video/8222442		no_published_alternative
 be1902a271ca823f	e3ac8894b4802e32	equal_length	no_caption	e3ac8894b4802e32	Dillon Awes	Shut Their Mouths Manly Perry & False Teachers	20872818	20872818	listing	listing						https://allthepreaching.com/video/1320919		no_published_alternative
 be2428fcc1c43f39		unresolved	no_caption		Corbin Ressl	Mark 14 1-9 Should Vs Could							2024-10-29		https://allthepreaching.com/video/4638822			not_found
@@ -1539,8 +1505,8 @@ be3feeef8c9f07c3	b6ad46ce014776c0	equal_length	no_caption	b6ad46ce014776c0	Steve
 be4612bb2e233eaf		excluded	no_caption		Steven Anderson	The Purpose of Church Music							2026-03-12		https://allthepreaching.com/video/8453323		possible music	excluded
 be6a58b0a2449d2a	e864a5e4db42e78c	similar_length_and_runtime	unusable	e864a5e4db42e78c	Steven Anderson	Overcompensating For Your Raunchy Past	75459887	75459644	listing	listing	9434	9434	2024-04-21	2024-04-22	https://allthepreaching.com/video/9978372	https://allthepreaching.com/video/8576354	review lengths / site dates differ or unavailable / No words in transcript	original_unusable
 be6eb4c10dcd6974		unresolved	no_caption		Ben Naim	Loyalty To Christ	40216665		listing									no_published_alternative
-be7a3c242e681787	a12e883474f34c62	equal_length	no_caption	a12e883474f34c62	Steven Anderson	Be A Labourer For Christ	3741925	3741925	listing	HEAD						https://allthepreaching.com/video/2099536		no_published_alternative
-be8ae2072f416c26	1818b151e0230900	equal_length	no_caption	1818b151e0230900	Steven Anderson	Why The Muslims Are Invading Europe 12 3 2025	607586	607586	listing	HEAD				2025-12-03		https://allthepreaching.com/video/2058664		no_published_alternative
+be7a3c242e681787		unresolved	no_caption		Steven Anderson	Be A Labourer For Christ	3741925		listing									no_published_alternative
+be8ae2072f416c26		unresolved	no_caption		Steven Anderson	Why The Muslims Are Invading Europe 12 3 2025	607586		listing									no_published_alternative
 be8cc576912591a9	0cfe68309f0c3fef	equal_length	no_caption	0cfe68309f0c3fef	Steven Anderson	Being The Devils Pawn	2314585	2314585	listing	HEAD						https://allthepreaching.com/video/3154729		no_published_alternative
 beaa4a8b1fab2f2b	42cdcb94fec47276	equal_length	no_caption	42cdcb94fec47276	Steven Anderson	Befriending Our Enemies	1406777	1406777	listing	HEAD						https://allthepreaching.com/video/5311459		no_published_alternative
 bed08f1e44a9e770		unresolved	no_caption		Steven Anderson	Ten Thousand Online Sermon Downloads At A 20 Person Church									https://allthepreaching.com/video/3224687			not_found
@@ -1603,7 +1569,6 @@ c4c6c61a883a7a3b	9d7a61bcf3325399	equal_length	no_caption	9d7a61bcf3325399	Steve
 c4f95c8b690fe601		unresolved	no_caption		Matthew Stucky	A Message To Those Who Are Going Through Depression									https://allthepreaching.com/video/2330689			previously_unavailable
 c52403df0a58010e	4459a2395a3e4e77	equal_length	no_caption	4459a2395a3e4e77	Steven Anderson	How Does Jesus Judge A Church	1864661	1864661	listing	HEAD						https://allthepreaching.com/video/8364428		no_published_alternative
 c570ef1cac8db685	72226bbd04af5881	equal_length	no_caption	72226bbd04af5881	Steven Anderson	Justified By Faith Alone	2201318	2201318	listing	HEAD						https://allthepreaching.com/video/7130865		no_published_alternative
-c591a23975cfc115		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	38947881		listing									no_published_alternative
 c5e3085075e34078	07ef6288cd3aae7f	equal_length	no_caption	07ef6288cd3aae7f	Steven Anderson	How To Survive Soulwinning During A Phoenix Summer	1119649	1119649	listing	HEAD						https://allthepreaching.com/video/4454181		no_published_alternative
 c61460e50a8a5403		unresolved	no_caption		Steven Anderson	Psalm 87 The City of God												no_published_alternative
 c6494313b0c3d806		unresolved	no_caption		Steven Anderson	Youre Wrong									https://allthepreaching.com/video/8214950			not_found
@@ -1628,7 +1593,6 @@ c8236e96f40b50b8		unresolved	no_caption		Steven Anderson	Israel Moment 38 Jesus 
 c833685a845d631b		unresolved	no_caption		Steven Anderson	Israel Moment 07 Christ Rejecting Jews Are Children Of The Devil	1349109		listing									no_published_alternative
 c83f0d5dda3b9865		unresolved	no_caption		Steven Anderson	Israel Moment 28 The Elect Chosen Are Justified By Christ	1030415		listing									no_published_alternative
 c8a3f161fc1e1b9d		unresolved	no_caption		Aaron Thompson	Joshua 20 The Cities Of Refuge							2025-06-24		https://allthepreaching.com/video/4915072			not_found
-c8b0121e1e795d38		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	23124991		listing									no_published_alternative
 c8c384907d66c0ae	0adf8fbfa188d9e1	equal_length	no_caption	0adf8fbfa188d9e1	Steven Anderson	Give God The Glory & Dont Be A Nebuchadnezzar	2693047	2693047	listing	HEAD						https://allthepreaching.com/video/6190855		no_published_alternative
 c8ceee0ee5d7b81b	22f61f45a8adbfb9	equal_length	no_caption	22f61f45a8adbfb9	Steven Anderson	Children Are A Blessing	1897879	1897879	listing	HEAD						https://allthepreaching.com/video/6724383		no_published_alternative
 c90a6ec0aeef18f5	cbbe05049e7fd641	equal_length	no_caption	cbbe05049e7fd641	Steven Anderson	501c3 Tax Status An Excuse For Not Going To Church	4951917	4951917	listing	HEAD						https://allthepreaching.com/video/5576157		no_published_alternative
@@ -1655,7 +1619,6 @@ cc0a41ef2747d479	bc6d57e842a0ecf8	equal_length	no_caption	bc6d57e842a0ecf8	Steve
 cc26d3a1d3bea4d1	7b03fc1e9a3f9831	equal_length	no_caption	7b03fc1e9a3f9831	Steven Anderson	Dont Wear Worldly Clothing	5525984	5525984	listing	HEAD						https://allthepreaching.com/video/1087087		no_published_alternative
 cc2cf381ba4894d3		unresolved	no_caption		Bruce Mejia	Be Like The Bible	37472069		listing									no_published_alternative
 cc809c4a381ddb96		unresolved	no_caption		Steven Anderson	Revelation 21 8 Series The Fearful												no_published_alternative
-cc94ac48156cfaaa		unresolved	no_caption		Steven Anderson	Roger Jimenez & I Praying For Someones Salvation									https://allthepreaching.com/video/4752305			not_found
 cc95efa3f9ea2f44		unresolved	no_caption		Steven Anderson	Israel Moment 08 Abraham Is Not The Father Of The Jews Mattew 3 9	1232707		listing									no_published_alternative
 cc97953eee8f2fc2		unresolved	no_caption		Aaron Thompson	Joshua 15 Achsah & You Shall Receive							2025-04-06		https://allthepreaching.com/video/2382927			not_found
 ccb9db61bfd6e63d	ecf94f41e6add77a	equal_length	no_caption	ecf94f41e6add77a	Steven Anderson	No One Is More Loving And Merciful Than God 12 5 2025	1049667	1049667	listing	HEAD				2025-12-05		https://allthepreaching.com/video/1029116		no_published_alternative
@@ -1663,9 +1626,7 @@ cd3c768ff55f354b	f4602320ae58d974	equal_length	no_caption	f4602320ae58d974	Steve
 cd7befa412e6e3f0	6e3a9448543ac6e5	equal_length	no_caption	6e3a9448543ac6e5	Steven Anderson	Does The World Think Youre Foolish	617680	617680	listing	HEAD						https://allthepreaching.com/video/1025964		no_published_alternative
 cd885054efd5e2e7	0f58a259c806f22d	equal_length	no_caption	0f58a259c806f22d	Steven Anderson	Apostate Bart Ehrman Corrupting The Bible	1887022	1887022	listing	HEAD						https://allthepreaching.com/video/3454014		no_published_alternative
 cda4d69bcce91911	3e7b7f7311485403	equal_length	no_caption	3e7b7f7311485403	Steven Anderson	Jesus Supported The Death Penalty	2668188	2668188	listing	HEAD						https://allthepreaching.com/video/8779673		no_published_alternative
-cdb5a4b44921ccef		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	20658196		listing									no_published_alternative
 cdc92f934991245e		unresolved	no_caption		Steven Anderson	Post Trib Moment 60 The Secret Rapture	1701866		listing									no_published_alternative
-cdf80711596b9332		unresolved	no_caption		Unconfirmed speaker	Pastor Jimenez	3657079		listing									no_published_alternative
 ce1585a3df8e4a4d		unresolved	no_caption		Steven Anderson	We Are Ambassadors For Christ									https://allthepreaching.com/video/5659884			not_found
 ce304513ccb20d0d		unresolved	no_caption		Steven Anderson	Psalm 57 Vengeance Is Coming Soon									https://allthepreaching.com/video/6527740			not_found
 ce8478671344e396	993f2bc6d7c5626c	equal_length	no_caption	993f2bc6d7c5626c	Steven Anderson	I Never Knew You	902101	902101	listing	HEAD						https://allthepreaching.com/video/2994941		no_published_alternative
@@ -1685,7 +1646,6 @@ d028aa9c87fd6844	1c489ceb0b4ecdf6	equal_length	no_caption	1c489ceb0b4ecdf6	Steve
 d03fea10b41776c7	9a1205c6f866c845	equal_length	no_caption	9a1205c6f866c845	Dillon Awes	Gain Is Not Godliness	1527786	1527786	listing	listing						https://allthepreaching.com/video/8632998		no_published_alternative
 d066ee8c4045ce6e		unresolved	no_caption		Matthew Stucky	What To Do Everytime A Child Acts Up							2024-11-05		https://allthepreaching.com/video/6942131			not_found
 d0899fc7fcfa7759	fe154bb25a556888	equal_length	no_caption	fe154bb25a556888	Steven Anderson	Fear Vs Love	2443535	2443535	listing	HEAD						https://allthepreaching.com/video/5343431		no_published_alternative
-d0b278f3d4727bc3		unresolved	no_caption		Roger Jimenez	Pastor Jimenez 2	36146393		listing									no_published_alternative
 d0bbd1068100a277		unresolved	unusable		Unconfirmed speaker	Sindhi	3617582		listing						https://allthepreaching.com/video/1437685		Mostly repeated boilerplate	original_unusable
 d0dab263d55e3ad9		unresolved	no_caption		Dillon Awes	Crossdressing Women	44508627		listing				2026-12-13		https://allthepreaching.com/video/10039274			not_found
 d0fcbf20e6236bae		unresolved	no_caption		Jason | SFBC Spokane	Team Work Makes The Dream Work	39742995		listing				2026-12-21		https://allthepreaching.com/video/10038999			not_found
@@ -1696,8 +1656,7 @@ d147557627b72689		unresolved	no_caption		Steven Anderson	Trinity Moment Number 4
 d1a011f20aefd495		unresolved	no_caption		Steven Anderson	Trinity Moment Number 23 - The Virgin Birth												no_published_alternative
 d1d73d19c3db3eb1	3ff927f43f1c625b	equal_length	no_caption	3ff927f43f1c625b	Steven Anderson	Chuck Missler = Damnable Heretic	2729409	2729409	listing	HEAD						https://allthepreaching.com/video/6975465		no_published_alternative
 d1f230994eead72e		unresolved	no_caption		Steven Anderson	Four Accounts Of The Resurrection.ia	27991138		listing									no_published_alternative
-d20dc0e0db24ebc3		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	71672821		listing									no_published_alternative
-d20febacff7f4be6	0a262f4815cb309b	equal_length	no_caption	0a262f4815cb309b	Steven Anderson	Some People Just Cant Be Reach 12 1 2025	1065994	1065994	listing	HEAD				2025-12-01		https://allthepreaching.com/video/6413400		no_published_alternative
+d20febacff7f4be6		unresolved	no_caption		Steven Anderson	Some People Just Cant Be Reach 12 1 2025	1065994		listing									no_published_alternative
 d2271d32140c9321		unresolved	unusable		Corbin Ressl	Work With What You Have									https://allthepreaching.com/video/5698381		Mostly repeated boilerplate	original_unusable
 d266aaf6b74206ec	950144eb152265e9	equal_length	no_caption	950144eb152265e9	Steven Anderson	Brainwashed How Christians Become Pro War	1273667	1273667	listing	HEAD						https://allthepreaching.com/video/9901264		no_published_alternative
 d267f5f08944ee48	b0e9b6586e2e8456	equal_length	no_caption	b0e9b6586e2e8456	Steven Anderson	A Simple Way To Prove Jesus Is The Eternal Son Of God	781311	781311	listing	HEAD						https://allthepreaching.com/video/7536134		no_published_alternative
@@ -1764,7 +1723,7 @@ d9af5a8bd5e10e09		unresolved	no_caption		Steven Anderson	Post Trib Moment 19 The
 d9cbbac387602c24		unresolved	no_caption		Dillon Awes	Judges 5	48967443		listing				2026-12-09		https://allthepreaching.com/video/10038661			not_found
 d9fa005b57f8c976	b62b9ff9f4590c92	equal_length	no_caption	b62b9ff9f4590c92	Dillon Awes	Characteristics Of A False Prophet	43300498	43300498	listing	listing						https://allthepreaching.com/video/7964052		no_published_alternative
 da1b5f920b9eb31d	c6596f2727075de7	equal_length	no_caption	c6596f2727075de7	Steven Anderson	How To Be A Great Husband Be Calm & Peaceful	1550555	1550555	listing	HEAD						https://allthepreaching.com/video/7042253		no_published_alternative
-da3662130ee1a58b	d7a53949eb66dca5	equal_length	no_caption	d7a53949eb66dca5	Steven Anderson	Get A Big Vision	5676867	5676867	listing	HEAD						https://allthepreaching.com/video/2305723		no_published_alternative
+da3662130ee1a58b		unresolved	no_caption		Steven Anderson	Get A Big Vision	5676867		listing									no_published_alternative
 da57d06ce097a1db		unresolved	no_caption		Aaron Thompson	The Lords Supper Instructions On How To Keep It From Paul							2025-03-23		https://allthepreaching.com/video/8603037			not_found
 dac8bcad49c5f012	02dc4a9309465dbf	equal_length	no_caption	02dc4a9309465dbf	Dillon Awes	Romans 7	41991032	41991032	listing	listing						https://allthepreaching.com/video/6233885		no_published_alternative
 dae44663718eead2	ef65fc62a3db715b	equal_length	no_caption	ef65fc62a3db715b	Steven Anderson	Heretic Jack Schaap Deceives His Simple Ignorant Followers	2104361	2104361	listing	HEAD						https://allthepreaching.com/video/7317236		no_published_alternative
@@ -1822,7 +1781,7 @@ e1a5dc82f3e96ae8	4cd8a21633c6c526	equal_length	no_caption	4cd8a21633c6c526	Steve
 e1aecaeea25e6b6a		unresolved	no_caption		Steven Anderson	Youre Either Willing To Get Into A Fiery Furnace Now Or You Are Not									https://allthepreaching.com/video/6369410			not_found
 e20ba66b56e1f450	d00dea3ebf9038b2	equal_length	no_caption	d00dea3ebf9038b2	Steven Anderson	Enchantments Passing Through The Fire Worshiping False Gods	3972629	3972629	listing	HEAD						https://allthepreaching.com/video/4260261		no_published_alternative
 e20f8bb26371123f		unresolved	no_caption		Steven Anderson	Visiting Long Haired Jesus With Eric									https://allthepreaching.com/video/5785510			not_found
-e227bdaacffc74b7	516cc992a9ec15f2	equal_length	no_caption	516cc992a9ec15f2	Steven Anderson	How To Teach Your Children Boldness	1473452	1473452	listing	HEAD						https://allthepreaching.com/video/1379228		no_published_alternative
+e227bdaacffc74b7		unresolved	no_caption		Steven Anderson	How To Teach Your Children Boldness	1473452		listing									no_published_alternative
 e23a7e94ad2df341		unresolved	no_caption		Steven Anderson	Life is a Test	29598908		listing									no_published_alternative
 e25e1320f8b97fed		unresolved	no_caption		Steven Anderson	Post Trib Moment 25 Acts 1 Shall So Come In Like Manner	1998408		listing									no_published_alternative
 e2d0ef3654c9d618	129222a8f8eda275	equal_length	no_caption	129222a8f8eda275	Steven Anderson	He That Sent Me Oneness	4961948	4961948	listing	HEAD						https://allthepreaching.com/video/1352835		no_published_alternative
@@ -1839,7 +1798,7 @@ e3e41d5f947d661b		unresolved	no_caption		Steven Anderson	Trinity Moment Number 3
 e4013264b20f0d68	25767766a7df957d	equal_length	no_caption	25767766a7df957d	Dillon Awes	Love Your Children	28837030	28837030	listing	listing						https://allthepreaching.com/video/3266548		no_published_alternative
 e40550520e2586fe		unresolved	no_caption		Steven Anderson	Hard Preaching Against False Religion.ia	28987234		listing									no_published_alternative
 e40a16d20e2f7b4c		unresolved	no_caption		Steven Anderson	Reject An Heretic After The 1st & 2nd Admonition									https://allthepreaching.com/video/9514573			not_found
-e42e5a489d383a64	5d26db798c156a88	equal_length	no_caption	5d26db798c156a88	Dillon Awes	The Local New Testament Church	27255254	27255254	listing	listing						https://allthepreaching.com/video/6784694		no_published_alternative
+e42e5a489d383a64		unresolved	no_caption		Dillon Awes	The Local New Testament Church	27255254		listing									no_published_alternative
 e44ea3cea29d8067	28c48ed753f30ca9	equal_length	no_caption	28c48ed753f30ca9	Steven Anderson	Do You Have Fellowship With Christ	1441687	1441687	listing	HEAD						https://allthepreaching.com/video/8159069		no_published_alternative
 e451fff55dc6c3c3		unresolved	no_caption		Steven Anderson	When Preaching Against Sin Becomes Controversial | Excerpt from A Man After God’s Own Heart - Part 3							2026-12-07		https://allthepreaching.com/video/10039157			not_found
 e46365d462a51b2d	13f1dc121d765d44	equal_length	no_caption	13f1dc121d765d44	Dillon Awes	The Independent Church Model	39288185	39288185	listing	listing				2024-10-01		https://allthepreaching.com/video/7833505		no_published_alternative
@@ -1868,7 +1827,7 @@ e7a3adf205b6628c	334330c9c684ee20	equal_length	no_caption	334330c9c684ee20	Dillo
 e7bd898d4b165e9c		unresolved	no_caption		Steven Anderson	The Importance Of Thee & Thou In The King James Bible									https://allthepreaching.com/video/9892345			not_found
 e7ebb1b638976e4b		unresolved	no_caption		Steven Anderson	2 Chronicles 31 Destroying Idols and Lessons in Leadership	28405244		listing									no_published_alternative
 e7f71ec931fc0fad	0fed6a5d13c0b8b8	equal_length	no_caption	0fed6a5d13c0b8b8	Steven Anderson	If You Dont Believe In Eternal Security You Are Not Saved	1713360	1713360	listing	HEAD						https://allthepreaching.com/video/7540355		no_published_alternative
-e80a8081c63c4f59	f73364f57e29f664	equal_length	no_caption	f73364f57e29f664	Steven Anderson	Not Everyone Can Be Redeemed	2671532	2671532	listing	HEAD						https://allthepreaching.com/video/5914351		no_published_alternative
+e80a8081c63c4f59		unresolved	no_caption		Steven Anderson	Not Everyone Can Be Redeemed	2671532		listing									no_published_alternative
 e834da259f01a205	c5a3701b3e4e284e	equal_length	no_caption	c5a3701b3e4e284e	Dillon Awes	Make Texas Normal Again	44947257	44947257	listing	listing						https://allthepreaching.com/video/7458316		no_published_alternative
 e836a9c4e9c5b5e6	33498ff770f37657	equal_length	no_caption	33498ff770f37657	Steven Anderson	Marriage Commitment To An Unbeliever	845040	845040	listing	HEAD						https://allthepreaching.com/video/9472149		no_published_alternative
 e85cbca2c766f96c		unresolved	no_caption		Steven Anderson	Israel Moment 37 What Is The Talmud	1531966		listing									no_published_alternative
@@ -1882,7 +1841,7 @@ e93b7b58a534bd31	6eff2d88f4f2a172	equal_length	no_caption	6eff2d88f4f2a172	Dillo
 e93c38b170f5102e	03c19d430d05b2b2	equal_length	no_caption	03c19d430d05b2b2	Steven Anderson	Do You Love The Bible	1713236	1713236	listing	HEAD						https://allthepreaching.com/video/7899267		no_published_alternative
 e96f1a3c5067fc69		unresolved	no_caption		Steven Anderson	2 Chronicles 3.ia	27246370		listing									no_published_alternative
 e98396eee3efba42	6334936230e1f4e5	equal_length	no_caption	6334936230e1f4e5	Steven Anderson	Airport Naked Body Scanners Are Sinful	599081	599081	listing	HEAD						https://allthepreaching.com/video/9860228		no_published_alternative
-e98f9346083bf3e0	88e0696a6887c5fe	equal_length	no_caption	88e0696a6887c5fe	Steven Anderson	How To Get Started Soulwinning	1734258	1734258	listing	HEAD						https://allthepreaching.com/video/1143853		no_published_alternative
+e98f9346083bf3e0		unresolved	no_caption		Steven Anderson	How To Get Started Soulwinning	1734258		listing									no_published_alternative
 e9a99d8666e33ad8		unresolved	no_caption		Matthew Stucky	Once You Are Saved You Will Always Be Saved							2024-12-31		https://allthepreaching.com/video/9895206			not_found
 ea102580e5c6af3b	4170b270e6cb1ba6	equal_length	no_caption	4170b270e6cb1ba6	Steven Anderson	Marijuana	659267	659267	listing	HEAD						https://allthepreaching.com/video/8287477		no_published_alternative
 ea1606f1f4a9b01f	3a3be5c791c79f1f	equal_length	no_caption	3a3be5c791c79f1f	Steven Anderson	Feminism Gives Christianity A Bad Name	3714121	3714121	listing	HEAD						https://allthepreaching.com/video/2542371		no_published_alternative
@@ -1907,7 +1866,7 @@ ebc10b37c7250d74		unresolved	no_caption		Steven Anderson	The Counsel of the Ungo
 ebd4a86b3ef07e89		unresolved	no_caption		Dillon Awes	Romans 7	27779523		listing				2026-01-04		https://allthepreaching.com/video/8205576			not_found
 ec0bf41d64786b80	ade2a01125a0ba69	equal_length	no_caption	ade2a01125a0ba69	Steven Anderson	A Book Straight Out Of Hell	509419	509419	listing	HEAD						https://allthepreaching.com/video/7153255		no_published_alternative
 ec6fb0b20f0d38e1	40593f1886a9a784	equal_length	no_caption	40593f1886a9a784	Steven Anderson	God Makes No Exceptions	520077	520077	listing	HEAD						https://allthepreaching.com/video/9791947		no_published_alternative
-ecee7f41947943aa	c7ee04713755d196	equal_length	no_caption	c7ee04713755d196	Steven Anderson	People Want To Hear Godly Preaching	440456	440456	listing	HEAD						https://allthepreaching.com/video/5301839		no_published_alternative
+ecee7f41947943aa		unresolved	no_caption		Steven Anderson	People Want To Hear Godly Preaching	440456		listing									no_published_alternative
 ed3499d37bfe4be2	b5456967283e0e8b	equal_length	no_caption	b5456967283e0e8b	Steven Anderson	God Will Never Tempt You Of Evil	535959	535959	listing	HEAD						https://allthepreaching.com/video/2465452		no_published_alternative
 ed354ed470100138		unresolved	no_caption		Steven Anderson	Post Trib Moment 11 Job 14 12 Till The Heavens Be No More	1433119		listing									no_published_alternative
 ed3c4f22e115f97b		unresolved	no_caption		Steven Anderson	Fruit Of The Spirit Gentleness							2025-03-05		https://allthepreaching.com/video/5608980			previously_unavailable
@@ -1938,7 +1897,7 @@ f00ef6498f5a49b6		unresolved	no_caption		Steven Anderson	Revelation 21 8 Series 
 f0296144ec1b726a	4598da8101b79302	equal_length	no_caption	4598da8101b79302	Steven Anderson	Billy Graham Denies Fiery Hell In Greensboro In 1999	643594	643594	listing	HEAD						https://allthepreaching.com/video/1360225		no_published_alternative
 f068410ab4c16339		unresolved	unusable		Steven Anderson	2 Chronicles 10 The Dangers Of Being An Unwise Leader	43394169		listing				2024-06-05		https://allthepreaching.com/video/2387646		No words in transcript	original_unusable
 f0a65399d9792029	6463bc740767ff82	equal_length	no_caption	6463bc740767ff82	Steven Anderson	A Sluggard Is Worse Than A Fool	857589	857589	listing	HEAD						https://allthepreaching.com/video/2755167		no_published_alternative
-f0ca49fcb5a6f895	7d9db2770a27d365	equal_length	no_caption	7d9db2770a27d365	Steven Anderson	Pastors Who Are Spiritual Hoarders	767310	767310	listing	HEAD						https://allthepreaching.com/video/9335154		no_published_alternative
+f0ca49fcb5a6f895		unresolved	no_caption		Steven Anderson	Pastors Who Are Spiritual Hoarders	767310		listing									no_published_alternative
 f0f752db201d2aee	873d0db2006b1e8b	equal_length	no_caption	873d0db2006b1e8b	Steven Anderson	Baptist Preachers That Will Be In Hell	6776518	6776518	listing	HEAD						https://allthepreaching.com/video/2062484		no_published_alternative
 f0f965a85a6fa13c	81d4a701c48ab8c5	equal_length	no_caption	81d4a701c48ab8c5	Steven Anderson	Jesus Vs The Angels	1926101	1926101	listing	HEAD						https://allthepreaching.com/video/6249121		no_published_alternative
 f0ffd0abd8ffc398		unresolved	no_caption		Corbin Ressl	Exodus 21 Servants & Public Safety							2025-06-24		https://allthepreaching.com/video/3300486			not_found
@@ -1963,7 +1922,6 @@ f4a33f070444a73c	7ed4bd0cc97bc5a1	equal_length	no_caption	7ed4bd0cc97bc5a1	Steve
 f4bfea6157271df3	fbd6572762ab8800	equal_length	no_caption	fbd6572762ab8800	Steven Anderson	All Utterance & All Knowledge	2954072	2954072	listing	HEAD						https://allthepreaching.com/video/2992107		no_published_alternative
 f4e0c5c7ac84e576	d32b038864ef2dba	equal_length	no_caption	d32b038864ef2dba	Steven Anderson	Old IFB Prays For Revival & Gets Mad When It Happens	1430402	1430402	listing	HEAD						https://allthepreaching.com/video/7480115		no_published_alternative
 f4f71b27549feb49		unresolved	no_caption		Steven Anderson	Trinity Moment Number 16 - Jesus Was Not Alone												no_published_alternative
-f5083b376b3c5656		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	32014118		listing									no_published_alternative
 f529e749d720df02	08b07552f13698d7	equal_length	no_caption	08b07552f13698d7	Steven Anderson	Did Jesus Die For Everyone	2111038	2111038	listing	HEAD						https://allthepreaching.com/video/6209571		no_published_alternative
 f56a775830f9f867	3a00c128a05cb7df	equal_length	no_caption	3a00c128a05cb7df	Steven Anderson	Do We Need A Bible Update	2709566	2709566	listing	HEAD						https://allthepreaching.com/video/5882005		no_published_alternative
 f5a541b86c1396d8		unresolved	unusable		Unconfirmed speaker	Oriya	3616328		listing						https://allthepreaching.com/video/8164663		Mostly repeated boilerplate	original_unusable
@@ -1990,7 +1948,6 @@ f81a1b323172a997	fe6441c96c40572a	equal_length	no_caption	fe6441c96c40572a	Steve
 f822bbabe6386d7b	c20d7c50bd13c730	equal_length	no_caption	c20d7c50bd13c730	Steven Anderson	Jews Dont Believe In Exodus Or Moses	1401772	1401772	listing	HEAD						https://allthepreaching.com/video/5760787		no_published_alternative
 f82e2a220e6c3535		unresolved	no_caption		Matthew Stucky	Washing In Running Water Is Not Just Scientific Its Biblical							2024-08-07		https://allthepreaching.com/video/7724690			not_found
 f83c3e31c98242e7	2b411b5e49560154	equal_length	no_caption	2b411b5e49560154	Steven Anderson	Baptism Is Like A Wedding Ring	3346327	3346327	listing	HEAD						https://allthepreaching.com/video/9116962		no_published_alternative
-f84b8603b0740b60		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	29787603		listing									no_published_alternative
 f87d11572a39a462	34ca2d4069b67430	similar_length_and_runtime	unusable	34ca2d4069b67430	Jonathan Shelley	Dont Hate Men Of God	55093882	55093436	listing	listing	6889	6889	2023-11-05	2023-11-05	https://allthepreaching.com/video/5588040	https://allthepreaching.com/video/5521220	review lengths / Mostly repeated boilerplate	original_unusable
 f883234d52645964	c156691d0ff1255f	equal_length	no_caption	c156691d0ff1255f	Dillon Awes	You Poor Little House Slave	30399864	30399864	listing	listing				2024-09-11		https://allthepreaching.com/video/4739471		no_published_alternative
 f8870be3210824d2		unresolved	no_caption		Steven Anderson	James 2 and Salvation by Faith Alone HD	34515465		listing									no_published_alternative
@@ -2006,14 +1963,14 @@ f94658e3a29037fa	9acd98b3e273541e	equal_length	no_caption	9acd98b3e273541e	Steve
 f946dd7043a74491		unresolved	no_caption		Corbin Ressl	Exodus 18 Jethros Counsel							2025-06-03		https://allthepreaching.com/video/1705403			not_found
 f94a711505d0b1eb	73421f35c0d5ca4c	equal_length	no_caption	73421f35c0d5ca4c	Steven Anderson	Jesus Or Yeshua	1379411	1379411	listing	HEAD						https://allthepreaching.com/video/2189806		no_published_alternative
 f9de6cb515d6dcc9	c72661bcff38554e	equal_length	no_caption	c72661bcff38554e	Steven Anderson	Lazy Homeless People Should Starve	2024949	2024949	listing	HEAD						https://allthepreaching.com/video/9283381		no_published_alternative
-fa15a34cf3a449e8	eaa75f32e1b077e7	equal_length	no_caption	eaa75f32e1b077e7	Steven Anderson	How To Overcome Fear Biblically	3971176	3971176	listing	HEAD						https://allthepreaching.com/video/6218932		no_published_alternative
+fa15a34cf3a449e8		unresolved	no_caption		Steven Anderson	How To Overcome Fear Biblically	3971176		listing									no_published_alternative
 fa32a13b2697544e	aa8811578b59d9fd	equal_length	no_caption	aa8811578b59d9fd	Steven Anderson	King James On Smoking	1633948	1633948	listing	HEAD						https://allthepreaching.com/video/4574175		no_published_alternative
 fa6c8fd3dd30690b	4e46e0d0384f89d2	equal_length	no_caption	4e46e0d0384f89d2	Steven Anderson	A Pastors Strategy To Get Anybody Saved Through Prayer	1632276	1632276	listing	HEAD						https://allthepreaching.com/video/3849373		no_published_alternative
 faa2c5b86b9bada2		unresolved	no_caption		Brett Stockton	A Mind to Work	838563		listing				2026-01-04		https://allthepreaching.com/video/5361937			not_found
 fac909b21427d544		unresolved	no_caption		Steven Anderson	Hell is Eternal by Definition							2026-01-03		https://allthepreaching.com/video/3042580			previously_unavailable
 fae1ca247ff03e9a	de5502ee2f1c32f5	equal_length	no_caption	de5502ee2f1c32f5	Dillon Awes	When The Land Is Quiet	36327904	36327904	listing	listing						https://allthepreaching.com/video/1374972		no_published_alternative
 fb19de5f28895c70	54e40d134d8c7f68	equal_length	no_caption	54e40d134d8c7f68	Steven Anderson	Calvinism Defeated Once & For All	5987401	5987401	listing	HEAD						https://allthepreaching.com/video/2681795		no_published_alternative
-fb2241dc82210ad6	c623012599b808bd	equal_length	no_caption	c623012599b808bd	Steven Anderson	Dont Be Afraid Of CPS	1530085	1530085	listing	HEAD						https://allthepreaching.com/video/5535124		no_published_alternative
+fb2241dc82210ad6		unresolved	no_caption		Steven Anderson	Dont Be Afraid Of CPS	1530085		listing									no_published_alternative
 fb305fb840685b9c	cec3f51dc1d086de	equal_length	no_caption	cec3f51dc1d086de	Steven Anderson	Be Filled With The Spirit	2448331	2448331	listing	HEAD						https://allthepreaching.com/video/4079881		no_published_alternative
 fb66b966f8270ad5	7ae5585d7c2ea8df	equal_length	no_caption	7ae5585d7c2ea8df	Steven Anderson	Judging Sin & Calling Out Heresy	1373131	1373131	listing	HEAD						https://allthepreaching.com/video/6885078		no_published_alternative
 fb6f312056b2c82a	e62b99940a1acf46	equal_length	no_caption	e62b99940a1acf46	Steven Anderson	How To Become Whiter According To Mormons LDS	802209	802209	listing	HEAD						https://allthepreaching.com/video/5241213		no_published_alternative
@@ -2037,7 +1994,6 @@ fd2b4b3c17d17901		unresolved	no_caption		Dillon Awes	Lessons From The Life Of Ca
 fd49fdeacd2a3bf2		unresolved	no_caption		Steven Anderson	Steven Anderson Vs Bryan Denlinger									https://allthepreaching.com/video/3671198			not_found
 fd7dfeaf11ba5af3		unresolved	no_caption		Steven Anderson	Vitamin K & Cavemen									https://allthepreaching.com/video/5040747			not_found
 fd9ad9cb429bccdf		unresolved	no_caption		Matthew Stucky	What Does Richard Dawkins Think About God							2024-08-13		https://allthepreaching.com/video/8576180			not_found
-fdac3e5ab9bc2b40	647bc24ef761c0da	equal_length	no_caption	647bc24ef761c0da	Dillon Awes	What Verity Baptist Church Has To Offer	25758751	25758751	listing	listing						https://allthepreaching.com/video/4458715		no_published_alternative
 fdc8bfa84db5d3e0		unresolved	no_caption		Corbin Ressl	Straight Paths							2024-10-08		https://allthepreaching.com/video/8154867			not_found
 fdd657f41ad479da		unresolved	no_caption		Matthew Stucky	Evolution Makes The Definition Of Life Vague							2024-09-11		https://allthepreaching.com/video/3287646			not_found
 fdecc54aad1dacae		unresolved	no_caption		Steven Anderson	The Gospel Of Thomas									https://allthepreaching.com/video/5294275			not_found
@@ -2061,4 +2017,3 @@ ff6af886d4094ebc		unresolved	no_caption		Steven Anderson	Psalm 76 Why Gods Wrath
 ff80728cb064fd4c	71c35e1c104a6533	equal_length	no_caption	71c35e1c104a6533	Steven Anderson	IFB Church Conference All About Happiness	459483	459483	listing	HEAD						https://allthepreaching.com/video/5851509		no_published_alternative
 ffb2ce059c89d1a1	00ca12f58a6b23d4	equal_length	no_caption	00ca12f58a6b23d4	Steven Anderson	How I Was Tempted By Billy Graham	1151414	1151414	listing	HEAD						https://allthepreaching.com/video/4817600		no_published_alternative
 ffd27744b7a96cb1		unresolved	no_caption		Steven Anderson	The Us Government Are Covenant Breakers									https://allthepreaching.com/video/9520099			not_found
-fff4f7aaa6ba367c		unresolved	no_caption		Roger Jimenez	Pastor Jimenez	36669993		listing									no_published_alternative
