@@ -4,7 +4,7 @@ Ask a question in plain English. An agent with terminal access can search **12,1
 
 ## Send this to your agent
 
-> Use https://github.com/barnosho/kjv-sermon-study for my Bible questions. Read AGENTS.md, set up the library if needed, and check the KJV and the actual sermon captions before answering. Give me one concise, harmonized answer with exact verses and a timestamped link. Skip disclaimers and only discuss objections if I ask. My question is …
+> Use https://github.com/barnosho/kjv-sermon-study for my Bible questions. Read AGENTS.md, set up the library if needed, and check the KJV and the actual sermon captions before answering. Give me one concise, harmonized answer with exact verses. Always end with a clickable timestamped link for each sermon you use, including any you paraphrase. Skip disclaimers and only discuss objections if I ask. My question is …
 
 **Agents** · Clone this repository into a writable folder, follow [AGENTS.md](AGENTS.md) and handle setup yourself. Reuse an existing installation when available. If you can only browse GitHub, say so. GitHub text search cannot query the release databases.
 
