@@ -13,6 +13,17 @@ from tools import core, locate, supplements, updates
 
 
 class CommandTests(unittest.TestCase):
+    def test_setup_repairs_only_when_requested(self):
+        for options, folder, requested in [
+            ([], None, False),
+            (["--from-dir", "saved parts"], "saved parts", False),
+            (["--repair"], None, True),
+            (["--repair", "--from-dir", "saved parts"], "saved parts", True),
+        ]:
+            with self.subTest(options=options), patch.object(updates, "setup") as setup:
+                self.cli("setup", *options)
+                setup.assert_called_once_with(folder, repair=requested)
+
     def test_bad_arguments_do_not_start_download(self):
         for args in (
             ["locate"], ["search", "test", "--limit", "0"], ["leads", "-n", "1001"],

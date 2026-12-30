@@ -91,6 +91,8 @@ The [study guides](doctrine/README.md) and [topic list](TOPICS.md) use a KJV-onl
 ## Verification and recovery
 
 - Run `python3 bible.py verify` to check every installed data file. Run `python3 -m unittest discover -s tests` to exercise the search and installer.
-- Rerun `python3 bible.py start` after an interruption. Completed parts are reused. If verification fails or the library is unmanaged, install in a new folder to preserve the old copy.
+- Rerun `python3 bible.py start` after an interrupted download. Completed parts are reused.
+- If an installed file is missing or damaged, run `python3 bible.py setup --repair` to reinstall the same release. Allow about 4 GB of free space for v2. The reader checks the replacement before switching and keeps the entire old directory under `.snapshot-backup-*/library`, including any extra files. For an offline repair, add `--from-dir /path/to/parts` with the matching release parts.
+- If the reader cannot identify the installed release, the inventory is damaged or a managed path is a link, leave the original folder intact and install in a new checkout.
 - For a manual v2 installation in an environment that blocks downloads, transfer the 19 `library.zip.*` files from the [pinned release](https://github.com/barnosho/kjv-sermon-study/releases/tag/library-v2) to a single folder and run `python3 bible.py setup --from-dir /path/to/parts`. Do not unzip the individual files. The `setup` command uses the checkout’s [pinned manifest](snapshot.json) or a newer installed release. Use `start` for online updates.
 - `related` matches title words and topic aliases. On macOS with Swift and Apple's English sentence embeddings, `python3 bible.py vectors` adds optional semantic title ranking. This only affects `related`. All transcript, reference, argument and context searches use the same published data on every platform.

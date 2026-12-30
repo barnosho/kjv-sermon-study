@@ -424,6 +424,8 @@ def main():
     sub.add_parser("start", help="Check the original project for sermon updates and prepare this chat")
     setup = sub.add_parser("setup", help="Download and verify the pinned search library once")
     setup.add_argument("--from-dir", help="Use previously downloaded release parts instead")
+    setup.add_argument("--repair", action="store_true",
+                       help="Reinstall the active release and keep the old library in a backup")
     sub.add_parser("verify", help="Check all files against the active release")
     for cmd, help_, fn in [
         ("read", "Print a KJV chapter, verse or range", scripture),
@@ -508,7 +510,7 @@ def main():
     if a.command == "start":
         return updates.start()
     if a.command == "setup":
-        return updates.setup(a.from_dir)
+        return updates.setup(a.from_dir, repair=a.repair)
     updates.prepare(study=a.command not in ("status", "verify", "vectors"))
     if a.command == "verify":
         from tools.snapshot import verify

@@ -26,7 +26,7 @@ def database(path, sid, extra_sql=""):
     with closing(sqlite3.connect(path)) as c:
         c.executescript("""
             CREATE TABLE sources(id, url, digest, availability);
-            CREATE TABLE arguments(id, sid, speaker, claim, status, marker, refs);
+            CREATE TABLE arguments(id, sid, speaker, claim, status, marker, refs, anchor);
             CREATE TABLE moves(sid, start, pivot, relation, connector);
             CREATE TABLE meta(key, value);
             INSERT INTO meta VALUES ('version', '1');
@@ -366,6 +366,100 @@ class ChatTests(PackageFixture):
         self.assertEqual(updates.local_manifest(), self.pin)
         snapshot.verify()
 
+    def test_explicit_offline_repair_preserves_damaged_receiptless_v2_and_extras(self):
+        (self.lib / "release.json").unlink()
+        self.notes.write_text("personal")
+        (self.lib / "study.sqlite3").write_bytes(b"damaged")
+        (self.lib / "supplements/study.sqlite3").unlink()
+        backups = set(self.root.glob(".snapshot-backup-*/library"))
+        with patch.dict(os.environ, KJV_STUDY_OFFLINE="1"), patch("urllib.request.urlopen") as web:
+            with self.assertRaises(ValueError):
+                updates.setup(self.root)  # No automatic repair.
+            with self.assertRaisesRegex(ValueError, "from-dir"):
+                updates.setup(None, repair=True)
+            self.assertEqual(set(self.root.glob(".snapshot-backup-*/library")), backups)
+            updates.setup(self.root, repair=True)
+            web.assert_not_called()
+        snapshot.verify()
+        backup, = set(self.root.glob(".snapshot-backup-*/library")) - backups
+        self.assertEqual((backup / "study.sqlite3").read_bytes(), b"damaged")
+        self.assertFalse((backup / "supplements/study.sqlite3").exists())
+        self.assertEqual((backup / "my-notes").read_text(), "personal")
+        self.assertFalse(self.notes.exists())
+
+    def test_repair_uses_the_installed_release_on_an_older_checkout(self):
+        release = self.package(3)
+        with self.serve(release):
+            updates.start()
+        (self.lib / "captions/aa/aaaaaaaaaaaaaaaa.vtt.gz").unlink()
+        with self.serve(release) as web:
+            updates.setup(None, repair=True)
+            self.assertEqual(web.call_count, 1)
+        self.assertEqual(updates.local_manifest(), release)
+        snapshot.verify()
+
+    def test_repair_refuses_missing_or_unknown_identity_before_download(self):
+        self.notes.write_text("personal")
+        with patch.object(snapshot, "assemble") as assemble:
+            for name in ("inventory.json", "release.json"):
+                path = self.lib / name
+                raw = path.read_bytes()
+                path.write_bytes(b"{}")
+                with self.assertRaises(ValueError):
+                    updates.setup(self.root, repair=True)
+                path.write_bytes(raw)
+            (self.lib / "inventory.json").unlink()
+            with self.assertRaises(ValueError):
+                updates.setup(self.root, repair=True)
+            assemble.assert_not_called()
+        self.assertEqual(self.notes.read_text(), "personal")
+
+    def test_repair_refuses_linked_caption_directory_even_when_the_file_is_missing(self):
+        original = self.root / "elsewhere"
+        original.mkdir()
+        captions = self.lib / "captions"
+        captions.rename(self.root / "original")
+        try:
+            captions.symlink_to(original, target_is_directory=True)
+        except OSError as err:
+            self.skipTest(f"Symlinks unavailable ({err})")
+        with patch.object(snapshot, "assemble") as assemble, self.assertRaisesRegex(ValueError, "linked"):
+            updates.setup(self.root, repair=True)
+        assemble.assert_not_called()
+        self.assertTrue(captions.is_symlink())
+
+    def test_corrupt_or_interrupted_repair_preserves_the_original_library(self):
+        self.notes.write_text("personal")
+        damaged = self.lib / "study.sqlite3"
+        damaged.write_bytes(b"damaged")
+        part = self.root / "library.zip.001"
+        data = part.read_bytes()
+        part.write_bytes(data[:-1])
+        with self.assertRaisesRegex(ValueError, "Could not verify"):
+            updates.setup(self.root, repair=True)
+        part.write_bytes(data)
+        unpack = snapshot.unpack
+        rename = Path.rename
+
+        def corrupt(dest):
+            unpack(dest)
+            (dest / "topics.json").write_bytes(b"oops")
+
+        def interrupt(path, target):
+            if path.parent.name.startswith(".snapshot-stage-"):
+                raise KeyboardInterrupt
+            return rename(path, target)
+
+        with patch.object(snapshot, "unpack", corrupt), self.assertRaisesRegex(ValueError, "Checksum"):
+            updates.setup(self.root, repair=True)
+        with patch.object(Path, "rename", interrupt), self.assertRaises(KeyboardInterrupt):
+            updates.setup(self.root, repair=True)
+        self.assertEqual(damaged.read_bytes(), b"damaged")
+        self.assertEqual(self.notes.read_text(), "personal")
+        self.assertFalse(list(self.root.glob(".snapshot-stage-*")))
+        updates.setup(self.root, repair=True)
+        snapshot.verify()
+
     def test_start_rejects_truncated_or_unreadable_active_indexes(self):
         for name in (*snapshot.DATABASES, "arguments/arguments.sqlite3", "arguments/evidence.sqlite3"):
             path = self.lib / name
@@ -466,6 +560,7 @@ class ChatTests(PackageFixture):
             "UPDATE passages SET sermon=NULL",
             "DROP TABLE refs",
             "ALTER TABLE arguments RENAME COLUMN marker TO old_marker",
+            "ALTER TABLE arguments RENAME COLUMN anchor TO old_anchor",
             "ALTER TABLE sermons ADD COLUMN other",
             "UPDATE sermons SET id='cccccccccccccccc'",
             "UPDATE sermons SET id=NULL",

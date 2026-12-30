@@ -32,6 +32,7 @@ REQUIRED = {
     "arguments/arguments.sqlite3", "arguments/evidence.sqlite3",
 }
 BLOCK = 1024 * 1024
+MANIFEST_LIMIT = 256 * 1024
 
 
 def check(condition, message):
@@ -207,7 +208,7 @@ def probe(root):
                   f"Full-text search failed in {name}.")
     # Check the two saved-note indexes before activating a new data format.
     for name, query in (
-        ("arguments", "SELECT a.id, a.sid, a.speaker, a.claim, a.status, a.marker, a.refs, "
+        ("arguments", "SELECT a.id, a.sid, a.speaker, a.claim, a.status, a.marker, a.refs, a.anchor, "
                       "s.url, s.digest, s.availability FROM arguments a "
                       "JOIN sources s ON s.id=a.sid LIMIT 0"),
         ("evidence", "SELECT sid, start, pivot, relation, connector FROM moves LIMIT 0"),
@@ -239,36 +240,55 @@ def require_current(*, check_indexes=False):
     for name in (files if check_indexes else REQUIRED):
         path = LIB / name
         check(path.is_file() and path.resolve() == path,
-              f"Missing or linked file {name}. Run python3 bible.py setup in a fresh checkout.")
+              f"Missing or linked file {name}. For missing files run python3 bible.py setup --repair.")
         check(path.stat().st_size == files[name][0],
-              f"Wrong size for {name}. Run python3 bible.py setup in a fresh checkout.")
+              f"Wrong size for {name}. Run python3 bible.py setup --repair.")
     if check_indexes:
         probe(LIB)
+
+
+def verify_files(root, files):
+    for name, (size, sha) in files.items():
+        p = root / name
+        check(p.is_file() and p.resolve() == p, f"Missing or linked file {name}")
+        with p.open("rb") as src:
+            check(digest(src, size) == sha, f"Checksum failed for {name}")
 
 
 def verify():
     preflight()
     files = inventory(installed_inventory())
-    for name, (size, sha) in files.items():
-        p = LIB / name
-        check(p.is_file() and p.resolve() == p, f"Missing or linked file {name}")
-        with p.open("rb") as src:
-            check(digest(src, size) == sha, f"Checksum failed for {name}")
+    verify_files(LIB, files)
     print(f"Verified {len(files):,} files. Ready with {probe(LIB)}.")
 
 
-def activate(dest, previous):
+def prior_files(previous, *, repair):
+    """Only explicit same-release repair can tolerate missing managed files."""
+    raw = installed_inventory()
+    check(hashlib.sha256(raw).hexdigest() == previous, "Library changed during setup.")
+    if repair:
+        files = inventory(raw)
+        receipt = LIB / "release.json"
+        if receipt.exists() or receipt.is_symlink():
+            check(not receipt.is_symlink() and receipt.is_file() and receipt.stat().st_size <= MANIFEST_LIMIT
+                  and json.loads(receipt.read_bytes()) == MANIFEST, "Release receipt changed during repair.")
+        else:
+            check(previous == V2_INVENTORY and MANIFEST["tag"] == "library-v2", "Missing release receipt.")
+    else:
+        files = json.loads(raw)
+        check(isinstance(files, dict) and "study.sqlite3" in files, "Invalid prior inventory.")
+    for name in files:
+        path = LIB / name
+        check(path.is_relative_to(LIB) and not path.is_symlink() and path.resolve() == path
+              and (path.is_file() or (repair and not path.exists())), f"Missing or linked prior file {name}")
+    return files
+
+
+def activate(dest, previous, *, repair=False):
     """Keep the previous managed library intact, even if the second rename fails."""
     backup = None
     if previous is not None:
-        raw = installed_inventory()
-        check(hashlib.sha256(raw).hexdigest() == previous, "Library changed during setup.")
-        files = json.loads(raw)
-        check(isinstance(files, dict) and "study.sqlite3" in files, "Invalid prior inventory.")
-        for name in files:
-            path = LIB / name
-            check(path.is_relative_to(LIB) and path.is_file() and path.resolve() == path,
-                  f"Missing or linked prior file {name}")
+        prior_files(previous, repair=repair)
         backup = Path(tempfile.mkdtemp(prefix=".snapshot-backup-", dir=ROOT)) / "library"
     try:
         if backup is not None:
@@ -305,10 +325,13 @@ def install_lock():
 
 
 @install_lock()
-def install(folder=None, *, previous=None):
+def install(folder=None, *, previous=None, repair=False):
     """Accept legacy pins or a prior inventory hash validated by the update caller."""
     current = None
-    if LIB.exists() or LIB.is_symlink():
+    if repair:
+        current = MANIFEST["inventory_sha256"]
+        files = prior_files(current, repair=True)
+    elif LIB.exists() or LIB.is_symlink():
         current = hashlib.sha256(installed_inventory()).hexdigest()
         if current == MANIFEST["inventory_sha256"]:
             verify()
@@ -329,11 +352,13 @@ def install(folder=None, *, previous=None):
             unpack(dest)
         except (zipfile.BadZipFile, RuntimeError, EOFError, zlib.error) as err:
             raise ValueError(f"Damaged or unsupported archive ({str(err) or type(err).__name__})") from err
+        if repair:
+            verify_files(dest, files)
         summary = probe(dest)
         with (dest / "release.json").open("x", encoding="utf-8") as receipt:
             json.dump(MANIFEST, receipt, indent=2)
             receipt.write("\n")
-        activate(dest, current)
+        activate(dest, current, repair=repair)
     # The new library is active. A locked download cache cannot undo activation.
     try:
         CACHE.unlink(missing_ok=True)

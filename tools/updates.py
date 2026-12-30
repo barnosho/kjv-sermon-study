@@ -19,7 +19,7 @@ from tools.snapshot import check
 # Never use a fork's remotes, working branch or a URL supplied by a manifest.
 UPSTREAM = "https://raw.githubusercontent.com/barnosho/kjv-sermon-study/main/snapshot.json"
 PIN = snapshot.MANIFEST
-MAX_BYTES = 256 * 1024
+MAX_BYTES = snapshot.MANIFEST_LIMIT
 FAILURES = (OSError, ValueError, http.client.HTTPException, sqlite3.Error)
 
 
@@ -109,13 +109,14 @@ def select(m):
     snapshot.CACHE = snapshot.ROOT / (".snapshot-" + m["zip_sha256"])
 
 
-def setup(folder):
+def setup(folder, *, repair=False):
     active = local_manifest()
-    select(newer(active, PIN))
+    select(active if repair else newer(active, PIN))
     if folder is None and offline():
+        check(not repair, "Offline repair requires setup --repair --from-dir DIR with the installed release parts.")
         snapshot.verify()
         return
-    snapshot.install(folder, previous=active["inventory_sha256"])
+    snapshot.install(folder, previous=active["inventory_sha256"], repair=repair)
 
 
 def offline():
