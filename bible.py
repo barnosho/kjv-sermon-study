@@ -294,7 +294,7 @@ def locate(c, a):
     for r in hits:
         warning = " [check label]" if r["id"] in flagged() else ""
         print(
-            f"{r['id']} {clock(r['start'])} {r['preacher']} · {r['title']}{warning}"
+            f"{r['id']} {clock(r.get('cue', r['start']))} {r['preacher']} · {r['title']}{warning}"
             f" | {r['match']} | {r['preview'].strip()}"
         )
     return len(hits)

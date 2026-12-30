@@ -1,6 +1,7 @@
 """Short, on-demand pointers into the existing caption and KJV indexes."""
 
 import re
+import unicodedata
 from collections import defaultdict
 from contextlib import closing
 from itertools import zip_longest
@@ -38,17 +39,50 @@ def neighboring_verses(c, passage, words, refs):
 
 def caption_terms(body, terms):
     """Return the forms actually present, requiring every query term in the caption."""
-    words = set(re.findall(r"[^\W_]+", body.casefold()))
+    # SQLite's unicode61 tokenizer ignores accents in Latin text.
+    words = {}
+    for word in re.findall(r"[^\W_]+", body.casefold()):
+        words.setdefault(unaccent(word), set()).add(word)
     found = set()
     for term in terms:
+        term = unaccent(term)
         variants = {term}
         if len(term) >= 4:
             variants.update(term + suffix for suffix in ("s", "ed", "ing", "ly"))
-        matched = variants & words
+        matched = variants & words.keys()
         if not matched:
             return set()
-        found.update(matched)
+        for word in matched:
+            found.update(words[word])
     return found
+
+
+def unaccent(word):
+    if word.isascii():
+        return word
+    return "".join(ch for ch in unicodedata.normalize("NFD", word) if not unicodedata.combining(ch))
+
+
+def has_anchor(c, db, row, anchor):
+    """Verify the saved cue against the caption, including a split at the block edge."""
+    def tokens(text):
+        return re.findall(r"[^\W_]+", text.casefold())
+
+    cue = tokens(anchor)
+    if not cue:
+        return False
+    body = tokens(row["body"])
+    if (" " + " ".join(cue) + " ") in (" " + " ".join(body) + " "):
+        return True
+    following = c.execute(
+        f"""SELECT body FROM {db}passages WHERE sermon=? AND start>? AND start<=?
+            ORDER BY start LIMIT 1""",
+        (row["id"], row["start"], row["stop"] + 1),
+    ).fetchone()
+    if following is None:
+        return False
+    after = tokens(following[0])
+    return any(body[-n:] + after[:len(cue) - n] == cue for n in range(1, len(cue)))
 
 
 def checked_captions(c, passage, query, where, params):
@@ -63,27 +97,32 @@ def checked_captions(c, passage, query, where, params):
     with closing(store.db()) as notes:
         # Published references use canonical KJV book names. Check ranges after narrowing.
         matches = notes.execute(
-            """SELECT a.sid,a.marker,a.refs,s.digest FROM arguments a
+            """SELECT a.sid,a.marker,a.refs,s.digest,a.anchor FROM arguments a
             JOIN sources s ON s.id=a.sid WHERE a.status='checked' AND s.availability='available'
-            AND a.refs LIKE ? AND a.marker IS NOT NULL ORDER BY a.id""",
+            AND a.refs LIKE ? AND a.marker IS NOT NULL AND a.anchor IS NOT NULL ORDER BY a.id""",
             (f'%"{rows[0]["book"]} {ch}:%',),
         )
-        for sid, t, refs, digest in matches:
+        for sid, t, refs, digest, anchor in matches:
             if not overlaps(passage[:4], refs):
                 continue
             for db in supplements.INDEXES:
+                # Whole-second blocks can overlap. A new cue belongs to the later block.
                 row = c.execute(
-                    f"""SELECT s.*,p.body,p.start FROM {db}sermons s
+                    f"""SELECT s.*,p.body,p.start,p.stop FROM {db}sermons s
                     JOIN {db}passages p ON s.id=p.sermon
                     WHERE s.id=? AND s.digest=? AND s.local=1 AND s.excluded IS NULL
-                    AND p.start<=? AND p.stop>?""" + where,
+                    AND p.start<=? AND p.stop>?""" + where + " ORDER BY p.start DESC LIMIT 1",
                     (sid, digest, t, t, *params),
                 ).fetchone()
-                if row is None:
+                if row is None or not has_anchor(c, db, row, anchor):
                     continue
-                matched = caption_terms(row["body"], terms)
+                preview = anchor
+                matched = caption_terms(preview, terms)
+                if not matched:
+                    preview = row["body"]
+                    matched = caption_terms(preview, terms)
                 if matched:
-                    yield dict(row, match="checked note + caption", preview=excerpt(row["body"], matched)[1])
+                    yield dict(row, cue=t, match="checked note + caption", preview=excerpt(preview, matched)[1])
 
 
 def excerpt(text, terms):
@@ -103,12 +142,15 @@ def shortlist(refs, words, options, neighbors=(), notes=()):
     terms = set(re.findall(r"[^\W_]+", options.query.casefold()))
     nearby = defaultdict(list)
     by_words, by_verse, rescued = [], [], []
-    together = [(1, hit) for hit in notes]
+    checked = {}
+    for note in notes:
+        checked.setdefault((note["id"], note["start"]), note)
+    together = [(1, hit) for hit in checked.values()]
     for row in words:
         nearby[row["id"]].append(row)
         adjacent = (row["id"], row["start"]) in neighbors
         hit = dict(row, match="words + adjacent verse" if adjacent else "words", preview=row["sample"])
-        by_words.append(hit)
+        by_words.append(checked.get((row["id"], row["start"]), hit))
         if adjacent:
             rescued.append(hit)
 
@@ -137,11 +179,12 @@ def shortlist(refs, words, options, neighbors=(), notes=()):
             hit = dict(row, match=row["evidence"], preview=preview)
             if found:
                 together.append((3 - len(found) / len(terms), hit))
-        by_verse.append(hit)
+        by_verse.append(checked.get((row["id"], row["start"]), hit))
 
     # Taking turns prevents a frequent phrase or verse from crowding out the other.
     combined = [r for _, r in sorted(together, key=lambda pair: pair[0])]
     seen = set()
+    displayed = set()
     result = []
     for group in zip_longest(combined, by_words, rescued, by_verse):
         for hit in group:
@@ -153,9 +196,11 @@ def shortlist(refs, words, options, neighbors=(), notes=()):
                 key = hit["preacher"].casefold()
             elif options.all:
                 key = (sid, t)
-            if key in seen:
+            cue = (sid, int(hit.get("cue", t)))
+            if key in seen or cue in displayed:
                 continue
             seen.add(key)
+            displayed.add(cue)
             result.append(hit)
             if len(result) == options.limit:
                 return result

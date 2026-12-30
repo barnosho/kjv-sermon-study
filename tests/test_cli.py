@@ -179,16 +179,16 @@ class CommandTests(unittest.TestCase):
         passage = bible.reference(c, "Romans 4:2")
 
         def hits(digest="current", marker=72, status="checked", preacher="Twin Two",
-                 query="moving slow"):
+                 query="moving slow", anchor="started moving slowly"):
             notes = sqlite3.connect(":memory:")
             notes.executescript("""
-                CREATE TABLE arguments(id,sid,status,marker,refs);
+                CREATE TABLE arguments(id,sid,status,marker,refs,anchor);
                 CREATE TABLE sources(id,digest,availability);
             """)
             sid = "deed" + "2" * 12
             notes.execute("INSERT INTO sources VALUES(?,?,'available')", (sid, digest))
-            notes.execute("INSERT INTO arguments VALUES(1,?,?,?,?)",
-                          (sid, status, marker, '["Romans 4:1-3"]'))
+            notes.execute("INSERT INTO arguments VALUES(1,?,?,?,?,?)",
+                          (sid, status, marker, '["Romans 4:1-3"]', anchor))
             with patch.object(store, "db", return_value=notes), \
                  patch("tools.claims.reader.parsed", return_value=(45, 4, 1, 3)):
                 return list(locate.checked_captions(c, passage, query, " AND s.preacher=?", [preacher]))
@@ -199,3 +199,29 @@ class CommandTests(unittest.TestCase):
         self.assertFalse(hits(status="draft"))
         self.assertFalse(hits(preacher="Twin One"))
         self.assertFalse(hits(query="moving fast"))
+        self.assertFalse(hits(anchor="another unrelated cue"))
+        # Rounding down the new start and up the old stop creates a one-second overlap.
+        sid = "deed" + "2" * 12
+        c.execute("INSERT INTO supplement.passages VALUES(304,?,0,71,'old caption')", (sid,))
+        self.assertEqual([(r["start"], r["cue"]) for r in hits(marker=70.6)], [(70, 70.6)])
+        self.assertFalse(hits(marker=70.6, anchor="old caption", query="old caption"))
+        c.execute("INSERT INTO supplement.passages VALUES(306,?,120,190,'across the bridge')", (sid,))
+        result = hits(marker=118, anchor="moving slowly across the bridge", query="moving bridge")
+        self.assertEqual([r["cue"] for r in result], [118])
+        self.assertFalse(hits(anchor="across the bridge", query="moving bridge"))
+        c.execute("UPDATE supplement.passages SET start=150 WHERE id=306")
+        self.assertFalse(hits(marker=118, anchor="moving slowly across the bridge", query="moving bridge"))
+
+    def test_caption_terms_match_accents_without_treating_fragments_as_words(self):
+        body = "Una explicación rápida"
+        self.assertEqual(locate.caption_terms(body, {"explicacion", "rápida"}), {"explicación", "rápida"})
+        self.assertFalse(locate.caption_terms(body, {"explicaci", "rápida"}))
+
+    def test_checked_cue_does_not_repeat_a_study_link_or_its_block(self):
+        opts = SimpleNamespace(query="moving", all=True, diverse=False, limit=6)
+        notes = [dict(id="first", start=70, cue=115.7, match="checked note + caption"),
+                 dict(id="second", start=70, cue=119.7, match="checked note + caption")]
+        refs = [dict(id="first", start=115, sample="moving")]
+        words = [dict(id="second", start=70, sample="moving")]
+        hits = locate.shortlist(refs, words, opts, notes=notes)
+        self.assertEqual([h["match"] for h in hits], ["study link", "checked note + caption"])
