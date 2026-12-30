@@ -66,9 +66,13 @@ def find(c, a):
     return len(rows)
 
 
-def select_sermon(c, ident):
+def validate_sermon_id(ident):
     if not re.fullmatch("[a-f0-9]{4,16}", ident):
-        raise ValueError("Use the sermon ID shown by search.")
+        raise ValueError("Use 4 to 16 lowercase hexadecimal characters from the sermon ID.")
+
+
+def select_sermon(c, ident):
+    validate_sermon_id(ident)
     options = c.execute("SELECT * FROM study_sermons WHERE id LIKE ? LIMIT 2", (ident + "%",)).fetchall()
     if len(options) != 1:
         raise ValueError("Unknown or ambiguous sermon ID. Use the full 16 characters.")
@@ -144,14 +148,30 @@ def filters(c, a):
         params.append("%" + a.title + "%")
     if a.full:
         where.append("s.duration>=1200 AND instr(lower(s.folder),'clip')=0")
-    if a.id:
+    if a.id is not None:
         where.append("s.id=?")
         r = select_sermon(c, a.id)
-        params.append(r["duplicate_of"] or r["id"])
+        # Only the transcript index is deduplicated. Each listing has its own metadata.
+        params.append(r["id"] if a.command == "titles" else r["duplicate_of"] or r["id"])
     return (" AND " + " AND ".join(where) if where else ""), params
 
 
-def results(rows, a):
+def group_limit(c, a):
+    """Avoid scanning every matching passage for unavailable speaker labels."""
+    if not a.diverse or not (a.preacher or a.id):
+        return a.limit
+    if a.id:
+        return 1
+    where, params = filters(c, a)
+    labels = c.execute(
+        "SELECT count(DISTINCT s.preacher) FROM study_sermons s "
+        "WHERE s.excluded IS NULL AND s.local=1" + where, params,
+    ).fetchone()[0]
+    return min(a.limit, max(1, labels))
+
+
+def results(c, rows, a):
+    limit = group_limit(c, a)
     seen = set()
     for r in rows:
         key = r["preacher"].lower() if a.diverse else (r["id"], r["start"]) if a.all else r["id"]
@@ -162,9 +182,35 @@ def results(rows, a):
         if "evidence" in r.keys():
             print("  Candidate match by " + r["evidence"])
         print("  " + r["sample"])
-        if len(seen) >= a.limit:
+        if len(seen) >= limit:
             break
     return len(seen)
+
+
+def candidates(c, streams, a, budget, key):
+    """Merge ranked indexes. Only locate needs a bounded pool for reranking."""
+    if a.command != "locate":
+        yield from heapq.merge(*streams, key=key)
+        return
+
+    # Keep nearby hits from both sources, then look beyond the pool for missing groups.
+    def group(row):
+        return row["preacher"].casefold() if a.diverse else row["id"]
+
+    pool = [itertools.islice(rows, budget) for rows in streams]
+    seen = set()
+    for row in heapq.merge(*pool, key=key):
+        seen.add(group(row))
+        yield row
+    limit = group_limit(c, a)
+    if (a.all and not a.diverse) or len(seen) >= limit:
+        return
+    for row in heapq.merge(*streams, key=key):
+        if group(row) not in seen:
+            seen.add(group(row))
+            yield row
+            if len(seen) >= limit:
+                return
 
 
 def word_hits(c, a, q, size=48):
@@ -175,15 +221,15 @@ def word_hits(c, a, q, size=48):
       WHERE spoken MATCH ? AND s.excluded IS NULL AND s.local=1"""
         + where
         + """
-      ORDER BY spoken.rank LIMIT ?"""
+      ORDER BY spoken.rank"""
     )
-    args = (size, q, *params, max(200, a.limit * 30))
+    args = (size, q, *params)
     streams = [c.execute(sql.format(db=db), args) for db in supplements.INDEXES]
-    return heapq.merge(*streams, key=lambda row: row["relevance"])
+    return candidates(c, streams, a, max(200, a.limit * 30), key=lambda row: row["relevance"])
 
 
 def search(c, a):
-    return results(word_hits(c, a, expression(a.query, a.phrase, a.any)), a)
+    return results(c, word_hits(c, a, expression(a.query, a.phrase, a.any)), a)
 
 
 def verse_hits(c, a, query):
@@ -204,23 +250,23 @@ def verse_hits(c, a, query):
         + where
         + """
       GROUP BY p.id ORDER BY explicit+quoted DESC, n DESC,
-        named DESC, s.duration>=1200 DESC,p.id LIMIT ?"""
+        named DESC, s.duration>=1200 DESC,p.id"""
     )
     from tools.audit import reviewed
 
     hand = reviewed(c, b, ch, lo, hi, where, params)
-    args = ("%" + focus + "%", b, ch, lo, hi, *params, max(300, a.limit * 40))
+    args = ("%" + focus + "%", b, ch, lo, hi, *params)
     streams = [c.execute(sql.format(db=db), args) for db in supplements.INDEXES]
 
     def priority(row):
         return (-(row["explicit"] + row["quoted"]), -row["n"], -row["named"],
                 -(row["duration"] >= 1200), row["passage_id"])
 
-    return itertools.chain(hand, heapq.merge(*streams, key=priority))
+    return itertools.chain(hand, candidates(c, streams, a, max(300, a.limit * 40), key=priority))
 
 
 def verse(c, a):
-    return results(verse_hits(c, a, a.query), a)
+    return results(c, verse_hits(c, a, a.query), a)
 
 
 def locate(c, a):
@@ -232,8 +278,6 @@ def locate(c, a):
 
         subject = as_phrases(topic_terms(a.subject))
         q = q + " AND " + subject if q else subject
-    if not q and not a.reference:
-        raise ValueError("Supply keywords, --subject or --reference to locate a sermon moment.")
     refs = verse_hits(c, a, a.reference) if a.reference else ()
     words = word_hits(c, a, q, 15) if q else ()
     hits = shortlist(refs, words, a)
@@ -444,6 +488,13 @@ def main():
         elif cmd in ("verse", "search"):
             p.add_argument("--all", action="store_true", help="allow several results per sermon")
     a = parser.parse_args()
+    if getattr(a, "id", None) is not None:
+        validate_sermon_id(a.id)
+    # Reject invalid invocations before a first-run download or update check.
+    if not 1 <= getattr(a, "limit", 1) <= 1000:
+        raise ValueError("Choose a limit from 1 to 1000.")
+    if a.command == "locate" and not (a.query.strip() or a.subject or a.reference):
+        raise ValueError("Supply keywords, --subject or --reference to locate a sermon moment.")
     from tools import updates
 
     if a.command == "start":
@@ -478,8 +529,6 @@ def main():
 
         show(a.query)
         return
-    if not 1 <= getattr(a, "limit", 1) <= 1000:
-        raise ValueError("Choose a limit from 1 to 1000.")
     c = connect()
     if a.command not in ("read", "find"):
         supplements.attach(c)
