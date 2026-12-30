@@ -155,6 +155,9 @@ def shortlist(refs, words, options, neighbors=(), notes=()):
             rescued.append(hit)
 
     for row in refs:
+        if "word_preview" in row.keys():
+            by_verse.append(dict(row, match=row["evidence"] + " + words", preview=row["word_preview"]))
+            continue
         if "stop" not in row.keys():  # Reviewed links identify a cue, not a block.
             hit = dict(row, match="study link", preview=excerpt(row["sample"], terms)[1])
             together.append((0, hit))

@@ -244,7 +244,7 @@ def search(c, a):
     return results(c, word_hits(c, a, expression(a.query, a.phrase, a.any)), a)
 
 
-def verse_hits(c, a, query):
+def verse_hits(c, a, query, *, same_block=""):
     # Locate already resolved the passage for caption and note matching.
     b, ch, lo, hi, rows = reference(c, query) if isinstance(query, str) else query
     where, params = filters(c, a)
@@ -261,14 +261,21 @@ def verse_hits(c, a, query):
       WHERE r.book_id=? AND r.chapter=? AND r.verse BETWEEN ? AND ?
       AND s.excluded IS NULL AND s.local=1"""
         + where
-        + """
-      GROUP BY p.id ORDER BY explicit+quoted DESC, n DESC,
-        named DESC, s.duration>=1200 DESC,p.id"""
+        + " GROUP BY p.id"
     )
     from tools.audit import reviewed
 
-    hand = reviewed(c, b, ch, lo, hi, where, params)
     args = ("%" + focus + "%", b, ch, lo, hi, *params)
+    if same_block:
+        # Match before limiting either index. Passage row IDs are local to each
+        # database, and SQLite's snippet() must run outside the grouped query.
+        sql = ("SELECT v.*,snippet(spoken,0,'[',']',' … ',15) AS word_preview FROM (" + sql +
+               ") v JOIN {db}spoken ON spoken.rowid=v.passage_id WHERE spoken MATCH ?")
+        args += (same_block,)
+        hand = ()  # A curated cue alone does not establish a matching block.
+    else:
+        hand = reviewed(c, b, ch, lo, hi, where, params)
+    sql += " ORDER BY explicit+quoted DESC, n DESC, named DESC, duration>=1200 DESC, passage_id"
     streams = [c.execute(sql.format(db=db), args) for db in supplements.INDEXES]
 
     def priority(row):
@@ -292,10 +299,11 @@ def locate(c, a):
         subject = as_phrases(topic_terms(a.subject))
         q = q + " AND " + subject if q else subject
     passage = reference(c, a.reference) if a.reference else None
-    refs = verse_hits(c, a, passage) if passage else ()
-    words = word_hits(c, a, q, 15) if q else ()
+    strict = getattr(a, "same_block", False)
+    refs = verse_hits(c, a, passage, same_block=q if strict else "") if passage else ()
+    words = word_hits(c, a, q, 15) if q and not strict else ()
     neighbors, notes = (), ()
-    if passage and passage[3] != 999 and a.query:
+    if not strict and passage and passage[3] != 999 and a.query:
         refs, words = list(refs), list(words)
         neighbors = neighboring_verses(c, passage, words, refs)
         if not a.subject:
@@ -479,6 +487,8 @@ def main():
         if cmd == "locate":
             p.add_argument("--reference", help="KJV passage to search alongside the words")
             p.add_argument("--subject", help="Include concordance phrases for this subject")
+            p.add_argument("--same-block", action="store_true",
+                           help="Require the indexed reference and search terms in one caption block")
         if cmd in ("read", "topics"):
             continue
         p.add_argument("-n", "--limit", type=int, default=6)
@@ -519,6 +529,8 @@ def main():
         raise ValueError("Choose a limit from 1 to 1000.")
     if a.command == "locate" and not (a.query.strip() or a.subject or a.reference):
         raise ValueError("Supply keywords, --subject or --reference to locate a sermon moment.")
+    if a.command == "locate" and a.same_block and not (a.reference and (a.query.strip() or a.subject)):
+        raise ValueError("--same-block needs --reference and either keywords or --subject.")
     from tools import updates
 
     if a.command == "start":

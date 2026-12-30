@@ -27,6 +27,7 @@ class CommandTests(unittest.TestCase):
     def test_bad_arguments_do_not_start_download(self):
         for args in (
             ["locate"], ["search", "test", "--limit", "0"], ["leads", "-n", "1001"],
+            ["locate", "test", "--same-block"], ["locate", "--reference", "Romans 4:2", "--same-block"],
             ["search", "test", "--id", ""], ["locate", "test", "--id", "zzzz"],
             ["context", "abc", "0:00"], ["arguments", "--id", ""], ["dossier", "a" * 17],
         ):
@@ -146,6 +147,42 @@ class CommandTests(unittest.TestCase):
             out = self.cli("locate", "test", "--reference", "Romans 4:2", "--spread", "-n", "2")
         self.assertEqual(out.count("Alpha"), 1)
         self.assertEqual(out.count("Beta"), 1)
+
+    def test_same_block_filters_before_limiting_and_keeps_indexes_separate(self):
+        def fixture():
+            c = self.index()
+            # The first recording has the reference and the words in different blocks.
+            c.execute("DELETE FROM refs WHERE passage NOT IN (2,304,305)")
+            c.execute("DELETE FROM spoken WHERE rowid BETWEEN 2 AND 303")
+            c.execute("DELETE FROM supplement.refs")
+            return c
+
+        with patch.object(bible, "connect", side_effect=fixture), \
+             patch.object(bible, "flagged", return_value={}), \
+             patch("tools.audit.reviewed") as reviewed:
+            out = self.cli("locate", "test", "--reference", "Romans 4:2", "--same-block", "-n", "1")
+            self.assertIn("Beta", out)
+            self.assertIn("[test]", out)
+            self.assertNotIn("Alpha", out)
+            out = self.cli("locate", "shared", "--reference", "Romans 4:3", "--same-block")
+            self.assertIn("Twin One", out)
+            self.assertNotIn("Twin Two", out)
+            reviewed.assert_not_called()
+            self.assertIn("No matches", self.cli("locate", "test", "--reference", "Romans 4:2",
+                                                 "--same-block", "--preacher", "Alpha"))
+
+    def test_same_block_reaches_a_late_combined_match(self):
+        # The only hit is outside both the top word and top reference candidate pools.
+        c = self.index()
+        c.execute("UPDATE refs SET verse=3 WHERE passage BETWEEN 1 AND 303")
+        c.executemany("INSERT INTO passages VALUES(?,?,?,?,?)",
+                      ((n, "a" * 16, n * 70, n * 70 + 60, "other") for n in range(306, 611)))
+        c.execute("INSERT INTO spoken(rowid,body) SELECT id,body FROM passages WHERE id>=306")
+        c.execute("INSERT INTO refs SELECT id,45,4,2,'reference' FROM passages WHERE id>=306")
+        c.execute("UPDATE sermons SET title='Romans 4' WHERE preacher='Alpha'")
+        with patch.object(bible, "connect", return_value=c), patch.object(bible, "flagged", return_value={}):
+            out = self.cli("locate", "test", "--reference", "Romans 4:2", "--same-block", "-n", "1")
+        self.assertIn("Beta", out)
 
     def test_adjacent_requires_shared_wording_in_the_correct_index(self):
         c = self.index()

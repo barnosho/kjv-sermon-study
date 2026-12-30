@@ -64,6 +64,7 @@ The first result points to Steven Anderson's *James 2 In Context* at 17:16. Read
 | --- | --- |
 | Exact KJV wording | `find "not before God" --phrase` |
 | Compact results across sermons | `locate "justified works" --reference "James 2:24" --full` |
+| Keywords and an indexed reference in one block | `locate "made time sent" --reference "Galatians 4:4" --same-block` |
 | A phrase in the captions | `search "justified by works" --phrase --full` |
 | Different speakers on a passage | `verse "Romans 4:2" --full --diverse` |
 | A preacher's explanation | `locate "eternal life" --preacher Mejia --full` |
@@ -73,6 +74,8 @@ The first result points to Steven Anderson's *James 2 In Context* at 17:16. Read
 | Unreviewed reasoning in the captions | `leads "faith works"` |
 
 `locate` returns six short leads by default. It keeps different moments in the same sermon so an explanation can surface alongside an earlier objection. Use `--spread` for one lead per recording or `--diverse` for one per speaker label. Use `--full` to exclude clips and recordings under 20 minutes. See `python3 bible.py --help` for all commands.
+
+Use `--same-block` with `--reference` and keywords or `--subject` to narrow a crowded search. Each result must have the indexed Scripture reference and the matching words in the same caption block, typically about 70 seconds. Remove this filter if the explanation starts in the next block or the reference index missed the passage.
 
 With keywords and a specific verse or range, `words + adjacent verse` marks a caption that shares at least four consecutive KJV words with the requested text and has an index entry for a neighboring verse. `checked note + caption` points to the note's timestamp after verifying its quoted words in the caption and matching the search terms in that block or quotation. These matches allow common word endings and omitted accents. Read the surrounding captions before citing them. Use `search --phrase` for exact wording.
 

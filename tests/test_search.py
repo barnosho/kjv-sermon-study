@@ -164,6 +164,18 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(len(labels), 6)
         self.assertEqual(len(set(labels)), 6)
 
+    def test_same_block_subject_and_keywords_on_supplement(self):
+        hits = self.cli("locate", "obey your parents", "--reference", "Ephesians 6:1",
+                        "--same-block", "--id", "019a836d310387cf")
+        self.assertIn("Ian Taverner", hits)
+        self.assertIn("[obey]", hits.lower())
+        hits = self.cli("locate", "--subject", "Faith and works", "--reference", "Romans 4",
+                        "--same-block", "--full", "--diverse")
+        labels = re.findall(r"^[0-9a-f]{16} [0-9:]+ (.+?) · ", hits, re.MULTILINE)
+        self.assertEqual(len(labels), 6)
+        self.assertEqual(len(set(labels)), 6)
+        self.assertEqual(hits.count(" + words | "), 6)
+
     def test_label_keeps_original_and_correction(self):
         label = json.loads(self.cli("label", "5814a8da1455a104"))
         self.assertEqual(label["archive"]["title"], "The Sin Of Stealing")
