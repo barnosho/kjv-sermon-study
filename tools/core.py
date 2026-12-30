@@ -6,6 +6,7 @@ import csv
 import gzip
 import html
 import json
+import math
 import re
 import sqlite3
 from pathlib import Path
@@ -61,6 +62,8 @@ def timecode(s):
     t = 0.0
     for part in s.replace(",", ".").split(":"):
         t = t * 60 + float(part)
+    if not math.isfinite(t):
+        raise ValueError("Timestamp is too large.")
     return t
 
 
