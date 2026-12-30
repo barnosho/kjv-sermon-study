@@ -5,10 +5,11 @@ import sqlite3
 import sys
 import unittest
 from contextlib import redirect_stdout
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import bible
-from tools import core, supplements, updates
+from tools import core, locate, supplements, updates
 
 
 class CommandTests(unittest.TestCase):
@@ -123,3 +124,67 @@ class CommandTests(unittest.TestCase):
                     out = self.search("locate", *query, flag, "-n", "2")
                     self.assertIn("Alpha", out)
                     self.assertIn("Beta", out)
+
+    def test_spread_groups_across_word_and_reference_results(self):
+        c = self.index()
+        # The strongest verse and word matches can be minutes apart in the same sermon.
+        c.execute("DELETE FROM refs WHERE passage < 10")
+        with patch.object(bible, "connect", return_value=c), \
+             patch.object(bible, "flagged", return_value={}), \
+             patch("tools.audit.reviewed", return_value=()):
+            out = self.cli("locate", "test", "--reference", "Romans 4:2", "--spread", "-n", "2")
+        self.assertEqual(out.count("Alpha"), 1)
+        self.assertEqual(out.count("Beta"), 1)
+
+    def test_adjacent_requires_shared_wording_in_the_correct_index(self):
+        c = self.index()
+        c.execute("INSERT INTO verses VALUES(45,'Romans',4,4,'Four words in order here')")
+        c.execute("UPDATE supplement.passages SET body='four words in order' WHERE id=305")
+        passage = bible.reference(c, "Romans 4:4")
+        words = [dict(id="deed" + x * 12, start=70) for x in ("1", "2")]
+        self.assertEqual(locate.neighboring_verses(c, passage, words, []), {(words[1]["id"], 70)})
+        self.assertFalse(locate.neighboring_verses(c, passage, words, [words[1]]))
+        c.execute("UPDATE supplement.refs SET verse=0")
+        self.assertFalse(locate.neighboring_verses(c, (45, 4, 1, 1, passage[-1]), words, []))
+
+    def test_adjacent_matches_cannot_displace_the_best_keyword_results(self):
+        opts = SimpleNamespace(query="moving", all=True, diverse=False, limit=6)
+        words = [dict(id=str(n), start=0, stop=70, sample="moving") for n in range(10)]
+        neighbors = {(str(n), 0) for n in range(2, 10)}
+        notes = [dict(id="note", start=0, match="checked note + caption")]
+        hits = locate.shortlist([], words, opts, neighbors, notes)
+        self.assertEqual(len({h["id"] for h in hits}), 6)
+        self.assertTrue({"0", "1", "note"} <= {h["id"] for h in hits})
+        self.assertIn("words + adjacent verse", {h["match"] for h in hits})
+
+    def test_checked_note_requires_matching_caption_digest_filters_and_cue(self):
+        from tools.claims import store
+
+        c = self.index()
+        for db in supplements.INDEXES:
+            c.execute(f"ALTER TABLE {db}sermons ADD COLUMN digest")
+        c.execute("UPDATE supplement.sermons SET digest='current'")
+        c.execute("UPDATE supplement.passages SET body='started moving slowly' WHERE id=305")
+        passage = bible.reference(c, "Romans 4:2")
+
+        def hits(digest="current", marker=72, status="checked", preacher="Twin Two",
+                 query="moving slow"):
+            notes = sqlite3.connect(":memory:")
+            notes.executescript("""
+                CREATE TABLE arguments(id,sid,status,marker,refs);
+                CREATE TABLE sources(id,digest,availability);
+            """)
+            sid = "deed" + "2" * 12
+            notes.execute("INSERT INTO sources VALUES(?,?,'available')", (sid, digest))
+            notes.execute("INSERT INTO arguments VALUES(1,?,?,?,?)",
+                          (sid, status, marker, '["Romans 4:1-3"]'))
+            with patch.object(store, "db", return_value=notes), \
+                 patch("tools.claims.reader.parsed", return_value=(45, 4, 1, 3)):
+                return list(locate.checked_captions(c, passage, query, " AND s.preacher=?", [preacher]))
+
+        self.assertEqual([r["start"] for r in hits()], [70])
+        self.assertFalse(hits(digest="stale"))
+        self.assertFalse(hits(marker=120))
+        self.assertFalse(hits(status="draft"))
+        self.assertFalse(hits(preacher="Twin One"))
+        self.assertFalse(hits(query="moving fast"))

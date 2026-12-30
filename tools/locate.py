@@ -2,7 +2,88 @@
 
 import re
 from collections import defaultdict
+from contextlib import closing
 from itertools import zip_longest
+
+from tools import supplements
+
+
+def phrases(text):
+    """Four consecutive words, without crossing verse boundaries."""
+    words = re.findall(r"[^\W_]+", text.casefold())
+    return zip(words, words[1:], words[2:], words[3:])
+
+
+def neighboring_verses(c, passage, words, refs):
+    """Rescue caption hits that quote the text but only index a neighboring verse."""
+    b, ch, lo, hi, rows = passage
+    missing = {(w["id"], w["start"]) for w in words} - {(r["id"], r["start"]) for r in refs}
+    if not missing:
+        return set()
+    wording = {p for row in rows for p in phrases(row["text"])}
+    hits = set()
+    for db in supplements.INDEXES:
+        # Verse zero is a chapter mention, never a neighbor of verse one.
+        candidates = c.execute(
+            f"""SELECT p.sermon,p.start,p.body FROM {db}refs r
+            JOIN {db}passages p ON p.id=r.passage
+            WHERE r.book_id=? AND r.chapter=? AND r.verse IN (?,?) AND r.verse>0""",
+            (b, ch, lo - 1, hi + 1),
+        )
+        for sid, t, body in candidates:
+            if (sid, t) in missing and not wording.isdisjoint(phrases(body)):
+                hits.add((sid, t))
+    return hits
+
+
+def caption_terms(body, terms):
+    """Return the forms actually present, requiring every query term in the caption."""
+    words = set(re.findall(r"[^\W_]+", body.casefold()))
+    found = set()
+    for term in terms:
+        variants = {term}
+        if len(term) >= 4:
+            variants.update(term + suffix for suffix in ("s", "ed", "ing", "ly"))
+        matched = variants & words
+        if not matched:
+            return set()
+        found.update(matched)
+    return found
+
+
+def checked_captions(c, passage, query, where, params):
+    """Find a checked note's actual caption block, applying the same catalog filters."""
+    from tools.claims import store
+    from tools.claims.reader import overlaps
+
+    terms = set(re.findall(r"[^\W_]+", query.casefold()))
+    if len(terms) < 2:
+        return
+    _, ch, _, _, rows = passage
+    with closing(store.db()) as notes:
+        # Published references use canonical KJV book names. Check ranges after narrowing.
+        matches = notes.execute(
+            """SELECT a.sid,a.marker,a.refs,s.digest FROM arguments a
+            JOIN sources s ON s.id=a.sid WHERE a.status='checked' AND s.availability='available'
+            AND a.refs LIKE ? AND a.marker IS NOT NULL ORDER BY a.id""",
+            (f'%"{rows[0]["book"]} {ch}:%',),
+        )
+        for sid, t, refs, digest in matches:
+            if not overlaps(passage[:4], refs):
+                continue
+            for db in supplements.INDEXES:
+                row = c.execute(
+                    f"""SELECT s.*,p.body,p.start FROM {db}sermons s
+                    JOIN {db}passages p ON s.id=p.sermon
+                    WHERE s.id=? AND s.digest=? AND s.local=1 AND s.excluded IS NULL
+                    AND p.start<=? AND p.stop>?""" + where,
+                    (sid, digest, t, t, *params),
+                ).fetchone()
+                if row is None:
+                    continue
+                matched = caption_terms(row["body"], terms)
+                if matched:
+                    yield dict(row, match="checked note + caption", preview=excerpt(row["body"], matched)[1])
 
 
 def excerpt(text, terms):
@@ -17,14 +98,19 @@ def excerpt(text, terms):
     return matches, ("… " if start else "") + preview + (" …" if end < len(parts) else "")
 
 
-def shortlist(refs, words, options):
+def shortlist(refs, words, options, neighbors=(), notes=()):
     """Keep routes through both indexes, even when only one finds the right wording."""
     terms = set(re.findall(r"[^\W_]+", options.query.casefold()))
     nearby = defaultdict(list)
-    by_words, by_verse, together = [], [], []
+    by_words, by_verse, rescued = [], [], []
+    together = [(1, hit) for hit in notes]
     for row in words:
         nearby[row["id"]].append(row)
-        by_words.append(dict(row, match="words", preview=row["sample"]))
+        adjacent = (row["id"], row["start"]) in neighbors
+        hit = dict(row, match="words + adjacent verse" if adjacent else "words", preview=row["sample"])
+        by_words.append(hit)
+        if adjacent:
+            rescued.append(hit)
 
     for row in refs:
         if "stop" not in row.keys():  # Reviewed links identify a cue, not a block.
@@ -56,14 +142,13 @@ def shortlist(refs, words, options):
     # Taking turns prevents a frequent phrase or verse from crowding out the other.
     combined = [r for _, r in sorted(together, key=lambda pair: pair[0])]
     seen = set()
-    times = defaultdict(list)
     result = []
-    for group in zip_longest(combined, by_verse, by_words):
-        for lane, hit in enumerate(group):
+    for group in zip_longest(combined, by_words, rescued, by_verse):
+        for hit in group:
             if not hit:
                 continue
             sid, t = hit["id"], hit["start"]
-            key = (lane, sid)
+            key = sid
             if options.diverse:
                 key = hit["preacher"].casefold()
             elif options.all:
@@ -71,9 +156,6 @@ def shortlist(refs, words, options):
             if key in seen:
                 continue
             seen.add(key)
-            if not options.all and any(abs(t - prev) <= 120 for prev in times[sid]):
-                continue
-            times[sid].append(t)
             result.append(hit)
             if len(result) == options.limit:
                 return result

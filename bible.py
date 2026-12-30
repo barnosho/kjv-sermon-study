@@ -233,7 +233,8 @@ def search(c, a):
 
 
 def verse_hits(c, a, query):
-    b, ch, lo, hi, rows = reference(c, query)
+    # Locate already resolved the passage for caption and note matching.
+    b, ch, lo, hi, rows = reference(c, query) if isinstance(query, str) else query
     where, params = filters(c, a)
     if hi == 999:
         lo = 0
@@ -270,7 +271,7 @@ def verse(c, a):
 
 
 def locate(c, a):
-    from tools.locate import shortlist
+    from tools.locate import checked_captions, neighboring_verses, shortlist
 
     q = expression(a.query) if a.query else ""
     if a.subject:
@@ -278,9 +279,16 @@ def locate(c, a):
 
         subject = as_phrases(topic_terms(a.subject))
         q = q + " AND " + subject if q else subject
-    refs = verse_hits(c, a, a.reference) if a.reference else ()
+    passage = reference(c, a.reference) if a.reference else None
+    refs = verse_hits(c, a, passage) if passage else ()
     words = word_hits(c, a, q, 15) if q else ()
-    hits = shortlist(refs, words, a)
+    neighbors, notes = (), ()
+    if passage and passage[3] != 999 and a.query:
+        refs, words = list(refs), list(words)
+        neighbors = neighboring_verses(c, passage, words, refs)
+        if not a.subject:
+            notes = checked_captions(c, passage, a.query, *filters(c, a))
+    hits = shortlist(refs, words, a, neighbors, notes)
     if hits:
         print("Leads only. Check context ID TIME and the KJV before attribution.")
     for r in hits:
@@ -482,7 +490,7 @@ def main():
             )
             grouping.add_argument(
                 "--spread", dest="all", action="store_false",
-                help="favor separate recordings by suppressing nearby and repeated hits",
+                help="show at most one lead per recording",
             )
             p.set_defaults(all=True)
         elif cmd in ("verse", "search"):

@@ -1,5 +1,6 @@
 """After installing the library, run python3 -m unittest discover -s tests."""
 
+import csv
 import json
 import os
 import re
@@ -138,6 +139,24 @@ class SearchTests(unittest.TestCase):
         self.assertIn(f"{sid} 00:00", hits)
         self.assertIn(f"{sid} 06:04", hits)
         self.assertEqual(self.cli(*args, "--spread").count(sid), 1)
+
+    def test_saved_v2_locate_examples(self):
+        from tools.core import timecode
+        from tools.updates import local_manifest
+
+        if local_manifest()["tag"] != "library-v2":
+            self.skipTest("The saved rankings are for the v2 collection")
+        with (ROOT / "tests" / "locate.tsv").open(encoding="utf-8", newline="") as source:
+            for case in csv.DictReader(source, delimiter="\t"):
+                with self.subTest(reference=case["reference"], sid=case["sid"]):
+                    out = self.cli("locate", case["query"], "--reference", case["reference"],
+                                   "--preacher", case["preacher"], "--full")
+                    leads = re.findall(r"^([0-9a-f]{16}) ([0-9:]+) ", out, re.MULTILINE)
+                    self.assertLessEqual(len(leads), 6)
+                    self.assertTrue(any(
+                        sid == case["sid"] and abs(timecode(at) - timecode(case["at"])) <= 120
+                        for sid, at in leads
+                    ), out)
 
     def test_diverse_subject_results(self):
         hits = self.cli("locate", "--subject", "Faith and works", "--full", "--diverse")

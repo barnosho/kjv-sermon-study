@@ -72,7 +72,9 @@ The first result points to Steven Anderson's *James 2 In Context* at 17:16. Read
 | Existing readings and possible objections | `arguments --subject "Faith and works"` |
 | Unreviewed reasoning in the captions | `leads "faith works"` |
 
-`locate` returns six short leads by default. It keeps different moments in the same sermon so an explanation can surface alongside an earlier objection. Use `--spread` for more recordings or `--diverse` for separate speaker labels. Use `--full` to prioritize long recordings by excluding clips and recordings under 20 minutes. Remove the filter for the widest search. See `python3 bible.py --help` for all commands.
+`locate` returns six short leads by default. It keeps different moments in the same sermon so an explanation can surface alongside an earlier objection. Use `--spread` for one lead per recording or `--diverse` for one per speaker label. Use `--full` to exclude clips and recordings under 20 minutes. See `python3 bible.py --help` for all commands.
+
+With keywords and a specific verse or range, `words + adjacent verse` marks a caption that shares at least four consecutive KJV words with the requested text and has an index entry for a neighboring verse. `checked note + caption` marks a checked note citing the requested passage whose caption block contains the search words, allowing common word endings. Both are leads. Read the surrounding captions before citing them. Use `search --phrase` for exact wording.
 
 ## What the library covers
 
