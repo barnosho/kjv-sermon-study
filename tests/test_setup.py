@@ -11,7 +11,7 @@ import tempfile
 import unittest
 import zipfile
 import zlib
-from contextlib import closing
+from contextlib import closing, redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -25,8 +25,8 @@ def sha256(data):
 def database(path, sid, extra_sql=""):
     with closing(sqlite3.connect(path)) as c:
         c.executescript("""
-            CREATE TABLE sources(id, url);
-            CREATE TABLE arguments(sid, speaker, claim);
+            CREATE TABLE sources(id, url, digest, availability);
+            CREATE TABLE arguments(id, sid, speaker, claim, status, marker, refs);
             CREATE TABLE moves(sid, start, pivot, relation, connector);
             CREATE TABLE meta(key, value);
             INSERT INTO meta VALUES ('version', '1');
@@ -366,6 +366,96 @@ class ChatTests(PackageFixture):
         self.assertEqual(updates.local_manifest(), self.pin)
         snapshot.verify()
 
+    def test_start_rejects_truncated_or_unreadable_active_indexes(self):
+        for name in (*snapshot.DATABASES, "arguments/arguments.sqlite3", "arguments/evidence.sqlite3"):
+            path = self.lib / name
+            good = path.read_bytes()
+            for damaged in (good[:-1], bytes(len(good))):
+                output = io.StringIO()
+                path.write_bytes(damaged)
+                with self.subTest(name=name, size=len(damaged)), redirect_stdout(output):
+                    with patch.dict(os.environ, KJV_STUDY_OFFLINE="1"):
+                        with self.assertRaises((ValueError, sqlite3.Error)):
+                            updates.start()
+                        if len(damaged) != len(good):
+                            with self.assertRaisesRegex(ValueError, "Wrong size"):
+                                updates.prepare(study=True)
+                    with self.serve(self.pin), self.assertRaises((ValueError, sqlite3.Error)):
+                        updates.start()
+                    self.assertNotIn("ready with", output.getvalue().lower())
+                path.write_bytes(good)
+
+    def test_start_checks_caption_files_without_scanning_them_on_each_search(self):
+        path = self.lib / "captions" / "aa" / ("a" * 16 + ".vtt.gz")
+        good = path.read_bytes()
+        with patch.dict(os.environ, KJV_STUDY_OFFLINE="1"):
+            for damaged in (None, good[:-1]):
+                with self.subTest(damaged=damaged):
+                    if damaged is None:
+                        path.unlink()
+                    else:
+                        path.write_bytes(damaged)
+                    updates.prepare(study=True)
+                    with self.assertRaisesRegex(ValueError, "captions/aa/"):
+                        updates.start()
+                    path.write_bytes(good)
+            updates.start()
+
+    def test_failed_upgrade_never_reports_a_damaged_fallback_ready(self):
+        release = self.package(3)
+        path = self.lib / "study.sqlite3"
+        size = path.stat().st_size
+        for damaged in (None, b"partial", bytes(size)):
+            if damaged is None:
+                path.unlink()
+            else:
+                path.write_bytes(damaged)
+            output = io.StringIO()
+            with self.serve(release), patch.object(snapshot, "assemble", side_effect=ValueError("broken part")):
+                with redirect_stdout(output), self.assertRaisesRegex(ValueError, "broken part"):
+                    updates.start()
+            self.assertNotIn("ready with", output.getvalue().lower())
+            self.assertFalse((self.root / ".snapshot-checked").exists())
+
+    def test_conflicting_receipts_and_retagged_manifests_are_rejected(self):
+        receipt = self.lib / "release.json"
+        changed_part = dict(self.pin["parts"][0], sha256="0" * 64)
+        for manifest in (dict(self.pin, passages=999), dict(self.pin, tag="library-v3"),
+                         dict(self.pin, parts=[changed_part])):
+            with self.subTest(tag=manifest["tag"]):
+                receipt.write_text(json.dumps(manifest))
+                with self.assertRaisesRegex(ValueError, "Conflicting"):
+                    updates.local_manifest()
+                receipt.write_text(json.dumps(self.pin))
+                with self.serve(manifest), patch.object(snapshot, "install") as install:
+                    updates.start()
+                    install.assert_not_called()
+                self.assertEqual(snapshot.MANIFEST, self.pin)
+                self.assertEqual((self.root / ".snapshot-checked").read_text(), "retry")
+
+    def test_optional_part_metadata_is_compatible_with_older_receipts(self):
+        annotated = dict(self.pin, parts=[dict(self.pin["parts"][0], description="archive")])
+        with patch.object(updates, "PIN", annotated), patch.dict(os.environ, KJV_STUDY_OFFLINE="1"):
+            updates.prepare(study=True)
+            self.assertEqual(updates.local_manifest(), self.pin)
+
+    def test_locked_cache_after_activation_does_not_revert_to_old_receipt(self):
+        release = self.package(3)
+        unlink = Path.unlink
+
+        def locked_cache(path, *args, **kwargs):
+            if path == snapshot.CACHE:
+                raise PermissionError("cache locked")
+            return unlink(path, *args, **kwargs)
+
+        warning = io.StringIO()
+        with self.serve(release), patch.object(Path, "unlink", locked_cache), redirect_stderr(warning):
+            updates.start()
+        self.assertIn("cache locked", warning.getvalue())
+        self.assertEqual(snapshot.MANIFEST, release)
+        self.assertEqual(updates.local_manifest(), release)
+        snapshot.verify()
+
     def test_incompatible_indexes_keep_current_release_even_with_valid_checksums(self):
         for version, sql in enumerate((
             "DELETE FROM meta WHERE key='version'",
@@ -375,15 +465,41 @@ class ChatTests(PackageFixture):
             "UPDATE spoken SET rowid=42",
             "UPDATE passages SET sermon=NULL",
             "DROP TABLE refs",
+            "ALTER TABLE arguments RENAME COLUMN marker TO old_marker",
             "ALTER TABLE sermons ADD COLUMN other",
             "UPDATE sermons SET id='cccccccccccccccc'",
             "UPDATE sermons SET id=NULL",
             "UPDATE sermons SET id=123",
+            "INSERT INTO sermons(id,local) VALUES('bbbbbbbbbbbbbbbb',0)",
+            "INSERT INTO sermons(id,local) VALUES('bad',0)",
+            "INSERT INTO sermons(id,local,excluded) VALUES('AAAAAAAAAAAAAAAA',0,'excluded')",
         ), 3):
             with self.subTest(sql=sql), self.serve(self.package(version, sql)):
                 updates.start()
                 self.assertEqual(updates.local_manifest(), self.pin)
                 snapshot.require_current()
+
+    def test_uncaptioned_ids_are_allowed_when_unique(self):
+        release = self.package(3, "INSERT INTO sermons(id,local) VALUES('cccccccccccccccc',0)")
+        with self.serve(release):
+            updates.start()
+        self.assertEqual(updates.local_manifest(), release)
+
+    def test_copy_must_link_to_the_owner_of_its_exact_text(self):
+        # A copy can precede its original in another catalog.
+        with patch.dict(snapshot.MANIFEST, recordings=1):
+            with closing(sqlite3.connect(self.lib / "study.sqlite3")) as c:
+                c.execute("UPDATE sermons SET duplicate_of=?", ("b" * 16,))
+                c.commit()
+                with self.assertRaisesRegex(ValueError, "Invalid transcript copy"):
+                    snapshot.probe(self.lib)
+                c.execute("UPDATE sermons SET digest='digest-b'")
+                c.commit()
+                snapshot.probe(self.lib)
+                c.execute("UPDATE sermons SET duplicate_of=?", ("c" * 16,))
+                c.commit()
+                with self.assertRaisesRegex(ValueError, "Invalid transcript copy"):
+                    snapshot.probe(self.lib)
 
     def test_unreadable_zip_keeps_current_release(self):
         release = self.package(3)

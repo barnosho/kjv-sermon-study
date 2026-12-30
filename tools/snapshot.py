@@ -8,6 +8,7 @@ import re
 import shutil
 import sqlite3
 import stat
+import sys
 import tempfile
 import time
 import urllib.request
@@ -104,7 +105,7 @@ def assemble(folder):
 
 def inventory(raw):
     check(hashlib.sha256(raw).hexdigest() == MANIFEST["inventory_sha256"],
-          "Unexpected inventory. Use a fresh checkout for a different snapshot.")
+          "Unexpected inventory. Run python3 bible.py start or install in a fresh checkout.")
     files = json.loads(raw)
     check(isinstance(files, dict) and len(files) == MANIFEST["files"] and REQUIRED <= files.keys(),
           "Incomplete inventory.")
@@ -148,7 +149,7 @@ def preflight():
 
 
 def probe(root):
-    ids, digests = set(), set()
+    catalog_ids, owners, copies = set(), {}, []
     # Counts alone cannot detect an archive with a different set of caption IDs.
     captions = {name for name in inventory((root / "inventory.json").read_bytes())
                 if name.startswith("captions/")}
@@ -176,21 +177,29 @@ def probe(root):
             c.execute("SELECT r.book_id, r.chapter, r.verse, r.kind, p.start, p.stop, p.body, "
                       "s.title, s.preacher, s.folder, s.duration, s.url, s.vtt_url, s.issue "
                       "FROM refs r JOIN passages p ON p.id=r.passage JOIN sermons s ON s.id=p.sermon LIMIT 0")
-            for (sid,) in c.execute("SELECT id FROM sermons WHERE local=1 AND excluded IS NULL"):
-                check(isinstance(sid, str), "Missing sermon ID.")
+            # ID lookups include uncaptioned listings. A collision there can
+            # make a valid recording in the other catalog ambiguous.
+            recordings = 0
+            for sid, searchable, duplicate, digest_value in c.execute(
+                "SELECT id, local=1 AND excluded IS NULL, duplicate_of, digest FROM sermons"
+            ):
+                check(isinstance(sid, str) and re.fullmatch(r"[a-f0-9]{16}", sid),
+                      f"Invalid sermon ID in {name}.")
+                check(sid not in catalog_ids, f"Duplicate sermon ID in {name}: {sid}")
+                catalog_ids.add(sid)
+                if not searchable:
+                    continue
                 path = f"captions/{sid[:2]}/{sid}.vtt.gz"
-                check(path in captions, f"Missing caption or duplicate recording ID in {name}: {sid}")
+                check(path in captions, f"Missing caption in {name}: {sid}")
                 captions.remove(path)
-            rows = c.execute(
-                "SELECT id, digest FROM sermons WHERE local=1 AND duplicate_of IS NULL AND excluded IS NULL"
-            ).fetchall()
+                if duplicate is not None:
+                    copies.append((sid, duplicate, digest_value))
+                    continue
+                check(digest_value and digest_value not in owners, "Missing or duplicate transcript digest.")
+                owners[digest_value] = sid
+                recordings += 1
             if name.startswith("supplements/"):
-                check(len(rows) == MANIFEST["supplemental"], "Unexpected supplement count.")
-            for sid, digest_value in rows:
-                check(sid and sid not in ids, "Missing or duplicate sermon ID.")
-                check(digest_value and digest_value not in digests, "Missing or duplicate transcript digest.")
-                ids.add(sid)
-                digests.add(digest_value)
+                check(recordings == MANIFEST["supplemental"], "Unexpected supplement count.")
             passages += c.execute("SELECT count(*) FROM passages").fetchone()[0]
             check(c.execute("SELECT 1 FROM spoken JOIN passages p ON p.id=spoken.rowid "
                             "JOIN sermons s ON s.id=p.sermon WHERE spoken MATCH 'faith' "
@@ -198,7 +207,8 @@ def probe(root):
                   f"Full-text search failed in {name}.")
     # Check the two saved-note indexes before activating a new data format.
     for name, query in (
-        ("arguments", "SELECT a.sid, a.speaker, a.claim, s.url FROM arguments a "
+        ("arguments", "SELECT a.id, a.sid, a.speaker, a.claim, a.status, a.marker, a.refs, "
+                      "s.url, s.digest, s.availability FROM arguments a "
                       "JOIN sources s ON s.id=a.sid LIMIT 0"),
         ("evidence", "SELECT sid, start, pivot, relation, connector FROM moves LIMIT 0"),
     ):
@@ -206,9 +216,11 @@ def probe(root):
         with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as c:
             c.execute(query)
     check(not captions, "The release contains captions absent from the search catalogs.")
-    check(len(ids) == MANIFEST["recordings"] and passages == MANIFEST["passages"],
+    for sid, original, digest_value in copies:
+        check(owners.get(digest_value) == original, f"Invalid transcript copy {sid}.")
+    check(len(owners) == MANIFEST["recordings"] and passages == MANIFEST["passages"],
           "Coverage differs from the pinned library.")
-    return f"{len(ids):,} indexed transcripts and {passages:,} passages"
+    return f"{len(owners):,} indexed transcripts and {passages:,} passages"
 
 
 def installed_inventory():
@@ -219,17 +231,19 @@ def installed_inventory():
     return path.read_bytes()
 
 
-def require_current():
-    """Cheap freshness check for searches. Full verification is a separate command."""
+def require_current(*, check_indexes=False):
+    """Check required file sizes for searches and exercise the indexes at startup."""
     if not LIB.exists() and not LIB.is_symlink():
         raise ValueError("Install the study library with python3 bible.py start")
-    raw = installed_inventory()
-    check(hashlib.sha256(raw).hexdigest() == MANIFEST["inventory_sha256"],
-          "The installed library does not match this checkout. Run python3 bible.py start.")
-    for name in REQUIRED:
+    files = inventory(installed_inventory())
+    for name in (files if check_indexes else REQUIRED):
         path = LIB / name
         check(path.is_file() and path.resolve() == path,
               f"Missing or linked file {name}. Run python3 bible.py setup in a fresh checkout.")
+        check(path.stat().st_size == files[name][0],
+              f"Wrong size for {name}. Run python3 bible.py setup in a fresh checkout.")
+    if check_indexes:
+        probe(LIB)
 
 
 def verify():
@@ -320,5 +334,9 @@ def install(folder=None, *, previous=None):
             json.dump(MANIFEST, receipt, indent=2)
             receipt.write("\n")
         activate(dest, current)
-    CACHE.unlink(missing_ok=True)
+    # The new library is active. A locked download cache cannot undo activation.
+    try:
+        CACHE.unlink(missing_ok=True)
+    except OSError as err:
+        print(f"Could not remove the download cache ({err}).", file=sys.stderr)
     print(f"Ready with {summary}.")

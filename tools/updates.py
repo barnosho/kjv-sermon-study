@@ -74,6 +74,17 @@ def newer(a, b):
     if version(a) == version(b):
         check(a["inventory_sha256"] == b["inventory_sha256"] and a["zip_sha256"] == b["zip_sha256"],
               "Conflicting checksums for the same release. Keeping the current data.")
+        fields = ("recordings", "passages", "files", "supplemental", "caption_files",
+                  "expanded_bytes", "download_bytes")
+
+        def parts(manifest):
+            return [(p["name"], p["size"], p["sha256"]) for p in manifest["parts"]]
+
+        check(all(a[key] == b[key] for key in fields) and parts(a) == parts(b),
+              "Conflicting metadata for the same release.")
+    else:
+        check(a["inventory_sha256"] != b["inventory_sha256"] and a["zip_sha256"] != b["zip_sha256"],
+              "Conflicting release tags for the same library.")
     return b if version(b) > version(a) else a
 
 
@@ -118,7 +129,7 @@ def start():
     state = "Checked GitHub"
     if offline():
         select(active)
-        snapshot.require_current()
+        snapshot.require_current(check_indexes=True)
         state = "Offline"
     else:
         try:
@@ -128,7 +139,7 @@ def start():
             state = "Update unconfirmed"
         select(target)
         try:
-            snapshot.require_current()
+            snapshot.require_current(check_indexes=True)
         except ValueError:
             try:
                 snapshot.install(previous=active["inventory_sha256"])
@@ -136,8 +147,10 @@ def start():
             except FAILURES as err:
                 select(active)
                 try:
-                    snapshot.require_current()
-                except (OSError, ValueError):
+                    snapshot.require_current(check_indexes=True)
+                except FAILURES as previous:
+                    if snapshot.LIB.exists():
+                        raise ValueError(f"Update failed ({err}). Existing library unavailable ({previous}).") from None
                     raise err from None
                 print(f"Update failed ({err}). Using the previous library.", file=sys.stderr)
                 state = "Update pending"
