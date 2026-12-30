@@ -23,9 +23,13 @@ def connect(path=DB):
         raise SystemExit("Install the study library with python3 bible.py setup")
     con = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=30)
     con.row_factory = sqlite3.Row
-    if con.execute("SELECT value FROM meta WHERE key='version'").fetchone()[0] != str(
-        SCHEMA_VERSION
-    ):
+    try:
+        version = con.execute("SELECT value FROM meta WHERE key='version'").fetchone()
+    except sqlite3.Error:
+        con.close()
+        raise
+    if version is None or version[0] != str(SCHEMA_VERSION):
+        con.close()
         raise SystemExit(
             "The search index schema has changed. Install the matching snapshot in a fresh checkout."
         )
@@ -136,11 +140,15 @@ def book_names(rows):
 
 
 def parse_ref(s, books):
-    m = re.fullmatch(r"\s*(.*?)\s*(\d+)(?:\s*:\s*(\d+)(?:\s*[-–]\s*(\d+))?)?\s*", s)
+    m = re.fullmatch(
+        r"([a-zA-Z0-9.\s]+?)(\d{1,3})(?:\s*:\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?)?",
+        s.strip(),
+    )
     if not m or norm(m[1]) not in books:
         raise ValueError("Give a book and chapter, e.g. Romans 4 or 1 John 5:11-13")
     lo = int(m[3] or 1)
     hi = int(m[4] or m[3] or 999)
-    if not 0 < lo <= hi or int(m[2]) < 1:
+    # 999 marks a chapter lookup and must never be accepted as an explicit verse.
+    if not 0 < lo <= hi or int(m[2]) < 1 or (m[3] and hi == 999):
         raise ValueError("Invalid reference range")
     return books[norm(m[1])], int(m[2]), lo, hi

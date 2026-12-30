@@ -12,10 +12,12 @@ import tempfile
 import time
 import urllib.request
 import zipfile
+import zlib
 from contextlib import closing, contextmanager
+from itertools import zip_longest
 from pathlib import Path
 
-from tools.core import LIB, ROOT, connect
+from tools.core import LIB, ROOT, connect, verses
 
 RELEASES = "https://github.com/barnosho/kjv-sermon-study/releases/download"
 MANIFEST = json.loads((ROOT / "snapshot.json").read_bytes())
@@ -147,13 +149,38 @@ def preflight():
 
 def probe(root):
     ids, digests = set(), set()
+    # Counts alone cannot detect an archive with a different set of caption IDs.
+    captions = {name for name in inventory((root / "inventory.json").read_bytes())
+                if name.startswith("captions/")}
     passages = 0
+    columns = None
     for name in DATABASES:
         try:
             db = connect(root / name)
         except SystemExit as exc:
             raise ValueError(f"Incompatible release database: {name}") from exc
         with closing(db) as c:
+            # The reader combines the two catalogs with SELECT * UNION ALL.
+            layout = [r[1] for r in c.execute("PRAGMA table_info(sermons)")]
+            if columns is None:
+                columns = layout
+                indexed = c.execute("SELECT book_id, book, chapter, verse, text FROM verses "
+                                    "ORDER BY book_id, chapter, verse")
+                check(all(row is not None and tuple(row) == verse
+                          for row, verse in zip_longest(indexed, verses())),
+                      "Indexed KJV differs from the bundled text.")
+                check(c.execute("SELECT 1 FROM kjv_search k JOIN verses v ON v.rowid=k.rowid "
+                                "WHERE kjv_search MATCH 'faith' AND v.text LIKE '%faith%' LIMIT 1").fetchone(),
+                      "KJV full-text search failed.")
+            check(layout == columns, "Incompatible sermon catalog columns.")
+            c.execute("SELECT r.book_id, r.chapter, r.verse, r.kind, p.start, p.stop, p.body, "
+                      "s.title, s.preacher, s.folder, s.duration, s.url, s.vtt_url, s.issue "
+                      "FROM refs r JOIN passages p ON p.id=r.passage JOIN sermons s ON s.id=p.sermon LIMIT 0")
+            for (sid,) in c.execute("SELECT id FROM sermons WHERE local=1 AND excluded IS NULL"):
+                check(isinstance(sid, str), "Missing sermon ID.")
+                path = f"captions/{sid[:2]}/{sid}.vtt.gz"
+                check(path in captions, f"Missing caption or duplicate recording ID in {name}: {sid}")
+                captions.remove(path)
             rows = c.execute(
                 "SELECT id, digest FROM sermons WHERE local=1 AND duplicate_of IS NULL AND excluded IS NULL"
             ).fetchall()
@@ -165,7 +192,9 @@ def probe(root):
                 ids.add(sid)
                 digests.add(digest_value)
             passages += c.execute("SELECT count(*) FROM passages").fetchone()[0]
-            check(c.execute("SELECT 1 FROM spoken WHERE spoken MATCH 'faith' LIMIT 1").fetchone(),
+            check(c.execute("SELECT 1 FROM spoken JOIN passages p ON p.id=spoken.rowid "
+                            "JOIN sermons s ON s.id=p.sermon WHERE spoken MATCH 'faith' "
+                            "AND s.local=1 AND s.excluded IS NULL AND p.body LIKE '%faith%' LIMIT 1").fetchone(),
                   f"Full-text search failed in {name}.")
     # Check the two saved-note indexes before activating a new data format.
     for name, query in (
@@ -176,6 +205,7 @@ def probe(root):
         path = root / "arguments" / f"{name}.sqlite3"
         with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as c:
             c.execute(query)
+    check(not captions, "The release contains captions absent from the search catalogs.")
     check(len(ids) == MANIFEST["recordings"] and passages == MANIFEST["passages"],
           "Coverage differs from the pinned library.")
     return f"{len(ids):,} indexed transcripts and {passages:,} passages"
@@ -283,8 +313,8 @@ def install(folder=None, *, previous=None):
         dest.mkdir()
         try:
             unpack(dest)
-        except zipfile.BadZipFile as err:
-            raise ValueError(f"Damaged archive ({err})") from err
+        except (zipfile.BadZipFile, RuntimeError, EOFError, zlib.error) as err:
+            raise ValueError(f"Damaged or unsupported archive ({str(err) or type(err).__name__})") from err
         summary = probe(dest)
         with (dest / "release.json").open("x", encoding="utf-8") as receipt:
             json.dump(MANIFEST, receipt, indent=2)

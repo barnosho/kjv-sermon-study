@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+import zlib
 from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
@@ -21,7 +22,7 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def database(path, sid):
+def database(path, sid, extra_sql=""):
     with closing(sqlite3.connect(path)) as c:
         c.executescript("""
             CREATE TABLE sources(id, url);
@@ -29,13 +30,20 @@ def database(path, sid):
             CREATE TABLE moves(sid, start, pivot, relation, connector);
             CREATE TABLE meta(key, value);
             INSERT INTO meta VALUES ('version', '1');
-            CREATE TABLE sermons(id, digest, local, duplicate_of, excluded);
-            CREATE TABLE passages(body);
-            INSERT INTO passages VALUES ('faith');
+            CREATE TABLE verses(book_id, book, chapter, verse, text);
+            INSERT INTO verses VALUES (1, 'Genesis', 1, 1, 'faith');
+            CREATE VIRTUAL TABLE kjv_search USING fts5(text);
+            INSERT INTO kjv_search VALUES ('faith');
+            CREATE TABLE sermons(id, digest, local, duplicate_of, excluded, title,
+                                 preacher, folder, duration, url, vtt_url, issue);
+            CREATE TABLE refs(passage, book_id, chapter, verse, kind);
+            CREATE TABLE passages(id, sermon, start, stop, body);
             CREATE VIRTUAL TABLE spoken USING fts5(text);
             INSERT INTO spoken VALUES ('faith');
         """)
-        c.execute("INSERT INTO sermons VALUES (?, ?, 1, NULL, NULL)", (sid, "digest-" + sid))
+        c.execute("INSERT INTO sermons(id,digest,local) VALUES (?, ?, 1)", (sid * 16, "digest-" + sid))
+        c.execute("INSERT INTO passages VALUES (1, ?, 0, 1, 'faith')", (sid * 16,))
+        c.executescript(extra_sql)
         c.commit()
     return path.read_bytes()
 
@@ -103,16 +111,17 @@ class PackageFixture(unittest.TestCase):
         old = json.dumps({"study.sqlite3": [3, sha256(b"old")]}).encode()
         (self.lib / "inventory.json").write_bytes(old)
         patches = patch.multiple(snapshot, ROOT=self.root, LIB=self.lib, CACHE=self.root / "cache",
-                                 MANIFEST=self.package(2), V1_INVENTORY=sha256(old))
+                                 MANIFEST=self.package(2), V1_INVENTORY=sha256(old),
+                                 verses=lambda: iter([(1, "Genesis", 1, 1, "faith")]))
         patches.start()
         self.addCleanup(patches.stop)
 
-    def package(self, version):
+    def package(self, version, extra_sql=""):
         files = {name: b"data" for name in snapshot.REQUIRED}
         for identity in ("a" * 16, "b" * 16):
             files[f"captions/{identity[:2]}/{identity}.vtt.gz"] = b"example"
         files["catalog.jsonl"] = json.dumps({"version": version}).encode()
-        files["study.sqlite3"] = database(self.root / f"main-{version}", "a")
+        files["study.sqlite3"] = database(self.root / f"main-{version}", "a", extra_sql)
         files["supplements/study.sqlite3"] = database(self.root / f"supp-{version}", "b")
         files["arguments/arguments.sqlite3"] = files["study.sqlite3"]
         files["arguments/evidence.sqlite3"] = files["study.sqlite3"]
@@ -356,6 +365,36 @@ class ChatTests(PackageFixture):
             updates.start()
         self.assertEqual(updates.local_manifest(), self.pin)
         snapshot.verify()
+
+    def test_incompatible_indexes_keep_current_release_even_with_valid_checksums(self):
+        for version, sql in enumerate((
+            "DELETE FROM meta WHERE key='version'",
+            "UPDATE verses SET text='different'",
+            "DELETE FROM kjv_search",
+            "UPDATE kjv_search SET rowid=42",
+            "UPDATE spoken SET rowid=42",
+            "UPDATE passages SET sermon=NULL",
+            "DROP TABLE refs",
+            "ALTER TABLE sermons ADD COLUMN other",
+            "UPDATE sermons SET id='cccccccccccccccc'",
+            "UPDATE sermons SET id=NULL",
+            "UPDATE sermons SET id=123",
+        ), 3):
+            with self.subTest(sql=sql), self.serve(self.package(version, sql)):
+                updates.start()
+                self.assertEqual(updates.local_manifest(), self.pin)
+                snapshot.require_current()
+
+    def test_unreadable_zip_keeps_current_release(self):
+        release = self.package(3)
+        for error in (RuntimeError("missing compression module"), NotImplementedError(),
+                      EOFError(), zlib.error("invalid compressed data")):
+            with self.subTest(error=error), self.serve(release), patch.object(
+                zipfile.ZipFile, "open", side_effect=error
+            ):
+                updates.start()
+                self.assertEqual(updates.local_manifest(), self.pin)
+                snapshot.require_current()
 
     def test_unknown_format_and_bad_manifest_do_not_install(self):
         with patch.object(snapshot, "install") as install:
